@@ -99,4 +99,4 @@ Le dernier passage signale `compression 1.7.5` dans le manifeste. Ce constat est
 
 ### Contrôle ciblé
 
-Les deux passages Codex retrouvent l’image sans attribut `alt` à `public/index.html:68`. Les deux modèles locaux la manquent dans les conditions du test. [Mesures ciblées](../../benchmark/PRECISION.md).
+Les trois passages Codex retrouvent l’image sans attribut `alt` à `public/index.html:68`. Les deux modèles locaux la manquent dans les conditions du test. [Mesures ciblées](../../benchmark/PRECISION.md).
