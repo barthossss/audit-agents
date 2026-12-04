@@ -1,0 +1,314 @@
+[
+  {
+    "issue": 1,
+    "axis": "accessibility",
+    "severity": "majeur",
+    "file": "public/css/style.css",
+    "line": 45,
+    "title": "Contraste insuffisant des détails de trajet : #a8a8a8 sur blanc, 2,38:1 (RGAA 3.2)"
+  },
+  {
+    "issue": 2,
+    "axis": "accessibility",
+    "severity": "majeur",
+    "file": "public/css/style.css",
+    "line": 65,
+    "title": "Contraste insuffisant #fff sur #8bc34a (2.10:1 < 4.5:1) pour « .bouton »"
+  },
+  {
+    "issue": 3,
+    "axis": "accessibility",
+    "severity": "majeur",
+    "file": "public/css/style.css",
+    "line": 76,
+    "title": "Focus clavier masqué (outline: none)"
+  },
+  {
+    "issue": 4,
+    "axis": "accessibility",
+    "severity": "majeur",
+    "file": "views/index.ejs",
+    "line": 9,
+    "title": "Champ <input> sans label associé"
+  },
+  {
+    "issue": 5,
+    "axis": "accessibility",
+    "severity": "majeur",
+    "file": "views/index.ejs",
+    "line": 10,
+    "title": "Champ <select> sans label associé"
+  },
+  {
+    "issue": 6,
+    "axis": "accessibility",
+    "severity": "majeur",
+    "file": "views/index.ejs",
+    "line": 19,
+    "title": "Erreur signalée uniquement par une barre rouge (RGAA 3.1)"
+  },
+  {
+    "issue": 7,
+    "axis": "accessibility",
+    "severity": "majeur",
+    "file": "views/index.ejs",
+    "line": 25,
+    "title": "Image sans attribut alt"
+  },
+  {
+    "issue": 8,
+    "axis": "accessibility",
+    "severity": "majeur",
+    "file": "views/partials/entete.ejs",
+    "line": 2,
+    "title": "Langue de la page non déclarée (<html> sans lang)"
+  },
+  {
+    "issue": 9,
+    "axis": "accessibility",
+    "severity": "majeur",
+    "file": "views/partials/entete.ejs",
+    "line": 16,
+    "title": "Lien de navigation vers l’accueil sans nom accessible (RGAA 6.2)"
+  },
+  {
+    "issue": 10,
+    "axis": "accessibility",
+    "severity": "majeur",
+    "file": "views/trajet.ejs",
+    "line": 4,
+    "title": "Image sans attribut alt"
+  },
+  {
+    "issue": 11,
+    "axis": "accessibility",
+    "severity": "majeur",
+    "file": "views/trajet.ejs",
+    "line": 10,
+    "title": "Disponibilité des places indiquée uniquement par la couleur (RGAA 3.1)"
+  },
+  {
+    "issue": 12,
+    "axis": "accessibility",
+    "severity": "majeur",
+    "file": "views/trajet.ejs",
+    "line": 16,
+    "title": "Cadre de la carte sans titre (RGAA 2.1)"
+  },
+  {
+    "issue": 13,
+    "axis": "accessibility",
+    "severity": "majeur",
+    "file": "views/partials/entete.ejs",
+    "line": 6,
+    "title": "Titre de document identique sur l’accueil et la fiche trajet (RGAA 8.6)"
+  },
+  {
+    "issue": 14,
+    "axis": "security",
+    "severity": "critique",
+    "file": ".env",
+    "line": 1,
+    "title": "Fichier .env commité dans le dépôt"
+  },
+  {
+    "issue": 15,
+    "axis": "security",
+    "severity": "critique",
+    "file": "routes/trajets.js",
+    "line": 17,
+    "title": "Injection SQL : requête construite par concaténation / f-string"
+  },
+  {
+    "issue": 16,
+    "axis": "security",
+    "severity": "critique",
+    "file": "routes/trajets.js",
+    "line": 23,
+    "title": "Utilisation de eval()"
+  },
+  {
+    "issue": 17,
+    "axis": "security",
+    "severity": "critique",
+    "file": "server.js",
+    "line": 12,
+    "title": "La racine statique expose le fichier SQLite avant toute authentification"
+  },
+  {
+    "issue": 18,
+    "axis": "security",
+    "severity": "majeur",
+    "file": "package.json",
+    "line": 10,
+    "title": "Dépendance vulnérable : axios 0.27.2 (CSRF / SSRF (CVE-2023-45857))"
+  },
+  {
+    "issue": 19,
+    "axis": "security",
+    "severity": "majeur",
+    "file": "package.json",
+    "line": 12,
+    "title": "EJS 3.1.6 vulnérable si les options de rendu sont contrôlables (CVE-2022-29078)"
+  },
+  {
+    "issue": 20,
+    "axis": "security",
+    "severity": "majeur",
+    "file": "package.json",
+    "line": 13,
+    "title": "Dépendance vulnérable : express 4.17.1 (plusieurs CVE (open redirect CVE-2024-29041))"
+  },
+  {
+    "issue": 21,
+    "axis": "security",
+    "severity": "majeur",
+    "file": "package.json",
+    "line": 15,
+    "title": "Dépendance vulnérable : moment 2.29.3 (ReDoS (CVE-2022-31129), projet en maintenance)"
+  },
+  {
+    "issue": 22,
+    "axis": "security",
+    "severity": "majeur",
+    "file": "package.json",
+    "line": 16,
+    "title": "sqlite3 5.0.2 affecté par un déni de service dans la liaison native de paramètres (CVE-2022-43441)"
+  },
+  {
+    "issue": 23,
+    "axis": "security",
+    "severity": "critique",
+    "file": "routes/compte.js",
+    "line": 8,
+    "title": "Mots de passe vérifiés avec SHA-1 sans sel"
+  },
+  {
+    "issue": 24,
+    "axis": "security",
+    "severity": "majeur",
+    "file": "routes/compte.js",
+    "line": 22,
+    "title": "Jeton de réinitialisation généré avec Math.random"
+  },
+  {
+    "issue": 25,
+    "axis": "security",
+    "severity": "critique",
+    "file": "routes/compte.js",
+    "line": 30,
+    "title": "Modification du profil d’un autre membre via l’identifiant d’URL"
+  },
+  {
+    "issue": 26,
+    "axis": "security",
+    "severity": "majeur",
+    "file": "server.js",
+    "line": 14,
+    "title": "Secret de signature de session prévisible en cas de configuration manquante"
+  },
+  {
+    "issue": 27,
+    "axis": "security",
+    "severity": "majeur",
+    "file": "server.js",
+    "line": 17,
+    "title": "Cookie de session sans Secure ni HttpOnly"
+  },
+  {
+    "issue": 28,
+    "axis": "security",
+    "severity": "critique",
+    "file": "views/trajet.ejs",
+    "line": 22,
+    "title": "XSS persistante dans le texte des commentaires"
+  },
+  {
+    "issue": 29,
+    "axis": "greenit",
+    "severity": "critique",
+    "file": "public/img/campus.png",
+    "line": null,
+    "title": "Fichier média lourd : 3 Mo"
+  },
+  {
+    "issue": 30,
+    "axis": "greenit",
+    "severity": "majeur",
+    "file": "views/index.ejs",
+    "line": 4,
+    "title": "Bannière d’accueil de 3 Mo servie en PNG à toutes les tailles d’écran"
+  },
+  {
+    "issue": 31,
+    "axis": "greenit",
+    "severity": "majeur",
+    "file": "public/img/avatars/membre-1.png",
+    "line": null,
+    "title": "Fichier média lourd : 1 Mo"
+  },
+  {
+    "issue": 32,
+    "axis": "greenit",
+    "severity": "majeur",
+    "file": "public/img/avatars/membre-2.png",
+    "line": null,
+    "title": "Fichier média lourd : 1 Mo"
+  },
+  {
+    "issue": 33,
+    "axis": "greenit",
+    "severity": "majeur",
+    "file": "public/img/avatars/membre-3.png",
+    "line": null,
+    "title": "Fichier média lourd : 840 Ko"
+  },
+  {
+    "issue": 34,
+    "axis": "greenit",
+    "severity": "majeur",
+    "file": "public/js/carte.js",
+    "line": 7,
+    "title": "Chaque fiche interroge le serveur toutes les deux secondes pour connaître les places"
+  },
+  {
+    "issue": 35,
+    "axis": "greenit",
+    "severity": "majeur",
+    "file": "routes/trajets.js",
+    "line": 17,
+    "title": "La recherche charge tous les trajets correspondants sans pagination côté serveur"
+  },
+  {
+    "issue": 36,
+    "axis": "greenit",
+    "severity": "majeur",
+    "file": "routes/trajets.js",
+    "line": 26,
+    "title": "Un géocodage externe est exécuté par trajet alors que sa réponse n’est pas affichée"
+  },
+  {
+    "issue": 37,
+    "axis": "greenit",
+    "severity": "majeur",
+    "file": "views/index.ejs",
+    "line": 25,
+    "title": "Avatars de 840 Ko à 1 Mo chargés dès l’ouverture pour un affichage de 48 × 48 px"
+  },
+  {
+    "issue": 38,
+    "axis": "greenit",
+    "severity": "majeur",
+    "file": "views/partials/entete.ejs",
+    "line": 10,
+    "title": "Leaflet est chargé sur toutes les pages pour une carte masquée"
+  },
+  {
+    "issue": 39,
+    "axis": "greenit",
+    "severity": "majeur",
+    "file": "views/trajet.ejs",
+    "line": 4,
+    "title": "La fiche charge les avatars PNG originaux de 840 Ko à 1 Mo"
+  }
+]

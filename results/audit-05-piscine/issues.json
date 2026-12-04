@@ -1,0 +1,66 @@
+[
+  {
+    "issue": 1,
+    "axis": "accessibility",
+    "severity": "critique",
+    "file": "public/index.html",
+    "line": 68,
+    "title": "Image sans attribut alt"
+  },
+  {
+    "issue": 2,
+    "axis": "accessibility",
+    "severity": "majeur",
+    "file": "public/css/style.css",
+    "line": 20,
+    "title": "Contraste insuffisant de l’indicateur de focus sur fond blanc (RGAA 3.3)"
+  },
+  {
+    "issue": 3,
+    "axis": "security",
+    "severity": "majeur",
+    "file": "package.json",
+    "line": 19,
+    "title": "Express 4.21.2 embarque un parseur de corps vulnérable au déni de service"
+  },
+  {
+    "issue": 4,
+    "axis": "security",
+    "severity": "majeur",
+    "file": "scripts/initialiser.js",
+    "line": 1,
+    "title": "Mot de passe (compte de démo / par défaut) écrit dans un commentaire"
+  },
+  {
+    "issue": 5,
+    "axis": "security",
+    "severity": "majeur",
+    "file": "scripts/initialiser.js",
+    "line": 13,
+    "title": "Compte de démonstration installé par défaut"
+  },
+  {
+    "issue": 6,
+    "axis": "security",
+    "severity": "majeur",
+    "file": "src/routes/auth.js",
+    "line": 20,
+    "title": "Jeton d'authentification à durée de vie longue"
+  },
+  {
+    "issue": 7,
+    "axis": "security",
+    "severity": "majeur",
+    "file": "src/routes/creneaux.js",
+    "line": 27,
+    "title": "Un compte peut épuiser les places en réservant plusieurs fois le même créneau"
+  },
+  {
+    "issue": 8,
+    "axis": "security",
+    "severity": "majeur",
+    "file": "src/server.js",
+    "line": 9,
+    "title": "La configuration accepte un secret JWT faible ou la valeur d’exemple"
+  }
+]
