@@ -1,0 +1,1497 @@
+{
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "audit-agents",
+     "informationUri": "https://github.com/barthossss/audit-agents",
+     "rules": [
+      {
+       "id": "accessibility/agent/la-bordure-des-champs-et-des-boutons-d-onglet-a-un",
+       "name": "accessibility_agent_la-bordure-des-champs-et-des-boutons-d-onglet-a-un",
+       "shortDescription": {
+        "text": "La bordure des champs et des boutons d'onglet a un contraste d'environ 1,3:1, sous le minimum de 3:1 (RGAA 3.3)"
+       },
+       "help": {
+        "text": "Les champs select/input (ligne 31) et les boutons .tabs (ligne 20) ont une bordure en var(--line) #e3e2dc sur fond #fff. Utiliser une couleur de bordure à au moins 3:1, par exemple border:1px solid #8a8a84 en clair (#77776f en sombre sur #1e1e1c)."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "accessibilite",
+         "majeur"
+        ]
+       }
+      },
+      {
+       "id": "accessibility/label",
+       "name": "accessibility_label",
+       "shortDescription": {
+        "text": "Champ <input> sans label associé"
+       },
+       "help": {
+        "text": "Ajouter <label for=\"id\">…</label> (le placeholder ne suffit pas)."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "accessibilite",
+         "majeur"
+        ]
+       }
+      },
+      {
+       "id": "accessibility/focus",
+       "name": "accessibility_focus",
+       "shortDescription": {
+        "text": "Focus clavier masqué (outline: none)"
+       },
+       "help": {
+        "text": "Conserver un indicateur de focus visible (:focus-visible avec outline contrasté)."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "accessibilite",
+         "majeur"
+        ]
+       }
+      },
+      {
+       "id": "accessibility/agent/le-focus-clavier-est-perdu-quand-on-change-d-ongle",
+       "name": "accessibility_agent_le-focus-clavier-est-perdu-quand-on-change-d-ongle",
+       "shortDescription": {
+        "text": "Le focus clavier est perdu quand on change d'onglet (RGAA 7.1 / 12.8)"
+       },
+       "help": {
+        "text": "Un clic sur un onglet appelle render(), qui reconstruit #tabs par innerHTML et détruit le bouton qui avait le focus. Le focus retombe alors sur <body>. Après render(), le remettre sur l'onglet actif : document.querySelector('#tabs button[data-i=\"'+current+'\"]').focus(). Autre solution : ne mettre à jour que aria-selected au lieu de régénérer la liste."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "accessibilite",
+         "majeur"
+        ]
+       }
+      },
+      {
+       "id": "accessibility/agent/pas-de-lien-d-vitement-vers-le-contenu-principal-r",
+       "name": "accessibility_agent_pas-de-lien-d-vitement-vers-le-contenu-principal-r",
+       "shortDescription": {
+        "text": "Pas de lien d'évitement vers le contenu principal (RGAA 12.7)"
+       },
+       "help": {
+        "text": "Ajouter en tout début de <body> : <a class=\"sr-only\" href=\"#main\">Aller au contenu</a>, rendu visible au focus. Ajouter aussi tabindex=\"-1\" sur <main id=\"main\">."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "accessibilite",
+         "mineur"
+        ]
+       }
+      },
+      {
+       "id": "accessibility/agent/le-motif-d-onglets-aria-est-incomplet-rgaa-7-1",
+       "name": "accessibility_agent_le-motif-d-onglets-aria-est-incomplet-rgaa-7-1",
+       "shortDescription": {
+        "text": "Le motif d'onglets ARIA est incomplet (RGAA 7.1)"
+       },
+       "help": {
+        "text": "Les <li> placés entre role=\"tablist\" et role=\"tab\" cassent la structure attendue : ajouter role=\"presentation\" sur chaque <li>. Mettre role=\"tabpanel\" et aria-labelledby sur <main id=\"main\">, et aria-controls=\"main\" sur chaque onglet. Gérer les flèches gauche/droite avec un tabindex mobile (tabindex=\"-1\" sur les onglets inactifs). Si ce comportement n'est pas voulu, retirer plutôt role=\"tablist\", role=\"tab\" et aria-selected et utiliser aria-current=\"page\"."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "accessibilite",
+         "majeur"
+        ]
+       }
+      },
+      {
+       "id": "security/secret",
+       "name": "security_secret",
+       "shortDescription": {
+        "text": "Identifiants dans une URL de connexion"
+       },
+       "help": {
+        "text": "Retirer le secret du code, le révoquer/faire tourner, le lire depuis une variable d'environnement ou un coffre (Vault)."
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "critique"
+        ],
+        "security-severity": "9.0"
+       }
+      },
+      {
+       "id": "security/sqli",
+       "name": "security_sqli",
+       "shortDescription": {
+        "text": "Injection SQL : requête construite par concaténation / f-string"
+       },
+       "help": {
+        "text": "Utiliser des requêtes paramétrées (placeholders ? / %s) ou un ORM."
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "critique"
+        ],
+        "security-severity": "9.0"
+       }
+      },
+      {
+       "id": "security/agent/claude-cli-lanc-p-mode-non-interactif-avec-la-copi",
+       "name": "security_agent_claude-cli-lanc-p-mode-non-interactif-avec-la-copi",
+       "shortDescription": {
+        "text": "Claude CLI lancé (-p, mode non interactif) avec la copie du dépôt audité comme répertoire de travail : un .claude/settin"
+       },
+       "help": {
+        "text": "Avant l'appel, supprimer de la copie de travail .claude/settings*.json et les hooks éventuels (ne recopier que les skills de l'outil), ou passer --setting-sources user avec un fichier --settings dédié qui interdit les hooks. Lancer l'audit dans un conteneur ou un bac à sable."
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "critique"
+        ],
+        "security-severity": "9.0"
+       }
+      },
+      {
+       "id": "security/agent/agent-opencode-lanc-avec-auto-outils-approuv-s-aut",
+       "name": "security_agent_agent-opencode-lanc-avec-auto-outils-approuv-s-aut",
+       "shortDescription": {
+        "text": "Agent OpenCode lancé avec --auto (outils approuvés automatiquement, bash compris) dans le dépôt audité non fiable : une "
+       },
+       "help": {
+        "text": "Ajouter au opencode.json copié dans le dossier de travail un bloc \"permission\" qui refuse bash, edit, write et webfetch (\"deny\"), et ne garder que read/glob/grep. Avant de lancer l'agent, supprimer le dossier .opencode/ de la copie de travail (audit.py ne remplace aujourd'hui que opencode.json)."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "majeur"
+        ],
+        "security-severity": "6.0"
+       }
+      },
+      {
+       "id": "security/eval",
+       "name": "security_eval",
+       "shortDescription": {
+        "text": "Utilisation de eval()"
+       },
+       "help": {
+        "text": "Supprimer eval ; parser explicitement la donnée."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "majeur"
+        ],
+        "security-severity": "6.0"
+       }
+      },
+      {
+       "id": "security/xss",
+       "name": "security_xss",
+       "shortDescription": {
+        "text": "XSS potentielle : injection HTML non échappée"
+       },
+       "help": {
+        "text": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify)."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "majeur"
+        ],
+        "security-severity": "6.0"
+       }
+      },
+      {
+       "id": "security/tls",
+       "name": "security_tls",
+       "shortDescription": {
+        "text": "Vérification TLS désactivée"
+       },
+       "help": {
+        "text": "Réactiver la vérification des certificats."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "majeur"
+        ],
+        "security-severity": "6.0"
+       }
+      },
+      {
+       "id": "security/weakhash",
+       "name": "security_weakhash",
+       "shortDescription": {
+        "text": "Algorithme de hash faible (MD5/SHA1)"
+       },
+       "help": {
+        "text": "Utiliser bcrypt / argon2 / scrypt pour les mots de passe, SHA-256+ sinon."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "majeur"
+        ],
+        "security-severity": "6.0"
+       }
+      },
+      {
+       "id": "security/long-token",
+       "name": "security_long-token",
+       "shortDescription": {
+        "text": "Jeton d'authentification à durée de vie longue"
+       },
+       "help": {
+        "text": "Réduire la durée (ex. 15 min à 1 h) et utiliser un jeton de rafraîchissement révocable."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "mineur"
+        ],
+        "security-severity": "3.0"
+       }
+      },
+      {
+       "id": "greenit/polling",
+       "name": "greenit_polling",
+       "shortDescription": {
+        "text": "Polling toutes les 2000 ms (setInterval)"
+       },
+       "help": {
+        "text": "Espacer fortement, ou passer à des événements / WebSocket / SSE."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "majeur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/chaque-fichier-texte-est-lu-en-entier-jusqu-400-ko",
+       "name": "greenit_agent_chaque-fichier-texte-est-lu-en-entier-jusqu-400-ko",
+       "shortDescription": {
+        "text": "Chaque fichier texte est lu en entier (jusqu'à 400 Ko) pour n'en examiner que les 4 premiers Ko, et cela pour tout le dé"
+       },
+       "help": {
+        "text": "Lire seulement le début du fichier : `with p.open('rb') as fh: chunk = fh.read(4096)` au lieu de `p.read_bytes()[:4096]`"
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "mineur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/line-of-recompte-les-sauts-de-ligne-depuis-le-d-bu",
+       "name": "greenit_agent_line-of-recompte-les-sauts-de-ligne-depuis-le-d-bu",
+       "shortDescription": {
+        "text": "line_of() recompte les sauts de ligne depuis le début du fichier à chaque correspondance (coût quadratique sur les gros "
+       },
+       "help": {
+        "text": "Calculer une seule fois par fichier les positions des sauts de ligne (liste d'offsets), puis retrouver le numéro de ligne avec bisect.bisect_right(offsets, pos) + 1. Ou bien parcourir les correspondances dans l'ordre en ne comptant que les sauts de ligne depuis la correspondance précédente."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "mineur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/repo-url-est-appel-e-deux-fois-par-d-p-t-dans-la-b",
+       "name": "greenit_agent_repo-url-est-appel-e-deux-fois-par-d-p-t-dans-la-b",
+       "shortDescription": {
+        "text": "repo_url() est appelée deux fois par dépôt dans la boucle de load(), ce qui lance à chaque fois un sous-processus `git r"
+       },
+       "help": {
+        "text": "Calculer l'URL une seule fois avant la boucle (`base = repo_url()`), puis écrire `\"report\": f\"{base}/blob/main/results/{d.name}/AUDIT.md\" if base else f\"../results/{d.name}/AUDIT.md\"`. On peut aussi décorer repo_url avec `functools.lru_cache`."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "mineur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/un-appel-api-github-par-collaborateur-dans-une-bou",
+       "name": "greenit_agent_un-appel-api-github-par-collaborateur-dans-une-bou",
+       "shortDescription": {
+        "text": "Un appel API GitHub par collaborateur dans une boucle (N+1 requêtes réseau)"
+       },
+       "help": {
+        "text": "Récupérer login, id et nom en une seule requête GraphQL (gh api graphql, repository.collaborators { nodes { login databaseId name } }) au lieu d'appeler users/$login pour chaque collaborateur"
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "mineur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/dossiers-temporaires-cr-s-chaque-test-et-jamais-su",
+       "name": "greenit_agent_dossiers-temporaires-cr-s-chaque-test-et-jamais-su",
+       "shortDescription": {
+        "text": "Dossiers temporaires créés à chaque test et jamais supprimés (dont un PNG factice de 400 Ko), qui s'accumulent dans /tmp"
+       },
+       "help": {
+        "text": "Utiliser tempfile.TemporaryDirectory() ou enregistrer shutil.rmtree(root) via addCleanup dans les tests appelants pour supprimer le dépôt temporaire après chaque scan"
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "mineur"
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "results": [
+    {
+     "ruleId": "accessibility/agent/la-bordure-des-champs-et-des-boutons-d-onglet-a-un",
+     "level": "warning",
+     "message": {
+      "text": "La bordure des champs et des boutons d'onglet a un contraste d'environ 1,3:1, sous le minimum de 3:1 (RGAA 3.3)\nCorrection : Les champs select/input (ligne 31) et les boutons .tabs (ligne 20) ont une bordure en var(--line) #e3e2dc sur fond #fff. Utiliser une couleur de bordure à au moins 3:1, par exemple border:1px solid #8a8a84 en clair (#77776f en sombre sur #1e1e1c)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "docs/index.html"
+        },
+        "region": {
+         "startLine": 31
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "accessibility",
+      "severite": "majeur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "accessibility/label",
+     "level": "warning",
+     "message": {
+      "text": "Champ <input> sans label associé\nCorrection : Ajouter <label for=\"id\">…</label> (le placeholder ne suffit pas)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "docs/index.html"
+        },
+        "region": {
+         "startLine": 51
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "accessibility",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "accessibility/focus",
+     "level": "warning",
+     "message": {
+      "text": "Focus clavier masqué (outline: none)\nCorrection : Conserver un indicateur de focus visible (:focus-visible avec outline contrasté)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "docs/index.html"
+        },
+        "region": {
+         "startLine": 51
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "accessibility",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "accessibility/agent/le-focus-clavier-est-perdu-quand-on-change-d-ongle",
+     "level": "warning",
+     "message": {
+      "text": "Le focus clavier est perdu quand on change d'onglet (RGAA 7.1 / 12.8)\nCorrection : Un clic sur un onglet appelle render(), qui reconstruit #tabs par innerHTML et détruit le bouton qui avait le focus. Le focus retombe alors sur <body>. Après render(), le remettre sur l'onglet actif : document.querySelector('#tabs button[data-i=\"'+current+'\"]').focus(). Autre solution : ne mettre à jour que aria-selected au lieu de régénérer la liste."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "docs/index.html"
+        },
+        "region": {
+         "startLine": 60
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "accessibility",
+      "severite": "majeur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "accessibility/label",
+     "level": "warning",
+     "message": {
+      "text": "Champ <select> sans label associé\nCorrection : Ajouter <label for=\"id\">…</label> (le placeholder ne suffit pas)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "docs/index.html"
+        },
+        "region": {
+         "startLine": 92
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "accessibility",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "accessibility/label",
+     "level": "warning",
+     "message": {
+      "text": "Champ <select> sans label associé\nCorrection : Ajouter <label for=\"id\">…</label> (le placeholder ne suffit pas)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "docs/index.html"
+        },
+        "region": {
+         "startLine": 93
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "accessibility",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "accessibility/label",
+     "level": "warning",
+     "message": {
+      "text": "Champ <input> sans label associé\nCorrection : Ajouter <label for=\"id\">…</label> (le placeholder ne suffit pas)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "docs/index.html"
+        },
+        "region": {
+         "startLine": 94
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "accessibility",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "accessibility/agent/pas-de-lien-d-vitement-vers-le-contenu-principal-r",
+     "level": "note",
+     "message": {
+      "text": "Pas de lien d'évitement vers le contenu principal (RGAA 12.7)\nCorrection : Ajouter en tout début de <body> : <a class=\"sr-only\" href=\"#main\">Aller au contenu</a>, rendu visible au focus. Ajouter aussi tabindex=\"-1\" sur <main id=\"main\">."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "docs/index.html"
+        },
+        "region": {
+         "startLine": 42
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "accessibility",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "accessibility/agent/le-motif-d-onglets-aria-est-incomplet-rgaa-7-1",
+     "level": "warning",
+     "message": {
+      "text": "Le motif d'onglets ARIA est incomplet (RGAA 7.1)\nCorrection : Les <li> placés entre role=\"tablist\" et role=\"tab\" cassent la structure attendue : ajouter role=\"presentation\" sur chaque <li>. Mettre role=\"tabpanel\" et aria-labelledby sur <main id=\"main\">, et aria-controls=\"main\" sur chaque onglet. Gérer les flèches gauche/droite avec un tabindex mobile (tabindex=\"-1\" sur les onglets inactifs). Si ce comportement n'est pas voulu, retirer plutôt role=\"tablist\", role=\"tab\" et aria-selected et utiliser aria-current=\"page\"."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "docs/index.html"
+        },
+        "region": {
+         "startLine": 47
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "accessibility",
+      "severite": "majeur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/secret",
+     "level": "error",
+     "message": {
+      "text": "Identifiants dans une URL de connexion\nCorrection : Retirer le secret du code, le révoquer/faire tourner, le lire depuis une variable d'environnement ou un coffre (Vault)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "docs/index.html"
+        },
+        "region": {
+         "startLine": 51
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "critique",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/sqli",
+     "level": "error",
+     "message": {
+      "text": "Injection SQL : requête construite par concaténation / f-string\nCorrection : Utiliser des requêtes paramétrées (placeholders ? / %s) ou un ORM."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "docs/index.html"
+        },
+        "region": {
+         "startLine": 51
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "critique",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/secret",
+     "level": "error",
+     "message": {
+      "text": "Identifiants dans une URL de connexion\nCorrection : Retirer le secret du code, le révoquer/faire tourner, le lire depuis une variable d'environnement ou un coffre (Vault)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tests/test_agents.py"
+        },
+        "region": {
+         "startLine": 69
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "critique",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/sqli",
+     "level": "error",
+     "message": {
+      "text": "Injection SQL : requête construite par concaténation / f-string\nCorrection : Utiliser des requêtes paramétrées (placeholders ? / %s) ou un ORM."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tests/test_static_checks.py"
+        },
+        "region": {
+         "startLine": 25
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "critique",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/sqli",
+     "level": "error",
+     "message": {
+      "text": "Injection SQL : requête construite par concaténation / f-string\nCorrection : Utiliser des requêtes paramétrées (placeholders ? / %s) ou un ORM."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tests/test_static_checks.py"
+        },
+        "region": {
+         "startLine": 26
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "critique",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/sqli",
+     "level": "error",
+     "message": {
+      "text": "Injection SQL : requête construite par concaténation / f-string\nCorrection : Utiliser des requêtes paramétrées (placeholders ? / %s) ou un ORM."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tests/test_static_checks.py"
+        },
+        "region": {
+         "startLine": 27
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "critique",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/sqli",
+     "level": "error",
+     "message": {
+      "text": "Injection SQL : requête construite par concaténation / f-string\nCorrection : Utiliser des requêtes paramétrées (placeholders ? / %s) ou un ORM."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tests/test_static_checks.py"
+        },
+        "region": {
+         "startLine": 34
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "critique",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/agent/claude-cli-lanc-p-mode-non-interactif-avec-la-copi",
+     "level": "error",
+     "message": {
+      "text": "Claude CLI lancé (-p, mode non interactif) avec la copie du dépôt audité comme répertoire de travail : un .claude/settings.json piégé (hooks, permissions) ou un CLAUDE.md de ce dépôt est chargé et peut exécuter des commandes sur la machine\nCorrection : Avant l'appel, supprimer de la copie de travail .claude/settings*.json et les hooks éventuels (ne recopier que les skills de l'outil), ou passer --setting-sources user avec un fichier --settings dédié qui interdit les hooks. Lancer l'audit dans un conteneur ou un bac à sable."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "auditor/backends.py"
+        },
+        "region": {
+         "startLine": 80
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "critique",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/agent/agent-opencode-lanc-avec-auto-outils-approuv-s-aut",
+     "level": "warning",
+     "message": {
+      "text": "Agent OpenCode lancé avec --auto (outils approuvés automatiquement, bash compris) dans le dépôt audité non fiable : une injection de prompt peut exécuter des commandes ; le dossier .opencode/ du dépôt (plugins, agents) n'est pas supprimé\nCorrection : Ajouter au opencode.json copié dans le dossier de travail un bloc \"permission\" qui refuse bash, edit, write et webfetch (\"deny\"), et ne garder que read/glob/grep. Avant de lancer l'agent, supprimer le dossier .opencode/ de la copie de travail (audit.py ne remplace aujourd'hui que opencode.json)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "auditor/backends.py"
+        },
+        "region": {
+         "startLine": 105
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/eval",
+     "level": "warning",
+     "message": {
+      "text": "Utilisation de eval()\nCorrection : Supprimer eval ; parser explicitement la donnée."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "auditor/static_checks.py"
+        },
+        "region": {
+         "startLine": 52
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/xss",
+     "level": "warning",
+     "message": {
+      "text": "XSS potentielle : injection HTML non échappée\nCorrection : Utiliser textContent / createElement, ou échapper/assainir (DOMPurify)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "auditor/static_checks.py"
+        },
+        "region": {
+         "startLine": 57
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/tls",
+     "level": "warning",
+     "message": {
+      "text": "Vérification TLS désactivée\nCorrection : Réactiver la vérification des certificats."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "auditor/static_checks.py"
+        },
+        "region": {
+         "startLine": 60
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/xss",
+     "level": "warning",
+     "message": {
+      "text": "XSS potentielle : injection HTML non échappée\nCorrection : Utiliser textContent / createElement, ou échapper/assainir (DOMPurify)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dashboard.py"
+        },
+        "region": {
+         "startLine": 98
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/xss",
+     "level": "warning",
+     "message": {
+      "text": "XSS potentielle : injection HTML non échappée\nCorrection : Utiliser textContent / createElement, ou échapper/assainir (DOMPurify)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dashboard.py"
+        },
+        "region": {
+         "startLine": 111
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/xss",
+     "level": "warning",
+     "message": {
+      "text": "XSS potentielle : injection HTML non échappée\nCorrection : Utiliser textContent / createElement, ou échapper/assainir (DOMPurify)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dashboard.py"
+        },
+        "region": {
+         "startLine": 116
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/xss",
+     "level": "warning",
+     "message": {
+      "text": "XSS potentielle : injection HTML non échappée\nCorrection : Utiliser textContent / createElement, ou échapper/assainir (DOMPurify)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dashboard.py"
+        },
+        "region": {
+         "startLine": 146
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/eval",
+     "level": "warning",
+     "message": {
+      "text": "Utilisation de eval()\nCorrection : Supprimer eval ; parser explicitement la donnée."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "docs/index.html"
+        },
+        "region": {
+         "startLine": 51
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/xss",
+     "level": "warning",
+     "message": {
+      "text": "XSS potentielle : injection HTML non échappée\nCorrection : Utiliser textContent / createElement, ou échapper/assainir (DOMPurify)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "docs/index.html"
+        },
+        "region": {
+         "startLine": 59
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/xss",
+     "level": "warning",
+     "message": {
+      "text": "XSS potentielle : injection HTML non échappée\nCorrection : Utiliser textContent / createElement, ou échapper/assainir (DOMPurify)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "docs/index.html"
+        },
+        "region": {
+         "startLine": 72
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/xss",
+     "level": "warning",
+     "message": {
+      "text": "XSS potentielle : injection HTML non échappée\nCorrection : Utiliser textContent / createElement, ou échapper/assainir (DOMPurify)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "docs/index.html"
+        },
+        "region": {
+         "startLine": 77
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/xss",
+     "level": "warning",
+     "message": {
+      "text": "XSS potentielle : injection HTML non échappée\nCorrection : Utiliser textContent / createElement, ou échapper/assainir (DOMPurify)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "docs/index.html"
+        },
+        "region": {
+         "startLine": 107
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/weakhash",
+     "level": "warning",
+     "message": {
+      "text": "Algorithme de hash faible (MD5/SHA1)\nCorrection : Utiliser bcrypt / argon2 / scrypt pour les mots de passe, SHA-256+ sinon."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "fix.py"
+        },
+        "region": {
+         "startLine": 49
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/eval",
+     "level": "warning",
+     "message": {
+      "text": "Utilisation de eval()\nCorrection : Supprimer eval ; parser explicitement la donnée."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tests/test_agents.py"
+        },
+        "region": {
+         "startLine": 85
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/xss",
+     "level": "warning",
+     "message": {
+      "text": "XSS potentielle : injection HTML non échappée\nCorrection : Utiliser textContent / createElement, ou échapper/assainir (DOMPurify)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tests/test_static_checks.py"
+        },
+        "region": {
+         "startLine": 39
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/xss",
+     "level": "warning",
+     "message": {
+      "text": "XSS potentielle : injection HTML non échappée\nCorrection : Utiliser textContent / createElement, ou échapper/assainir (DOMPurify)."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tests/test_static_checks.py"
+        },
+        "region": {
+         "startLine": 44
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/long-token",
+     "level": "note",
+     "message": {
+      "text": "Jeton d'authentification à durée de vie longue\nCorrection : Réduire la durée (ex. 15 min à 1 h) et utiliser un jeton de rafraîchissement révocable."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tests/test_static_checks.py"
+        },
+        "region": {
+         "startLine": 77
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "mineur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/polling",
+     "level": "warning",
+     "message": {
+      "text": "Polling toutes les 2000 ms (setInterval)\nCorrection : Espacer fortement, ou passer à des événements / WebSocket / SSE."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tests/test_static_checks.py"
+        },
+        "region": {
+         "startLine": 118
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/chaque-fichier-texte-est-lu-en-entier-jusqu-400-ko",
+     "level": "note",
+     "message": {
+      "text": "Chaque fichier texte est lu en entier (jusqu'à 400 Ko) pour n'en examiner que les 4 premiers Ko, et cela pour tout le dépôt\nCorrection : Lire seulement le début du fichier : `with p.open('rb') as fh: chunk = fh.read(4096)` au lieu de `p.read_bytes()[:4096]`"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "auditor/inventory.py"
+        },
+        "region": {
+         "startLine": 56
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/line-of-recompte-les-sauts-de-ligne-depuis-le-d-bu",
+     "level": "note",
+     "message": {
+      "text": "line_of() recompte les sauts de ligne depuis le début du fichier à chaque correspondance (coût quadratique sur les gros fichiers)\nCorrection : Calculer une seule fois par fichier les positions des sauts de ligne (liste d'offsets), puis retrouver le numéro de ligne avec bisect.bisect_right(offsets, pos) + 1. Ou bien parcourir les correspondances dans l'ordre en ne comptant que les sauts de ligne depuis la correspondance précédente."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "auditor/static_checks.py"
+        },
+        "region": {
+         "startLine": 20
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/repo-url-est-appel-e-deux-fois-par-d-p-t-dans-la-b",
+     "level": "note",
+     "message": {
+      "text": "repo_url() est appelée deux fois par dépôt dans la boucle de load(), ce qui lance à chaque fois un sous-processus `git remote get-url origin` dont le résultat est toujours le même\nCorrection : Calculer l'URL une seule fois avant la boucle (`base = repo_url()`), puis écrire `\"report\": f\"{base}/blob/main/results/{d.name}/AUDIT.md\" if base else f\"../results/{d.name}/AUDIT.md\"`. On peut aussi décorer repo_url avec `functools.lru_cache`."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dashboard.py"
+        },
+        "region": {
+         "startLine": 35
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/un-appel-api-github-par-collaborateur-dans-une-bou",
+     "level": "note",
+     "message": {
+      "text": "Un appel API GitHub par collaborateur dans une boucle (N+1 requêtes réseau)\nCorrection : Récupérer login, id et nom en une seule requête GraphQL (gh api graphql, repository.collaborators { nodes { login databaseId name } }) au lieu d'appeler users/$login pour chaque collaborateur"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "hooks/sync-coauthors.sh"
+        },
+        "region": {
+         "startLine": 10
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/dossiers-temporaires-cr-s-chaque-test-et-jamais-su",
+     "level": "note",
+     "message": {
+      "text": "Dossiers temporaires créés à chaque test et jamais supprimés (dont un PNG factice de 400 Ko), qui s'accumulent dans /tmp\nCorrection : Utiliser tempfile.TemporaryDirectory() ou enregistrer shutil.rmtree(root) via addCleanup dans les tests appelants pour supprimer le dépôt temporaire après chaque scan"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tests/helpers.py"
+        },
+        "region": {
+         "startLine": 9
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    }
+   ],
+   "properties": {
+    "cible": "/tmp/claude-1000/s/584211717149/scratchpad/audit-agents",
+    "date": "2026-12-04 14:56",
+    "moteur": "claude/claude-opus-5-5 + claude/claude-opus-5-5"
+   }
+  }
+ ]
+}

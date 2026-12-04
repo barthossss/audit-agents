@@ -189,7 +189,9 @@ def accessibility(rel, text, f: FileInfo, out):
         if is_page and not re.search(r"<title>\s*\S", text, re.I):
             out.append(F("accessibility", "mineur", rel, 1, "Page sans <title>",
                          "Ajouter un <title> unique et descriptif dans <head>.", "title"))
-        for m, ln in iter_matches(text, r"<img\b(?![^>]*\balt\s*=)[^>]*>"):
+        # template expressions (<%= x %>, {{ x }}) may contain '>' : blank them, keeping offsets and line numbers
+        markup = re.sub(r"<%.*?%>|\{\{.*?\}\}", lambda t: re.sub(r"[^\n]", " ", t.group(0)), text, flags=re.S)
+        for m, ln in iter_matches(markup, r"<img\b(?![^>]*\balt\s*=)[^>]*>"):
             out.append(F("accessibility", "majeur", rel, ln, "Image sans attribut alt",
                          'Ajouter un alt descriptif (alt="" si purement décorative).', "img-alt"))
         for m, ln in iter_matches(text, r"<(div|span|li|td|p)\b[^>]*\bon[cC]lick\s*=[^>]*>"):

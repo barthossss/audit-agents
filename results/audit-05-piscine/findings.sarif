@@ -15,7 +15,7 @@
         "text": "Image sans attribut alt"
        },
        "help": {
-        "text": "Ajouter alt=\"Plan d’accès à la piscine des Tilleuls\" et relier l’image avec aria-describedby à un paragraphe décrivant la position relative de la piscine, du carrefour et de l’arrêt de bus."
+        "text": "Ajouter #acces img { max-width: 100%; height: auto; } dans public/css/style.css pour adapter le plan à la largeur disponible tout en conservant ses proportions."
        },
        "defaultConfiguration": {
         "level": "error"
@@ -28,13 +28,13 @@
        }
       },
       {
-       "id": "accessibility/agent/contraste-insuffisant-de-l-indicateur-de-focus-sur",
-       "name": "accessibility_agent_contraste-insuffisant-de-l-indicateur-de-focus-sur",
+       "id": "accessibility/agent/contraste-du-contour-de-focus-de-2-01-1-sur-fond-b",
+       "name": "accessibility_agent_contraste-du-contour-de-focus-de-2-01-1-sur-fond-b",
        "shortDescription": {
-        "text": "Contraste insuffisant de l’indicateur de focus sur fond blanc (RGAA 3.3)"
+        "text": "Contraste du contour de focus de 2,01:1 sur fond blanc, inférieur au minimum de 3:1 (RGAA 3.3)"
        },
        "help": {
-        "text": "Utiliser #985c00 pour le contour de focus par défaut afin de passer de 2,01:1 à 5,43:1 sur fond blanc. Conserver #f2a900 pour .entete a:focus-visible, où son contraste sur le fond bleu atteint 4,31:1."
+        "text": "Utiliser outline: 3px solid var(--bleu) sur fond blanc et ajouter .entete a:focus-visible { outline-color: #fff; } pour les liens sur fond bleu. Le contraste atteint 8,66:1 dans les deux cas."
        },
        "defaultConfiguration": {
         "level": "warning"
@@ -53,7 +53,7 @@
         "text": "Dépendance vulnérable : compression 1.7.5 (1 vulnérabilité(s) connue(s), gravité max high : CVE-2026-87776)"
        },
        "help": {
-        "text": "Mettre compression à jour vers la version 1.8.2 ou ultérieure. [Avis du mainteneur](https://github.com/expressjs/compression/security/advisories/GHSA-vc2v-76pw-4v95)"
+        "text": "Mettre compression à jour vers la version 1.8.2 ou ultérieure. [Avis de sécurité Express](https://expressjs.com/en/blog/2026-09-30-security-releases/)"
        },
        "defaultConfiguration": {
         "level": "warning"
@@ -73,7 +73,7 @@
         "text": "Mot de passe (compte de démo / par défaut) écrit dans un commentaire"
        },
        "help": {
-        "text": "Supprimer le mot de passe du code, forcer sa création/changement au premier lancement."
+        "text": "Retirer le mot de passe du commentaire, réserver la création du compte au développement et générer un mot de passe propre à chaque initialisation."
        },
        "defaultConfiguration": {
         "level": "warning"
@@ -84,6 +84,26 @@
          "majeur"
         ],
         "security-severity": "6.0"
+       }
+      },
+      {
+       "id": "security/agent/le-temps-de-r-ponse-de-la-connexion-permet-de-dist",
+       "name": "security_agent_le-temps-de-r-ponse-de-la-connexion-permet-de-dist",
+       "shortDescription": {
+        "text": "Le temps de réponse de la connexion permet de distinguer les adresses inscrites"
+       },
+       "help": {
+        "text": "Exécuter bcrypt.compare à chaque tentative avec le hash du compte ou, si le compte est absent, un hash factice précalculé de même coût. Exiger ensuite à la fois un compte existant et une comparaison réussie."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "mineur"
+        ],
+        "security-severity": "3.0"
        }
       },
       {
@@ -93,7 +113,7 @@
         "text": "Jeton d'authentification à durée de vie longue"
        },
        "help": {
-        "text": "Limiter la durée du jeton d'accès à 15 minutes. Si une session longue est requise, utiliser un jeton de renouvellement rotatif et révocable côté serveur."
+        "text": "Réduire expiresIn à 15 minutes. Si une session longue est nécessaire, utiliser un jeton de renouvellement révocable avec rotation."
        },
        "defaultConfiguration": {
         "level": "warning"
@@ -107,13 +127,13 @@
        }
       },
       {
-       "id": "security/agent/un-m-me-compte-peut-puiser-les-places-en-r-servant",
-       "name": "security_agent_un-m-me-compte-peut-puiser-les-places-en-r-servant",
+       "id": "security/agent/un-seul-nageur-peut-puiser-les-places-en-r-servant",
+       "name": "security_agent_un-seul-nageur-peut-puiser-les-places-en-r-servant",
        "shortDescription": {
-        "text": "Un même compte peut épuiser les places en réservant plusieurs fois le même créneau"
+        "text": "Un seul nageur peut épuiser les places en réservant plusieurs fois le même créneau"
        },
        "help": {
-        "text": "Ajouter une contrainte UNIQUE sur le couple creneau_id et nageur_id après traitement des doublons existants. Rejeter les réservations répétées avec un statut 409 et conserver la transaction pour annuler le décrément si l'insertion échoue."
+        "text": "Ajouter une contrainte UNIQUE sur (creneau_id, nageur_id) après traitement des doublons existants. En cas de doublon, annuler toute la transaction pour préserver le compteur et renvoyer HTTP 409."
        },
        "defaultConfiguration": {
         "level": "warning"
@@ -127,13 +147,13 @@
        }
       },
       {
-       "id": "security/agent/une-cl-jwt-faible-ou-laiss-e-la-valeur-d-exemple-e",
-       "name": "security_agent_une-cl-jwt-faible-ou-laiss-e-la-valeur-d-exemple-e",
+       "id": "security/agent/le-serveur-accepte-la-valeur-publique-de-jwt-secre",
+       "name": "security_agent_le-serveur-accepte-la-valeur-publique-de-jwt-secre",
        "shortDescription": {
-        "text": "Une clé JWT faible ou laissée à la valeur d'exemple est acceptée"
+        "text": "Le serveur accepte la valeur publique de JWT_SECRET fournie dans le modèle .env.example"
        },
        "help": {
-        "text": "Exiger une clé générée par un générateur cryptographique et injectée via le gestionnaire de secrets. Au démarrage, refuser la valeur d'exemple et vérifier que la clé décodée contient au moins 32 octets."
+        "text": "Refuser le démarrage si JWT_SECRET correspond à la valeur d’exemple. Provisionner une clé HS256 générée à partir d’au moins 32 octets aléatoires."
        },
        "defaultConfiguration": {
         "level": "warning"
@@ -147,13 +167,13 @@
        }
       },
       {
-       "id": "security/agent/express-4-21-2-embarque-path-to-regexp-0-1-12-affe",
-       "name": "security_agent_express-4-21-2-embarque-path-to-regexp-0-1-12-affe",
+       "id": "security/agent/le-tri-accepte-des-propri-t-s-h-rit-es-qui-rendent",
+       "name": "security_agent_le-tri-accepte-des-propri-t-s-h-rit-es-qui-rendent",
        "shortDescription": {
-        "text": "Express 4.21.2 embarque path-to-regexp 0.1.12, affecté par CVE-2026-4867"
+        "text": "Le tri accepte des propriétés héritées qui rendent la requête SQL invalide"
        },
        "help": {
-        "text": "Mettre Express à jour vers une version qui embarque path-to-regexp 0.1.13 ou une version corrigée ultérieure. Les routes du lot ne réunissent pas la condition de plusieurs paramètres dans un même segment. [Historique des versions Express](https://github.com/expressjs/express/blob/4.x/History.md)"
+        "text": "Vérifier que tri est une chaîne et que Object.hasOwn(TRI, tri) est vrai avant de lire TRI[tri]. Utiliser la colonne debut par défaut."
        },
        "defaultConfiguration": {
         "level": "note"
@@ -167,13 +187,13 @@
        }
       },
       {
-       "id": "security/agent/la-liste-de-tris-accepte-des-propri-t-s-h-rit-es-e",
-       "name": "security_agent_la-liste-de-tris-accepte-des-propri-t-s-h-rit-es-e",
+       "id": "security/agent/la-pagination-accepte-des-valeurs-partielles-ou-tr",
+       "name": "security_agent_la-pagination-accepte-des-valeurs-partielles-ou-tr",
        "shortDescription": {
-        "text": "La liste de tris accepte des propriétés héritées et peut provoquer une erreur SQL"
+        "text": "La pagination accepte des valeurs partielles ou trop grandes pour produire un OFFSET valide"
        },
        "help": {
-        "text": "Exiger que tri soit une chaîne et vérifier qu'elle est une propriété propre de TRI avec Object.hasOwn avant de l'utiliser. Répondre 400 aux valeurs invalides et conserver le tri par défaut si le paramètre est absent."
+        "text": "Utiliser zéro si page est absente. Sinon, exiger une chaîne de chiffres décimaux et rejeter par HTTP 400 toute valeur dépassant le plafond de pagination avant de calculer OFFSET."
        },
        "defaultConfiguration": {
         "level": "note"
@@ -187,13 +207,13 @@
        }
       },
       {
-       "id": "greenit/agent/plan-d-acc-s-charg-d-s-l-ouverture-de-la-page",
-       "name": "greenit_agent_plan-d-acc-s-charg-d-s-l-ouverture-de-la-page",
+       "id": "greenit/agent/la-feuille-de-style-et-le-script-sont-servis-sans",
+       "name": "greenit_agent_la-feuille-de-style-et-le-script-sont-servis-sans",
        "shortDescription": {
-        "text": "Plan d’accès chargé dès l’ouverture de la page"
+        "text": "La feuille de style et le script sont servis sans minification"
        },
        "help": {
-        "text": "Ajouter loading=\"lazy\" à l’image du plan pour différer son chargement jusqu’à l’approche de la section Accès."
+        "text": "Générer des versions minifiées de style.css et app.js lors de la préparation du déploiement, puis les référencer dans les pages qui les utilisent. Conserver la compression HTTP déjà activée."
        },
        "defaultConfiguration": {
         "level": "note"
@@ -206,13 +226,13 @@
        }
       },
       {
-       "id": "greenit/agent/formateur-de-date-recr-deux-fois-par-cr-neau",
-       "name": "greenit_agent_formateur-de-date-recr-deux-fois-par-cr-neau",
+       "id": "greenit/agent/le-plan-d-acc-s-en-fin-de-page-est-charg-imm-diate",
+       "name": "greenit_agent_le-plan-d-acc-s-en-fin-de-page-est-charg-imm-diate",
        "shortDescription": {
-        "text": "Formateur de date recréé deux fois par créneau"
+        "text": "Le plan d’accès en fin de page est chargé immédiatement"
        },
        "help": {
-        "text": "Créer une seule instance d’Intl.DateTimeFormat au niveau du module et formater la date une seule fois par créneau pour réutiliser le résultat dans le texte et le libellé du bouton."
+        "text": "Ajouter loading=\"lazy\" à l’image du plan pour que le navigateur puisse différer la requête lorsque la section Accès est hors écran."
        },
        "defaultConfiguration": {
         "level": "note"
@@ -225,13 +245,89 @@
        }
       },
       {
-       "id": "greenit/agent/insertion-dans-le-dom-chaque-cr-neau",
-       "name": "greenit_agent_insertion-dans-le-dom-chaque-cr-neau",
+       "id": "greenit/agent/le-formateur-de-date-est-recr-deux-fois-par-cr-nea",
+       "name": "greenit_agent_le-formateur-de-date-est-recr-deux-fois-par-cr-nea",
        "shortDescription": {
-        "text": "Insertion dans le DOM à chaque créneau"
+        "text": "Le formateur de date est recréé deux fois par créneau"
        },
        "help": {
-        "text": "Construire les éléments de liste dans un DocumentFragment, puis appeler liste.replaceChildren(fragment) une seule fois après la boucle."
+        "text": "Créer une seule instance d’Intl.DateTimeFormat en dehors de formaterHeure. Dans la boucle, formater c.debut une fois et réutiliser le résultat pour le texte et l’attribut aria-label."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "mineur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/chaque-cr-neau-est-ins-r-s-par-ment-dans-la-liste",
+       "name": "greenit_agent_chaque-cr-neau-est-ins-r-s-par-ment-dans-la-liste",
+       "shortDescription": {
+        "text": "Chaque créneau est inséré séparément dans la liste affichée"
+       },
+       "help": {
+        "text": "Assembler les éléments li dans un DocumentFragment, puis appeler liste.replaceChildren(fragment) après la boucle pour remplacer la liste en une seule opération."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "mineur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/l-affluence-continue-d-tre-interrog-e-lorsque-l-on",
+       "name": "greenit_agent_l-affluence-continue-d-tre-interrog-e-lorsque-l-on",
+       "shortDescription": {
+        "text": "L’affluence continue d’être interrogée lorsque l’onglet est masqué"
+       },
+       "help": {
+        "text": "Suspendre le minuteur lorsque document.hidden est vrai. Au retour sur l’onglet, actualiser l’affluence si la dernière lecture date d’au moins une minute, puis reprendre la cadence existante."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "mineur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/le-filtre-et-le-tri-chronologique-par-d-faut-ne-di",
+       "name": "greenit_agent_le-filtre-et-le-tri-chronologique-par-d-faut-ne-di",
+       "shortDescription": {
+        "text": "Le filtre et le tri chronologique par défaut ne disposent pas d’index sur debut"
+       },
+       "help": {
+        "text": "Ajouter CREATE INDEX IF NOT EXISTS idx_creneaux_debut ON creneaux(debut) au schéma SQLite. Pour le tri par date, SQLite pourra atteindre le premier créneau à venir et lire les suivants dans l’ordre demandé."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "mineur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/la-m-me-requ-te-sql-d-affluence-est-pr-par-e-chaqu",
+       "name": "greenit_agent_la-m-me-requ-te-sql-d-affluence-est-pr-par-e-chaqu",
+       "shortDescription": {
+        "text": "La même requête SQL d’affluence est préparée à chaque appel"
+       },
+       "help": {
+        "text": "Préparer le SELECT une fois au niveau du module et appeler uniquement .get() dans le gestionnaire de la route."
        },
        "defaultConfiguration": {
         "level": "note"
@@ -251,7 +347,7 @@
      "ruleId": "accessibility/img-alt",
      "level": "error",
      "message": {
-      "text": "Image sans attribut alt\nCorrection : Ajouter alt=\"Plan d’accès à la piscine des Tilleuls\" et relier l’image avec aria-describedby à un paragraphe décrivant la position relative de la piscine, du carrefour et de l’arrêt de bus."
+      "text": "Image sans attribut alt\nCorrection : Ajouter #acces img { max-width: 100%; height: auto; } dans public/css/style.css pour adapter le plan à la largeur disponible tout en conservant ses proportions."
      },
      "locations": [
       {
@@ -275,10 +371,10 @@
      }
     },
     {
-     "ruleId": "accessibility/agent/contraste-insuffisant-de-l-indicateur-de-focus-sur",
+     "ruleId": "accessibility/agent/contraste-du-contour-de-focus-de-2-01-1-sur-fond-b",
      "level": "warning",
      "message": {
-      "text": "Contraste insuffisant de l’indicateur de focus sur fond blanc (RGAA 3.3)\nCorrection : Utiliser #985c00 pour le contour de focus par défaut afin de passer de 2,01:1 à 5,43:1 sur fond blanc. Conserver #f2a900 pour .entete a:focus-visible, où son contraste sur le fond bleu atteint 4,31:1."
+      "text": "Contraste du contour de focus de 2,01:1 sur fond blanc, inférieur au minimum de 3:1 (RGAA 3.3)\nCorrection : Utiliser outline: 3px solid var(--bleu) sur fond blanc et ajouter .entete a:focus-visible { outline-color: #fff; } pour les liens sur fond bleu. Le contraste atteint 8,66:1 dans les deux cas."
      },
      "locations": [
       {
@@ -304,7 +400,7 @@
      "ruleId": "security/deps",
      "level": "warning",
      "message": {
-      "text": "Dépendance vulnérable : compression 1.7.5 (1 vulnérabilité(s) connue(s), gravité max high : CVE-2026-87776)\nCorrection : Mettre compression à jour vers la version 1.8.2 ou ultérieure. [Avis du mainteneur](https://github.com/expressjs/compression/security/advisories/GHSA-vc2v-76pw-4v95)"
+      "text": "Dépendance vulnérable : compression 1.7.5 (1 vulnérabilité(s) connue(s), gravité max high : CVE-2026-87776)\nCorrection : Mettre compression à jour vers la version 1.8.2 ou ultérieure. [Avis de sécurité Express](https://expressjs.com/en/blog/2026-09-30-security-releases/)"
      },
      "locations": [
       {
@@ -331,7 +427,7 @@
      "ruleId": "security/comment-password",
      "level": "warning",
      "message": {
-      "text": "Mot de passe (compte de démo / par défaut) écrit dans un commentaire\nCorrection : Supprimer le mot de passe du code, forcer sa création/changement au premier lancement."
+      "text": "Mot de passe (compte de démo / par défaut) écrit dans un commentaire\nCorrection : Retirer le mot de passe du commentaire, réserver la création du compte au développement et générer un mot de passe propre à chaque initialisation."
      },
      "locations": [
       {
@@ -349,7 +445,34 @@
       "axe": "security",
       "severite": "majeur",
       "sources": [
+       "llm",
        "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/agent/le-temps-de-r-ponse-de-la-connexion-permet-de-dist",
+     "level": "note",
+     "message": {
+      "text": "Le temps de réponse de la connexion permet de distinguer les adresses inscrites\nCorrection : Exécuter bcrypt.compare à chaque tentative avec le hash du compte ou, si le compte est absent, un hash factice précalculé de même coût. Exiger ensuite à la fois un compte existant et une comparaison réussie."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/routes/auth.js"
+        },
+        "region": {
+         "startLine": 18
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "mineur",
+      "sources": [
+       "llm"
       ]
      }
     },
@@ -357,7 +480,7 @@
      "ruleId": "security/long-token",
      "level": "warning",
      "message": {
-      "text": "Jeton d'authentification à durée de vie longue\nCorrection : Limiter la durée du jeton d'accès à 15 minutes. Si une session longue est requise, utiliser un jeton de renouvellement rotatif et révocable côté serveur."
+      "text": "Jeton d'authentification à durée de vie longue\nCorrection : Réduire expiresIn à 15 minutes. Si une session longue est nécessaire, utiliser un jeton de renouvellement révocable avec rotation."
      },
      "locations": [
       {
@@ -381,10 +504,10 @@
      }
     },
     {
-     "ruleId": "security/agent/un-m-me-compte-peut-puiser-les-places-en-r-servant",
+     "ruleId": "security/agent/un-seul-nageur-peut-puiser-les-places-en-r-servant",
      "level": "warning",
      "message": {
-      "text": "Un même compte peut épuiser les places en réservant plusieurs fois le même créneau\nCorrection : Ajouter une contrainte UNIQUE sur le couple creneau_id et nageur_id après traitement des doublons existants. Rejeter les réservations répétées avec un statut 409 et conserver la transaction pour annuler le décrément si l'insertion échoue."
+      "text": "Un seul nageur peut épuiser les places en réservant plusieurs fois le même créneau\nCorrection : Ajouter une contrainte UNIQUE sur (creneau_id, nageur_id) après traitement des doublons existants. En cas de doublon, annuler toute la transaction pour préserver le compteur et renvoyer HTTP 409."
      },
      "locations": [
       {
@@ -407,10 +530,10 @@
      }
     },
     {
-     "ruleId": "security/agent/une-cl-jwt-faible-ou-laiss-e-la-valeur-d-exemple-e",
+     "ruleId": "security/agent/le-serveur-accepte-la-valeur-publique-de-jwt-secre",
      "level": "warning",
      "message": {
-      "text": "Une clé JWT faible ou laissée à la valeur d'exemple est acceptée\nCorrection : Exiger une clé générée par un générateur cryptographique et injectée via le gestionnaire de secrets. Au démarrage, refuser la valeur d'exemple et vérifier que la clé décodée contient au moins 32 octets."
+      "text": "Le serveur accepte la valeur publique de JWT_SECRET fournie dans le modèle .env.example\nCorrection : Refuser le démarrage si JWT_SECRET correspond à la valeur d’exemple. Provisionner une clé HS256 générée à partir d’au moins 32 octets aléatoires."
      },
      "locations": [
       {
@@ -433,36 +556,10 @@
      }
     },
     {
-     "ruleId": "security/agent/express-4-21-2-embarque-path-to-regexp-0-1-12-affe",
+     "ruleId": "security/agent/le-tri-accepte-des-propri-t-s-h-rit-es-qui-rendent",
      "level": "note",
      "message": {
-      "text": "Express 4.21.2 embarque path-to-regexp 0.1.12, affecté par CVE-2026-4867\nCorrection : Mettre Express à jour vers une version qui embarque path-to-regexp 0.1.13 ou une version corrigée ultérieure. Les routes du lot ne réunissent pas la condition de plusieurs paramètres dans un même segment. [Historique des versions Express](https://github.com/expressjs/express/blob/4.x/History.md)"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "package.json"
-        },
-        "region": {
-         "startLine": 19
-        }
-       }
-      }
-     ],
-     "properties": {
-      "axe": "security",
-      "severite": "mineur",
-      "sources": [
-       "llm"
-      ]
-     }
-    },
-    {
-     "ruleId": "security/agent/la-liste-de-tris-accepte-des-propri-t-s-h-rit-es-e",
-     "level": "note",
-     "message": {
-      "text": "La liste de tris accepte des propriétés héritées et peut provoquer une erreur SQL\nCorrection : Exiger que tri soit une chaîne et vérifier qu'elle est une propriété propre de TRI avec Object.hasOwn avant de l'utiliser. Répondre 400 aux valeurs invalides et conserver le tri par défaut si le paramètre est absent."
+      "text": "Le tri accepte des propriétés héritées qui rendent la requête SQL invalide\nCorrection : Vérifier que tri est une chaîne et que Object.hasOwn(TRI, tri) est vrai avant de lire TRI[tri]. Utiliser la colonne debut par défaut."
      },
      "locations": [
       {
@@ -485,10 +582,62 @@
      }
     },
     {
-     "ruleId": "greenit/agent/plan-d-acc-s-charg-d-s-l-ouverture-de-la-page",
+     "ruleId": "security/agent/la-pagination-accepte-des-valeurs-partielles-ou-tr",
      "level": "note",
      "message": {
-      "text": "Plan d’accès chargé dès l’ouverture de la page\nCorrection : Ajouter loading=\"lazy\" à l’image du plan pour différer son chargement jusqu’à l’approche de la section Accès."
+      "text": "La pagination accepte des valeurs partielles ou trop grandes pour produire un OFFSET valide\nCorrection : Utiliser zéro si page est absente. Sinon, exiger une chaîne de chiffres décimaux et rejeter par HTTP 400 toute valeur dépassant le plafond de pagination avant de calculer OFFSET."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/routes/creneaux.js"
+        },
+        "region": {
+         "startLine": 11
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/la-feuille-de-style-et-le-script-sont-servis-sans",
+     "level": "note",
+     "message": {
+      "text": "La feuille de style et le script sont servis sans minification\nCorrection : Générer des versions minifiées de style.css et app.js lors de la préparation du déploiement, puis les référencer dans les pages qui les utilisent. Conserver la compression HTTP déjà activée."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "public/index.html"
+        },
+        "region": {
+         "startLine": 7
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/le-plan-d-acc-s-en-fin-de-page-est-charg-imm-diate",
+     "level": "note",
+     "message": {
+      "text": "Le plan d’accès en fin de page est chargé immédiatement\nCorrection : Ajouter loading=\"lazy\" à l’image du plan pour que le navigateur puisse différer la requête lorsque la section Accès est hors écran."
      },
      "locations": [
       {
@@ -511,10 +660,10 @@
      }
     },
     {
-     "ruleId": "greenit/agent/formateur-de-date-recr-deux-fois-par-cr-neau",
+     "ruleId": "greenit/agent/le-formateur-de-date-est-recr-deux-fois-par-cr-nea",
      "level": "note",
      "message": {
-      "text": "Formateur de date recréé deux fois par créneau\nCorrection : Créer une seule instance d’Intl.DateTimeFormat au niveau du module et formater la date une seule fois par créneau pour réutiliser le résultat dans le texte et le libellé du bouton."
+      "text": "Le formateur de date est recréé deux fois par créneau\nCorrection : Créer une seule instance d’Intl.DateTimeFormat en dehors de formaterHeure. Dans la boucle, formater c.debut une fois et réutiliser le résultat pour le texte et l’attribut aria-label."
      },
      "locations": [
       {
@@ -537,10 +686,10 @@
      }
     },
     {
-     "ruleId": "greenit/agent/insertion-dans-le-dom-chaque-cr-neau",
+     "ruleId": "greenit/agent/chaque-cr-neau-est-ins-r-s-par-ment-dans-la-liste",
      "level": "note",
      "message": {
-      "text": "Insertion dans le DOM à chaque créneau\nCorrection : Construire les éléments de liste dans un DocumentFragment, puis appeler liste.replaceChildren(fragment) une seule fois après la boucle."
+      "text": "Chaque créneau est inséré séparément dans la liste affichée\nCorrection : Assembler les éléments li dans un DocumentFragment, puis appeler liste.replaceChildren(fragment) après la boucle pour remplacer la liste en une seule opération."
      },
      "locations": [
       {
@@ -561,12 +710,90 @@
        "llm"
       ]
      }
+    },
+    {
+     "ruleId": "greenit/agent/l-affluence-continue-d-tre-interrog-e-lorsque-l-on",
+     "level": "note",
+     "message": {
+      "text": "L’affluence continue d’être interrogée lorsque l’onglet est masqué\nCorrection : Suspendre le minuteur lorsque document.hidden est vrai. Au retour sur l’onglet, actualiser l’affluence si la dernière lecture date d’au moins une minute, puis reprendre la cadence existante."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "public/js/app.js"
+        },
+        "region": {
+         "startLine": 58
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/le-filtre-et-le-tri-chronologique-par-d-faut-ne-di",
+     "level": "note",
+     "message": {
+      "text": "Le filtre et le tri chronologique par défaut ne disposent pas d’index sur debut\nCorrection : Ajouter CREATE INDEX IF NOT EXISTS idx_creneaux_debut ON creneaux(debut) au schéma SQLite. Pour le tri par date, SQLite pourra atteindre le premier créneau à venir et lire les suivants dans l’ordre demandé."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/routes/creneaux.js"
+        },
+        "region": {
+         "startLine": 14
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/la-m-me-requ-te-sql-d-affluence-est-pr-par-e-chaqu",
+     "level": "note",
+     "message": {
+      "text": "La même requête SQL d’affluence est préparée à chaque appel\nCorrection : Préparer le SELECT une fois au niveau du module et appeler uniquement .get() dans le gestionnaire de la route."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/routes/creneaux.js"
+        },
+        "region": {
+         "startLine": 21
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
     }
    ],
    "properties": {
     "cible": "https://github.com/RoxaneGall/audit-05-piscine.git",
-    "date": "2026-12-04 13:08",
-    "moteur": "codex + claude"
+    "date": "2026-12-04 14:38",
+    "moteur": "codex/gpt-6.2-astra + claude/claude-opus-5-5"
    }
   }
  ]

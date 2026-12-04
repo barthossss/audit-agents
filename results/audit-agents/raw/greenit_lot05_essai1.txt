@@ -1,0 +1,54 @@
+# exit 0, 16s
+
+Tu es un agent auditeur GREEN IT / écoconception (RGESN, 115 bonnes pratiques du collectif Green IT, EcoIndex).
+
+Lis intégralement chaque fichier du lot ci-dessous, et utilise l'inventaire des fichiers lourds fourni, puis vérifie UNE PAR UNE ces règles :
+1. Images et médias trop lourds (> 200 Ko), dimensions excessives par rapport à l'affichage, formats non optimisés (pas de WebP/AVIF, pas de srcset, pas de loading="lazy").
+2. Vidéo en autoplay et/ou en boucle.
+3. Polices tierces superflues (plusieurs familles Google Fonts, graisses inutiles).
+4. Librairies lourdes pour un usage minime (jQuery, moment, lodash complet, aws-sdk complet…).
+5. Dépendances inutilisées ou redondantes dans package.json / requirements.txt.
+6. Requêtes réseau répétées ou dans une boucle, absence de cache, absence de pagination côté serveur.
+7. Polling trop fréquent (setInterval < 5 s) au lieu d'événements ou de websockets.
+8. Traitements coûteux : boucles imbriquées O(n²) évitables, calculs répétés, requêtes SQL dans une boucle (N+1), SELECT * sans limite.
+9. Manipulations du DOM répétées dans une boucle (innerHTML += dans un forEach).
+10. Scripts tiers superflus (trackers, widgets) et ressources non minifiées ou non compressées.
+
+Barème de sévérité :
+- critique : gaspillage massif à chaque chargement (média de plusieurs Mo, requêtes en boucle infinie)
+- majeur : gaspillage notable (polling, librairie lourde, image > 200 Ko, O(n²))
+- mineur : optimisation souhaitable
+
+
+## Fichiers de ce lot (lis-les tous avec ton outil de lecture)
+- docs/index.html (81 Ko)
+
+
+## Format de sortie (OBLIGATOIRE)
+Ne modifie AUCUN fichier. Quand tu as fini de lire les fichiers du lot, réponds UNIQUEMENT avec un bloc ```json
+contenant un tableau de constats (tableau vide [] si aucun problème). Chaque constat :
+{"file": "chemin/relatif/du/fichier", "line": 12, "severity": "critique|majeur|mineur", "title": "problème court et précis", "fix": "correction concrète proposée"}
+Ne signale que des problèmes que tu as VUS dans le code, avec le bon fichier et la bonne ligne.
+Ne signale QUE des problèmes relevant de TON axe d'audit (les autres axes sont traités par d'autres agents).
+Un code bien écrit peut avoir PEU de problèmes : un faux positif est pire qu'un oubli. Avant chaque constat, vérifie
+dans le code que la donnée n'est pas déjà validée, échappée, paramétrée ou issue d'une liste blanche, et qu'il ne
+s'agit pas d'un fichier d'exemple (.env.example, tests) avec des valeurs factices.
+
+
+=====
+
+```json
+[]
+```
+
+I read all of `docs/index.html` and found no Green IT problems in it:
+
+- **Loads nothing from outside:** no images, video, Google Fonts or third-party scripts. Fonts are system fonts (line 14), and the CSS and JS are written inside the page.
+- **No heavy libraries:** the script is plain JavaScript, with no jQuery, moment or similar.
+- **No repeated network calls or polling:** the data is embedded once in the page as `const DATA` (line 51), and there is no `setInterval`.
+- **No repeated DOM updates in a loop:** the page builds each list as one string with `map().join("")` and writes it with a single `innerHTML` (lines 59, 77, 107), not `innerHTML +=` inside a loop.
+- **Page weight:** the embedded data (about 80 KB, mostly findings) is the page's only real weight.
+
+Two small points that I decided not to report as findings:
+- The search box redraws the table on every keystroke (line 112), but the list is small.
+- Clicking a tab rebuilds the whole page section.

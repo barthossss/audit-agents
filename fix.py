@@ -20,7 +20,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from auditor import backends, checkfix
+from auditor import backends, checkfix, compare, ghproject
 from auditor.inventory import MEDIA
 
 AXES = {"accessibility": ("accessibilite", "3b5bdb", "Accessibilité"),
@@ -85,6 +85,8 @@ def main():
     ap.add_argument("--min-severity", default="majeur", choices=ORDER)
     ap.add_argument("--engine", default="codex", help="agent qui écrit les correctifs : codex[/modèle] ou claude[/modèle]")
     ap.add_argument("--issues-only", action="store_true", help="créer les issues sans proposer de PR")
+    ap.add_argument("--project", action="store_true",
+                    help="un GitHub Project par dépôt audité, lié au fork, avec toutes ses issues (champs Axe, Sévérité)")
     ap.add_argument("--dry-run", action="store_true", help="afficher le plan sans rien créer")
     ap.add_argument("--timeout", type=int, default=1200)
     ap.add_argument("--check-prs", action="store_true", help="vérifier les PR de correctifs existantes et commenter")
@@ -123,21 +125,15 @@ def main():
         gh("label", "create", name, "--repo", fork, "--color", color, "--description", label, "--force")
     for sev, color in SEVS.items():
         gh("label", "create", sev, "--repo", fork, "--color", color, "--force")
-    existing = json.loads(gh("issue", "list", "--repo", fork, "--state", "all", "--limit", "500", "--json", "number,body"))
-    known = {mk: i["number"] for i in existing for mk in re.findall(r"audit-agents:[0-9a-f]{12}", i["body"] or "")}
+    sync_issues(fork, branch, findings, data["meta"])
     by_axis = {}
     for f in findings:
-        mk = marker(f)
-        if mk in known:
-            num = known[mk]
-        else:
-            url = gh("issue", "create", "--repo", fork, "--title", f"[{AXES[f['axis']][2]}] {f['title'][:180]}",
-                     "--label", f"{AXES[f['axis']][0]},{f['severity']}", "--body-file", "-",
-                     input=issue_body(f, fork, branch))
-            num = int(url.rstrip("/").rsplit("/", 1)[-1])
-        f["issue"] = num
         by_axis.setdefault(f["axis"], []).append(f)
-        print(f"  issue #{num} [{f['axis']}/{f['severity']}] {f['title'][:80]}")
+    links = {"upstream": f"https://github.com/{upstream}", "mirror": f"https://github.com/{fork}", "branch": branch,
+             "issues": f"https://github.com/{fork}/issues"}
+    if a.project:
+        links["project"] = ghproject.sync(fork, me, findings, log=print)
+    (res / "github.json").write_text(json.dumps(links, indent=2))  # read by dashboard.py
     (res / "issues.json").write_text(json.dumps(
         [{"issue": f["issue"], "axis": f["axis"], "severity": f["severity"], "file": f["file"], "line": f["line"],
           "title": f["title"]} for f in findings], ensure_ascii=False, indent=2))
@@ -184,6 +180,58 @@ def main():
             print(f"  PR : {url}")
     (res / "pull_requests.json").write_text(json.dumps(prs, indent=2))
     print(f"\n{len(findings)} issue(s), {len(prs)} PR sur https://github.com/{fork}")
+
+
+LABEL_AXIS = {v[0]: k for k, v in AXES.items()}
+GONE = ("non-retrouve", "8c8c8c", "Constat absent du dernier audit : à confirmer")
+GONE_MARK = "<!-- audit-agents:gone -->"
+
+
+def parse_issue(i):
+    """Rebuild the finding behind an issue of ours (axis, severity, file, line, title) from its labels and body."""
+    names = [l["name"] for l in i.get("labels", [])]
+    loc = re.search(r"\*\*Emplacement\*\* : \[`([^`:]+)(?::(\d+))?`\]", i["body"] or "")
+    title = re.search(r"### Problème\n(.+)", i["body"] or "")
+    return {"axis": next((LABEL_AXIS[n] for n in names if n in LABEL_AXIS), None),
+            "severity": next((n for n in names if n in SEVS), None), "number": i["number"], "state": i["state"],
+            "labels": names, "file": loc and loc.group(1), "line": loc and loc.group(2) and int(loc.group(2)),
+            "title": title.group(1).strip() if title else i["title"]}
+
+
+def sync_issues(fork, branch, findings, meta):
+    """One issue per finding, without duplicates across audits: a finding is paired with an existing issue by the
+    same matching as the audit comparison (auditor/compare.py), so a reworded finding keeps its issue. Severity
+    labels follow the latest audit; open issues whose finding was not found again are labelled, never closed."""
+    existing = json.loads(gh("issue", "list", "--repo", fork, "--state", "all", "--limit", "500",
+                             "--json", "number,body,labels,state,title"))
+    ours = [x for x in map(parse_issue, (i for i in existing if "audit-agents:" in (i["body"] or ""))) if x["axis"]]
+    pairs, new, missing = compare.pair(ours, findings)
+    gh("label", "create", GONE[0], "--repo", fork, "--color", GONE[1], "--description", GONE[2], "--force")
+    for old, f in pairs:
+        f["issue"] = old["number"]
+        edit = []
+        if old["severity"] != f["severity"]:
+            edit += ["--add-label", f["severity"]] + (["--remove-label", old["severity"]] if old["severity"] else [])
+        if GONE[0] in old["labels"]:
+            edit += ["--remove-label", GONE[0]]
+        if edit:
+            gh("issue", "edit", str(old["number"]), "--repo", fork, *edit, check=False)
+        print(f"  issue #{f['issue']} (existante) [{f['axis']}/{f['severity']}] {f['title'][:70]}")
+    for f in new:
+        url = gh("issue", "create", "--repo", fork, "--title", f"[{AXES[f['axis']][2]}] {f['title'][:180]}",
+                 "--label", f"{AXES[f['axis']][0]},{f['severity']}", "--body-file", "-",
+                 input=issue_body(f, fork, branch))
+        f["issue"] = int(url.rstrip("/").rsplit("/", 1)[-1])
+        print(f"  issue #{f['issue']} (nouvelle) [{f['axis']}/{f['severity']}] {f['title'][:70]}")
+    engine = (meta.get("models") or {}).get("agents") or meta.get("model")
+    for old in missing:
+        if old["state"] == "OPEN" and GONE[0] not in old["labels"]:
+            gh("issue", "edit", str(old["number"]), "--repo", fork, "--add-label", GONE[0], check=False)
+            gh("issue", "comment", str(old["number"]), "--repo", fork, "--body",
+               f"Constat non retrouvé par l'audit du {meta['date']} (`{engine}`), sur le même code. "
+               f"Il reste ouvert : à confirmer par une relecture.\n{GONE_MARK}", check=False)
+            print(f"  issue #{old['number']} non retrouvée → label {GONE[0]}")
+    print(f"{len(pairs)} issue(s) reprise(s), {len(new)} créée(s), {len(missing)} sans constat correspondant")
 
 
 CHECK_MARK = "<!-- audit-agents:check -->"

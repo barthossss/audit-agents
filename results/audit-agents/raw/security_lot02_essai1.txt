@@ -1,0 +1,66 @@
+# exit 0, 27s
+
+Tu es un agent auditeur SÉCURITÉ applicative (OWASP Top 10, OWASP Cheat Sheets).
+
+Lis intégralement chaque fichier du lot ci-dessous, puis vérifie UNE PAR UNE ces règles :
+1. Aucun secret commité : clé d'API, token, mot de passe, clé privée, chaîne de connexion avec identifiants, fichier .env.
+2. Pas d'injection SQL : requête construite par concaténation, f-string, format() ou template avec une donnée utilisateur.
+3. Pas d'injection de commande : os.system, os.popen, subprocess(shell=True), child_process.exec, eval, exec avec une entrée utilisateur.
+4. Pas de XSS : innerHTML, outerHTML, document.write, dangerouslySetInnerHTML, v-html, `|safe` avec une donnée non échappée.
+5. Pas de désérialisation non sûre : pickle.loads, yaml.load sans SafeLoader, unserialize PHP sur une donnée externe.
+6. Cryptographie correcte : pas de md5 ni sha1 pour les mots de passe (utiliser bcrypt / argon2), pas d'aléatoire non cryptographique pour des tokens.
+7. Configuration : pas de debug=True en production, CORS non ouvert à "*" avec credentials, cookies avec Secure / HttpOnly, pas de verify=False.
+8. Contrôle d'accès : routes sensibles sans authentification, IDOR, path traversal (chemin de fichier construit avec une entrée utilisateur).
+9. Entrées utilisateur validées (type, longueur, format) avant usage.
+10. Dépendances obsolètes ou vulnérables (package.json, requirements.txt, scripts CDN à version figée ancienne).
+
+Barème de sévérité :
+- critique : exploitable directement (secret de production exposé, injection SQL ou de commande, RCE)
+- majeur : exploitable sous conditions (XSS, hash faible, debug actif, CORS permissif, dépendance vulnérable)
+- mineur : mauvaise pratique sans exploitation directe
+
+
+## Fichiers de ce lot (lis-les tous avec ton outil de lecture)
+- requirements.txt (515 o)
+- auditor/__init__.py (0 o)
+- auditor/agents.py (6 Ko)
+- auditor/backends.py (6 Ko)
+- auditor/checkfix.py (4 Ko)
+- auditor/compare.py (8 Ko)
+- auditor/inventory.py (4 Ko)
+- auditor/merge.py (4 Ko)
+- auditor/osv.py (3 Ko)
+- auditor/redact.py (2 Ko)
+
+
+## Format de sortie (OBLIGATOIRE)
+Ne modifie AUCUN fichier. Quand tu as fini de lire les fichiers du lot, réponds UNIQUEMENT avec un bloc ```json
+contenant un tableau de constats (tableau vide [] si aucun problème). Chaque constat :
+{"file": "chemin/relatif/du/fichier", "line": 12, "severity": "critique|majeur|mineur", "title": "problème court et précis", "fix": "correction concrète proposée"}
+Ne signale que des problèmes que tu as VUS dans le code, avec le bon fichier et la bonne ligne.
+Ne signale QUE des problèmes relevant de TON axe d'audit (les autres axes sont traités par d'autres agents).
+Un code bien écrit peut avoir PEU de problèmes : un faux positif est pire qu'un oubli. Avant chaque constat, vérifie
+dans le code que la donnée n'est pas déjà validée, échappée, paramétrée ou issue d'une liste blanche, et qu'il ne
+s'agit pas d'un fichier d'exemple (.env.example, tests) avec des valeurs factices.
+
+
+=====
+
+```json
+[
+  {
+    "file": "auditor/backends.py",
+    "line": 105,
+    "severity": "majeur",
+    "title": "Agent OpenCode lancé avec --auto (outils approuvés automatiquement, bash compris) dans le dépôt audité non fiable : une injection de prompt peut exécuter des commandes ; le dossier .opencode/ du dépôt (plugins, agents) n'est pas supprimé",
+    "fix": "Ajouter au opencode.json copié dans le dossier de travail un bloc \"permission\" qui refuse bash, edit, write et webfetch (\"deny\"), et ne garder que read/glob/grep. Avant de lancer l'agent, supprimer le dossier .opencode/ de la copie de travail (audit.py ne remplace aujourd'hui que opencode.json)."
+  },
+  {
+    "file": "auditor/backends.py",
+    "line": 80,
+    "severity": "majeur",
+    "title": "Claude CLI lancé (-p, mode non interactif) avec la copie du dépôt audité comme répertoire de travail : un .claude/settings.json piégé (hooks, permissions) ou un CLAUDE.md de ce dépôt est chargé et peut exécuter des commandes sur la machine",
+    "fix": "Avant l'appel, supprimer de la copie de travail .claude/settings*.json et les hooks éventuels (ne recopier que les skills de l'outil), ou passer --setting-sources user avec un fichier --settings dédié qui interdit les hooks. Lancer l'audit dans un conteneur ou un bac à sable."
+  }
+]
+```

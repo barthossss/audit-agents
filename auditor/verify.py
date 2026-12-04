@@ -84,16 +84,31 @@ def check_one(f: dict, root: Path, model: str, deadline=None) -> str:
     return "kept"
 
 
-def verify(findings: list[dict], root: Path, model: str, log, deadline=None) -> tuple[list[dict], list[dict]]:
+def check_n(f: dict, root: Path, model: str, deadline=None, passes: int = 1) -> str:
+    """A finding is rejected only if `passes` independent checks all call it a false positive: one verdict of
+    an LLM is noisy, and losing a true positive costs more than keeping a doubtful finding."""
+    reasons = []
+    for _ in range(max(1, passes)):
+        if check_one(f, root, model, deadline) == "kept":
+            if reasons:
+                f["verification"] = f"confirmé au passage {len(reasons) + 1} (rejeté avant : {reasons[0][:150]})"
+            return "kept"
+        reasons.append(f.get("verification", ""))
+    f["verification"] = f"rejeté par {len(reasons)} passage(s) : {reasons[-1]}"[:300]
+    return "rejected"
+
+
+def verify(findings: list[dict], root: Path, model: str, log, deadline=None, passes: int = 1) -> tuple[list[dict], list[dict]]:
     """Check the LLM-only findings. Findings confirmed by the deterministic pre-scan are kept as is.
     Returns (kept, rejected); on any error a finding is kept (never lose a true positive to a crash).
     Cloud verifiers run 4 checks in parallel; a local model runs them one by one (single GPU)."""
     from concurrent.futures import ThreadPoolExecutor
     todo = [f for f in findings if f["sources"] == ["llm"]]
-    log(f"Agent vérificateur ({model}) : {len(todo)} constats à contre-vérifier")
+    log(f"Agent vérificateur ({model}) : {len(todo)} constats à contre-vérifier"
+        + (f", rejet confirmé par {passes} passages" if passes > 1 else ""))
     workers = 1 if backends.engine(model)[0] == "ollama" else 4
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        verdicts = dict(zip(map(id, todo), pool.map(lambda f: check_one(f, root, model, deadline), todo)))
+        verdicts = dict(zip(map(id, todo), pool.map(lambda f: check_n(f, root, model, deadline, passes), todo)))
     kept = [f for f in findings if verdicts.get(id(f), "kept") == "kept"]
     rejected = [f for f in findings if verdicts.get(id(f)) == "rejected"]
     log(f"Agent vérificateur : {len(rejected)} faux positif(s) écarté(s), {len(kept)} constats conservés")

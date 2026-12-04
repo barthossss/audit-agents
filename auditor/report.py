@@ -19,7 +19,7 @@ def markdown(meta, findings):
     c = Counter((f["axis"], f["severity"]) for f in findings)
     L = [f"# Rapport d'audit : `{meta['target']}`", "",
          f"- **Date** : {meta['date']}",
-         f"- **Moteur** : agents `{meta['model']}`" + (f", vérificateur `{meta['verifier']}`" if meta.get("verifier") else "") if meta["model"] else "- **Mode** : pré-scan seul (sans LLM)",
+         f"- **Moteur** : agents `{(meta.get('models') or {}).get('agents') or meta['model']}`" + (f", vérificateur `{(meta.get('models') or {}).get('verifier') or meta['verifier']}`" if meta.get("verifier") else "") if meta["model"] else "- **Mode** : pré-scan seul (sans LLM)",
          f"- **Fichiers analysés** : {meta['files']} ({meta['text_files']} fichiers texte)",
          f"- **Durée** : {meta['seconds'] / 60:.1f} min",
          f"- **Constats** : {len(findings)}",
@@ -62,15 +62,17 @@ def append_history(out_dir, meta, findings):
     """One line per finished audit: lets the dashboard show how a repository evolves after fixes."""
     c = Counter((f["axis"], f["severity"]) for f in findings)
     entry = {"date": meta["date"], "model": meta.get("model"), "verifier": meta.get("verifier"),
+             "models": meta.get("models"), "commit": meta.get("commit"), "comparison": meta.get("comparison"),
              "status": meta.get("status"), "total": len(findings),
              "counts": {ax: {s: c[(ax, s)] for s in SEVERITIES} for ax in AXIS_TITLES}}
     with open(out_dir / "history.jsonl", "a") as fh:
         fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
 
-def write(out_dir, meta, findings):
+def write(out_dir, meta, findings, comparison_md=None):
     # secrets found in the audited repo must never be written (push protection, leak)
-    (out_dir / "AUDIT.md").write_text(redact(markdown(meta, findings)))
+    md = markdown(meta, findings) + ("\n\n" + comparison_md + "\n" if comparison_md else "")
+    (out_dir / "AUDIT.md").write_text(redact(md))
     (out_dir / "findings.json").write_text(json.dumps(redact_obj({"meta": meta, "findings": findings}),
                                                       ensure_ascii=False, indent=2))
     sarif.write(out_dir, meta, findings)

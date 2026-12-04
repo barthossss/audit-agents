@@ -2,9 +2,9 @@
   "meta": {
     "target": "https://github.com/RoxaneGall/audit-05-piscine.git",
     "name": "audit-05-piscine",
-    "date": "2026-12-04 13:08",
-    "model": "codex",
-    "verifier": "claude",
+    "date": "2026-12-04 14:38",
+    "model": "codex/gpt-6.2-astra",
+    "verifier": "claude/claude-opus-5-5",
     "axes": [
       "accessibility",
       "security",
@@ -12,35 +12,50 @@
     ],
     "files": 19,
     "text_files": 16,
-    "seconds": 122.2,
+    "seconds": 112.6,
     "agent_stats": {
       "accessibility": {
         "batches": 1,
         "done": 1,
         "skipped": 0,
-        "seconds": 30.148382425308228,
+        "seconds": 23.92405915260315,
         "failures": 0
       },
       "security": {
         "batches": 1,
         "done": 1,
         "skipped": 0,
-        "seconds": 53.034849882125854,
+        "seconds": 35.728699684143066,
         "failures": 0
       },
       "greenit": {
         "batches": 1,
         "done": 1,
         "skipped": 0,
-        "seconds": 16.51469850540161,
+        "seconds": 29.949541568756104,
         "failures": 0
       }
     },
-    "llm_findings": 16,
+    "llm_findings": 18,
     "static_findings": 4,
     "dropped": 0,
-    "rejected": 4,
-    "status": "complet"
+    "rejected": 0,
+    "status": "complet",
+    "commit": "27b258a3daf1f6840b40080934cf1983cc44e8e6",
+    "models": {
+      "agents": "codex/gpt-6.2-astra",
+      "verifier": "claude/claude-opus-5-5"
+    },
+    "comparison": {
+      "previous_date": "2026-12-04 13:08",
+      "code_changed": false,
+      "matched": 11,
+      "new": 6,
+      "not_found": 1,
+      "regressions": 0,
+      "fixed": 0,
+      "severity_changes": 0
+    }
   },
   "findings": [
     {
@@ -49,7 +64,7 @@
       "file": "public/index.html",
       "line": 68,
       "title": "Image sans attribut alt",
-      "fix": "Ajouter alt=\"Plan d’accès à la piscine des Tilleuls\" et relier l’image avec aria-describedby à un paragraphe décrivant la position relative de la piscine, du carrefour et de l’arrêt de bus.",
+      "fix": "Ajouter #acces img { max-width: 100%; height: auto; } dans public/css/style.css pour adapter le plan à la largeur disponible tout en conservant ses proportions.",
       "rule": "img-alt",
       "sources": [
         "llm",
@@ -61,13 +76,13 @@
       "severity": "majeur",
       "file": "public/css/style.css",
       "line": 20,
-      "title": "Contraste insuffisant de l’indicateur de focus sur fond blanc (RGAA 3.3)",
-      "fix": "Utiliser #985c00 pour le contour de focus par défaut afin de passer de 2,01:1 à 5,43:1 sur fond blanc. Conserver #f2a900 pour .entete a:focus-visible, où son contraste sur le fond bleu atteint 4,31:1.",
+      "title": "Contraste du contour de focus de 2,01:1 sur fond blanc, inférieur au minimum de 3:1 (RGAA 3.3)",
+      "fix": "Utiliser outline: 3px solid var(--bleu) sur fond blanc et ajouter .entete a:focus-visible { outline-color: #fff; } pour les liens sur fond bleu. Le contraste atteint 8,66:1 dans les deux cas.",
       "rule": null,
       "sources": [
         "llm"
       ],
-      "verification": "Le contour de focus par défaut #f2a900 (ligne 20) ne contraste qu'à environ 2,01:1 sur le fond blanc #ffffff, sous le seuil de 3:1 exigé pour les composants d'interface (RGAA 3.3 / WCAG 1.4.11), alors que #985c00 atteint 5,43:1 et que #f2a900 reste conforme sur le bleu #0b4f7c (environ 4,3:1)."
+      "verification": "Ligne 20, le contour de focus `3px solid #f2a900` sur fond blanc (`--fond: #ffffff`) donne un contraste d'environ 1,9:1 (le constat annonce 2,01:1), donc sous le minimum de 3:1 exigé pour un composant d'interface (RGAA 3.3), même s'il atteint environ 4,6:1 sur le fond bleu de l'en-tête."
     },
     {
       "axis": "security",
@@ -75,7 +90,7 @@
       "file": "package.json",
       "line": 18,
       "title": "Dépendance vulnérable : compression 1.7.5 (1 vulnérabilité(s) connue(s), gravité max high : CVE-2026-87776)",
-      "fix": "Mettre compression à jour vers la version 1.8.2 ou ultérieure. [Avis du mainteneur](https://github.com/expressjs/compression/security/advisories/GHSA-vc2v-76pw-4v95)",
+      "fix": "Mettre compression à jour vers la version 1.8.2 ou ultérieure. [Avis de sécurité Express](https://expressjs.com/en/blog/2026-09-30-security-releases/)",
       "rule": "deps",
       "sources": [
         "llm",
@@ -88,11 +103,25 @@
       "file": "scripts/initialiser.js",
       "line": 1,
       "title": "Mot de passe (compte de démo / par défaut) écrit dans un commentaire",
-      "fix": "Supprimer le mot de passe du code, forcer sa création/changement au premier lancement.",
+      "fix": "Retirer le mot de passe du commentaire, réserver la création du compte au développement et générer un mot de passe propre à chaque initialisation.",
       "rule": "comment-password",
       "sources": [
+        "llm",
         "static"
       ]
+    },
+    {
+      "axis": "security",
+      "severity": "mineur",
+      "file": "src/routes/auth.js",
+      "line": 18,
+      "title": "Le temps de réponse de la connexion permet de distinguer les adresses inscrites",
+      "fix": "Exécuter bcrypt.compare à chaque tentative avec le hash du compte ou, si le compte est absent, un hash factice précalculé de même coût. Exiger ensuite à la fois un compte existant et une comparaison réussie.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "À la ligne 18, le `&&` court-circuite `bcrypt.compare` quand l'email n'existe pas : la réponse est alors nettement plus rapide (environ quelques ms contre des dizaines de ms) et révèle quelles adresses sont inscrites. Le message générique ne masque pas cette différence de temps, et le limiteur par I"
     },
     {
       "axis": "security",
@@ -100,7 +129,7 @@
       "file": "src/routes/auth.js",
       "line": 20,
       "title": "Jeton d'authentification à durée de vie longue",
-      "fix": "Limiter la durée du jeton d'accès à 15 minutes. Si une session longue est requise, utiliser un jeton de renouvellement rotatif et révocable côté serveur.",
+      "fix": "Réduire expiresIn à 15 minutes. Si une session longue est nécessaire, utiliser un jeton de renouvellement révocable avec rotation.",
       "rule": "long-token",
       "sources": [
         "llm",
@@ -112,47 +141,34 @@
       "severity": "majeur",
       "file": "src/routes/creneaux.js",
       "line": 27,
-      "title": "Un même compte peut épuiser les places en réservant plusieurs fois le même créneau",
-      "fix": "Ajouter une contrainte UNIQUE sur le couple creneau_id et nageur_id après traitement des doublons existants. Rejeter les réservations répétées avec un statut 409 et conserver la transaction pour annuler le décrément si l'insertion échoue.",
+      "title": "Un seul nageur peut épuiser les places en réservant plusieurs fois le même créneau",
+      "fix": "Ajouter une contrainte UNIQUE sur (creneau_id, nageur_id) après traitement des doublons existants. En cas de doublon, annuler toute la transaction pour préserver le compteur et renvoyer HTTP 409.",
       "rule": null,
       "sources": [
         "llm"
       ],
-      "verification": "La transaction `reserver` décrémente `places_restantes` puis insère la réservation sans vérifier si ce nageur a déjà réservé ce créneau. Aucune contrainte UNIQUE n'apparaît dans le code montré, donc un utilisateur authentifié peut appeler `POST /:id/reservation` en boucle et prendre toutes les place"
+      "verification": "La transaction `reserver` (lignes 26-32) retire une place puis insère la réservation sans vérifier si ce nageur a déjà réservé ce créneau. Un utilisateur authentifié peut donc appeler plusieurs fois POST /:id/reservation et vider toutes les places, ce qui empêche les autres nageurs de réserver (fail"
     },
     {
       "axis": "security",
       "severity": "majeur",
       "file": "src/server.js",
       "line": 9,
-      "title": "Une clé JWT faible ou laissée à la valeur d'exemple est acceptée",
-      "fix": "Exiger une clé générée par un générateur cryptographique et injectée via le gestionnaire de secrets. Au démarrage, refuser la valeur d'exemple et vérifier que la clé décodée contient au moins 32 octets.",
+      "title": "Le serveur accepte la valeur publique de JWT_SECRET fournie dans le modèle .env.example",
+      "fix": "Refuser le démarrage si JWT_SECRET correspond à la valeur d’exemple. Provisionner une clé HS256 générée à partir d’au moins 32 octets aléatoires.",
       "rule": null,
       "sources": [
         "llm"
       ],
-      "verification": "Ligne 9, le code vérifie seulement que JWT_SECRET existe. Une valeur courte, faible ou copiée de .env.example passe donc le contrôle au démarrage et sert à signer les jetons."
-    },
-    {
-      "axis": "security",
-      "severity": "mineur",
-      "file": "package.json",
-      "line": 19,
-      "title": "Express 4.21.2 embarque path-to-regexp 0.1.12, affecté par CVE-2026-4867",
-      "fix": "Mettre Express à jour vers une version qui embarque path-to-regexp 0.1.13 ou une version corrigée ultérieure. Les routes du lot ne réunissent pas la condition de plusieurs paramètres dans un même segment. [Historique des versions Express](https://github.com/expressjs/express/blob/4.x/History.md)",
-      "rule": null,
-      "sources": [
-        "llm"
-      ],
-      "verification": "Le package.json fixe Express à la version exacte 4.21.2, qui dépend lui-même de path-to-regexp 0.1.12 en version exacte. Le composant vulnérable est donc bien embarqué. Comme le constat le précise, aucune route du lot n'a plusieurs paramètres dans un même segment, donc la faille n'est pas exploitabl"
+      "verification": "La ligne 9 vérifie seulement que JWT_SECRET est défini, sans contrôler sa valeur ni sa longueur : si quelqu'un copie la valeur publique de .env.example, le serveur démarre quand même, et n'importe qui peut alors forger des jetons JWT valides (le contenu de .env.example n'est pas montré, mais rien da"
     },
     {
       "axis": "security",
       "severity": "mineur",
       "file": "src/routes/creneaux.js",
       "line": 10,
-      "title": "La liste de tris accepte des propriétés héritées et peut provoquer une erreur SQL",
-      "fix": "Exiger que tri soit une chaîne et vérifier qu'elle est une propriété propre de TRI avec Object.hasOwn avant de l'utiliser. Répondre 400 aux valeurs invalides et conserver le tri par défaut si le paramètre est absent.",
+      "title": "Le tri accepte des propriétés héritées qui rendent la requête SQL invalide",
+      "fix": "Vérifier que tri est une chaîne et que Object.hasOwn(TRI, tri) est vrai avant de lire TRI[tri]. Utiliser la colonne debut par défaut.",
       "rule": null,
       "sources": [
         "llm"
@@ -160,43 +176,108 @@
       "verification": ""
     },
     {
-      "axis": "greenit",
+      "axis": "security",
       "severity": "mineur",
-      "file": "public/index.html",
-      "line": 68,
-      "title": "Plan d’accès chargé dès l’ouverture de la page",
-      "fix": "Ajouter loading=\"lazy\" à l’image du plan pour différer son chargement jusqu’à l’approche de la section Accès.",
+      "file": "src/routes/creneaux.js",
+      "line": 11,
+      "title": "La pagination accepte des valeurs partielles ou trop grandes pour produire un OFFSET valide",
+      "fix": "Utiliser zéro si page est absente. Sinon, exiger une chaîne de chiffres décimaux et rejeter par HTTP 400 toute valeur dépassant le plafond de pagination avant de calculer OFFSET.",
       "rule": null,
       "sources": [
         "llm"
       ],
-      "verification": "L'image img/plan.svg (ligne 68) se trouve dans la dernière section de la page, sous le tableau, la jauge et le formulaire, donc probablement hors de l'écran au chargement, et elle n'a pas d'attribut loading=\"lazy\" : elle est téléchargée même si l'utilisateur ne fait jamais défiler la page, ce qui re"
+      "verification": "La ligne 11 accepte des valeurs partielles (parseInt(\"5abc\") donne 5) et n'impose aucun plafond, donc une page énorme produit un OFFSET non entier ou infini que SQLite rejette avec une erreur 500 au lieu d'un 400 ; il n'y a toutefois pas d'injection, car la valeur est paramétrée et bornée à 0 au min"
+    },
+    {
+      "axis": "greenit",
+      "severity": "mineur",
+      "file": "public/index.html",
+      "line": 7,
+      "title": "La feuille de style et le script sont servis sans minification",
+      "fix": "Générer des versions minifiées de style.css et app.js lors de la préparation du déploiement, puis les référencer dans les pages qui les utilisent. Conserver la compression HTTP déjà activée.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "La page charge directement css/style.css et js/app.js (lignes 7-8), sans version .min ni étape de build visible ; je n'ai pas pu ouvrir ces deux fichiers (absents du répertoire), mais minifier relève bien du Green IT, avec un gain faible sur une si petite page, d'autant que la compression HTTP serai"
+    },
+    {
+      "axis": "greenit",
+      "severity": "mineur",
+      "file": "public/index.html",
+      "line": 68,
+      "title": "Le plan d’accès en fin de page est chargé immédiatement",
+      "fix": "Ajouter loading=\"lazy\" à l’image du plan pour que le navigateur puisse différer la requête lorsque la section Accès est hors écran.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "L'image img/plan.svg (ligne 68) se trouve dans la dernière section de la page et n'a pas d'attribut loading=\"lazy\" : le navigateur la télécharge dès le chargement, même si la section n'est jamais affichée. Le gain reste faible pour un SVG de 480×300, d'où la sévérité mineure."
     },
     {
       "axis": "greenit",
       "severity": "mineur",
       "file": "public/js/app.js",
       "line": 4,
-      "title": "Formateur de date recréé deux fois par créneau",
-      "fix": "Créer une seule instance d’Intl.DateTimeFormat au niveau du module et formater la date une seule fois par créneau pour réutiliser le résultat dans le texte et le libellé du bouton.",
+      "title": "Le formateur de date est recréé deux fois par créneau",
+      "fix": "Créer une seule instance d’Intl.DateTimeFormat en dehors de formaterHeure. Dans la boucle, formater c.debut une fois et réutiliser le résultat pour le texte et l’attribut aria-label.",
       "rule": null,
       "sources": [
         "llm"
       ],
-      "verification": "La ligne 4 crée un nouvel objet Intl.DateTimeFormat à chaque appel de formaterHeure, et cette fonction est appelée deux fois par créneau avec la même date (lignes 28 et 32). C'est un calcul en double, ce qui relève bien de l'écoconception, mais l'impact reste faible."
+      "verification": "Ligne 4 : formaterHeure crée un nouvel Intl.DateTimeFormat à chaque appel, et la boucle l'appelle deux fois par créneau avec la même valeur c.debut (lignes 28 et 32) ; il y a donc deux constructions coûteuses et un double formatage inutiles à chaque élément, ce qui relève bien du Green IT, avec un i"
     },
     {
       "axis": "greenit",
       "severity": "mineur",
       "file": "public/js/app.js",
       "line": 35,
-      "title": "Insertion dans le DOM à chaque créneau",
-      "fix": "Construire les éléments de liste dans un DocumentFragment, puis appeler liste.replaceChildren(fragment) une seule fois après la boucle.",
+      "title": "Chaque créneau est inséré séparément dans la liste affichée",
+      "fix": "Assembler les éléments li dans un DocumentFragment, puis appeler liste.replaceChildren(fragment) après la boucle pour remplacer la liste en une seule opération.",
       "rule": null,
       "sources": [
         "llm"
       ],
-      "verification": "Ligne 35, `liste.appendChild(li)` ajoute chaque créneau directement dans le DOM affiché, à chaque tour de boucle. Comme aucune lecture de mise en page n'a lieu entre deux ajouts, le navigateur regroupe les recalculs et le gain d'un DocumentFragment reste faible : c'est un vrai constat Green IT, mais"
+      "verification": "Ligne 35, `liste.appendChild(li)` ajoute chaque créneau un par un à la liste déjà affichée, à chaque chargement et après chaque réservation ; l'impact reste faible, car rien dans la boucle ne force le navigateur à recalculer la mise en page, mais regrouper les éléments dans un DocumentFragment puis "
+    },
+    {
+      "axis": "greenit",
+      "severity": "mineur",
+      "file": "public/js/app.js",
+      "line": 58,
+      "title": "L’affluence continue d’être interrogée lorsque l’onglet est masqué",
+      "fix": "Suspendre le minuteur lorsque document.hidden est vrai. Au retour sur l’onglet, actualiser l’affluence si la dernière lecture date d’au moins une minute, puis reprendre la cadence existante.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "Ligne 58, setInterval(chargerAffluence, 60 * 1000) lance une requête réseau chaque minute sans jamais vérifier document.hidden ni écouter visibilitychange. Les appels continuent donc quand l'onglet est masqué, ce qui consomme du réseau et de l'énergie pour rien. L'impact reste limité puisqu'il s'agi"
+    },
+    {
+      "axis": "greenit",
+      "severity": "mineur",
+      "file": "src/routes/creneaux.js",
+      "line": 14,
+      "title": "Le filtre et le tri chronologique par défaut ne disposent pas d’index sur debut",
+      "fix": "Ajouter CREATE INDEX IF NOT EXISTS idx_creneaux_debut ON creneaux(debut) au schéma SQLite. Pour le tri par date, SQLite pourra atteindre le premier créneau à venir et lire les suivants dans l’ordre demandé.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "La requête par défaut filtre sur `debut >= datetime('now')` puis trie par `debut`. Je n'ai trouvé aucun `CREATE INDEX` sur `creneaux(debut)` ; le schéma lui-même n'est pas dans l'espace de travail. Sans cet index, SQLite parcourt toute la table et trie les résultats en mémoire à chaque appel, alors "
+    },
+    {
+      "axis": "greenit",
+      "severity": "mineur",
+      "file": "src/routes/creneaux.js",
+      "line": 21,
+      "title": "La même requête SQL d’affluence est préparée à chaque appel",
+      "fix": "Préparer le SELECT une fois au niveau du module et appeler uniquement .get() dans le gestionnaire de la route.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "Ligne 21, `db.prepare()` recompile à chaque requête une chaîne SQL constante (better-sqlite3 ne met pas les requêtes préparées en cache) : c'est un léger gaspillage CPU sur une route publique très sollicitée, qu'on évite en préparant la requête une seule fois au niveau du module."
     }
   ]
 }
