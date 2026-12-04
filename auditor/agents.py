@@ -4,6 +4,7 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 import time
 from pathlib import Path
 
@@ -93,11 +94,26 @@ def audit_axis(axis, batches, static_findings, assets, workdir, model, timeout, 
         for attempt in (1, 2):
             t = timeout if not deadline else max(180, min(timeout, int(deadline - time.time())))
             log(f"  [{axis}] lot {i}/{len(batches)} ({len(batch)} fichiers), essai {attempt} ...")
-            text, secs, status = run_agent(prompt, workdir, model, t, log)
+            # Target filenames and configuration never become executable project settings.
+            with tempfile.TemporaryDirectory(prefix="lecture_") as folder:
+                reader = Path(folder)
+                shutil.copyfile(ROOT / "opencode.json", reader / "opencode.json")
+                shutil.copytree(ROOT / ".claude" / "skills", reader / ".claude" / "skills")
+                aliases = {}
+                for number, item in enumerate(batch):
+                    alias = f"source-{number}.txt"
+                    shutil.copyfile(workdir / item.rel, reader / alias)
+                    aliases[alias] = item.rel
+                request = prompt + "\nLis les copies texte ci-dessous et cite le chemin original.\n" + "\n".join(
+                    f"{alias} → {original}" for alias, original in aliases.items())
+                text, secs, status = run_agent(request, reader, model, t, log)
             stats["seconds"] += secs
             (raw_dir / f"{axis}_lot{i:02d}_essai{attempt}.txt").write_text(
-                redact(f"# {status}, {secs:.0f}s\n\n{prompt}\n\n=====\n\n{text}"))
+                redact(f"# {status}, {secs:.0f}s\n\n{request}\n\n=====\n\n{text}"))
             items, _ = extract_findings(text)
+            for item in items:
+                if isinstance(item.get("file"), str):
+                    item["file"] = aliases.get(item["file"], item["file"])
             if items or re.search(r"```(?:json)?\s*\[\s*\]\s*```", text):
                 break
             stats["failures"] += 1

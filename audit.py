@@ -119,18 +119,11 @@ def main():
         if not src.is_dir():
             ap.error(f"{src} n'est pas un dossier")
         name = safe_name(src.name)
-        # the agents run with --auto: they work on a copy so the audited repo is never modified
         shutil.copytree(src, tmp / name, symlinks=True,
                         ignore=shutil.ignore_patterns(".git", "node_modules", ".venv", "venv", "__pycache__"))
     work = tmp / name
     repo_git = work if (work / ".git").exists() else Path(a.target).resolve()  # local copies skip .git
     commit = git_head(repo_git)
-    (work / "opencode.json").unlink(missing_ok=True)
-    shutil.copy(HERE / "opencode.json", work / "opencode.json")
-    # expertise skills (RGAA checklist, false-positive guide, contrast calculator) for the agents
-    if (HERE / ".claude" / "skills").is_dir():
-        shutil.copytree(HERE / ".claude" / "skills", work / ".claude" / "skills", dirs_exist_ok=True)
-
     out = Path(a.out) if a.out else HERE / "results" / name
     raw = out / "raw"
     previous = None  # last finished audit of this repository, to report what changed

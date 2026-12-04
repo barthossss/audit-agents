@@ -46,7 +46,7 @@ def git(*args, cwd) -> str:
 
 def marker(f) -> str:
     key = f"{f['axis']}|{f['file']}|{f['line']}|{f['title']}"
-    return "audit-agents:" + hashlib.sha1(key.encode()).hexdigest()[:12]
+    return "audit-agents:" + hashlib.sha256(key.encode()).hexdigest()[:12]
 
 
 def issue_body(f, fork, branch) -> str:

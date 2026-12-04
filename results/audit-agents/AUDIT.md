@@ -148,3 +148,5 @@ Le code audité a changé (17 fichier(s) modifié(s)) : un constat nouveau dans 
 | Green IT | mineur | `auditor/osv.py:70` | Téléchargements répétés d’un même avis OSV sur défaut de cache |
 
 <sub>Rapprochement automatique (`auditor/compare.py`) : même axe et même fichier, puis même règle ou titre et ligne proches. Une reformulation importante peut apparaître à la fois en nouvelle découverte et en non retrouvé.</sub>
+
+[Suivi des corrections des 41 constats](SUIVI.md)

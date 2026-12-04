@@ -53,11 +53,12 @@ def scan(root: Path) -> list[FileInfo]:
             is_text = False
             if ext not in MEDIA and size <= MAX_TEXT_BYTES:
                 try:
-                    chunk = p.read_bytes()[:4096]
+                    with p.open("rb") as stream:
+                        chunk = stream.read(4096)
                     is_text = b"\x00" not in chunk
                     chunk.decode("utf-8")
                 except (UnicodeDecodeError, OSError):
-                    is_text = is_text and False
+                    is_text = False
             files.append(FileInfo(str(p.relative_to(root)), size, ext, is_text))
     return files
 

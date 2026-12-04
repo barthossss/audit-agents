@@ -3,6 +3,8 @@
 Their findings go into the report (source "static") and are also handed to the LLM agents
 as hints to confirm and complete.
 """
+from bisect import bisect_left
+from functools import lru_cache
 import json
 import re
 from pathlib import Path
@@ -16,8 +18,13 @@ def F(axis, severity, file, line, title, fix, rule):
             "fix": fix, "rule": rule, "sources": ["static"]}
 
 
+@lru_cache(maxsize=1)
+def newline_offsets(text: str):
+    return tuple(m.start() for m in re.finditer("\n", text))
+
+
 def line_of(text: str, pos: int) -> int:
-    return text.count("\n", 0, pos) + 1
+    return bisect_left(newline_offsets(text), pos) + 1
 
 
 def iter_matches(text, pattern, flags=re.I):
