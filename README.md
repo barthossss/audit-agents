@@ -14,7 +14,7 @@ Hackathon Epitech × onepoint, 4 décembre 2026.
 
 Chaque constat indique : **axe**, **sévérité** (critique / majeur / mineur), **fichier:ligne**, **correction proposée**
 et **source** (agent LLM contre-vérifié et/ou règle déterministe). Tous les rapports : [`results/`](results/README.md).
-Vue d'ensemble interactive : [`docs/index.html`](docs/index.html) (tableau de bord généré par `dashboard.py`).
+Vue d'ensemble interactive : [**tableau de bord en ligne**](https://barthossss.github.io/audit-agents/) (GitHub Pages, généré par `dashboard.py` dans `docs/index.html`).
 Les constats existent aussi au format **SARIF** (`findings.sarif`), lu par GitHub Code Scanning : voir les alertes sur
 [audit-finale](https://github.com/barthossss/audit-finale/security/code-scanning) et
 [audit-05-piscine](https://github.com/barthossss/audit-05-piscine/security/code-scanning).

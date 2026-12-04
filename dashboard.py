@@ -13,6 +13,17 @@ RESULTS = HERE / "results"
 OUT = HERE / "docs" / "index.html"
 
 
+def repo_url():
+    """https://github.com/<owner>/<repo> of this project, so report links also work from GitHub Pages."""
+    import re, subprocess
+    try:
+        url = subprocess.run(["git", "remote", "get-url", "origin"], cwd=HERE, capture_output=True, text=True).stdout.strip()
+    except OSError:
+        return None
+    m = re.search(r"github\.com[:/]([^/]+/[^/.]+)", url)
+    return f"https://github.com/{m.group(1)}" if m else None
+
+
 def load():
     repos = []
     for d in sorted(p for p in RESULTS.iterdir() if (p / "findings.json").exists()):
@@ -21,7 +32,8 @@ def load():
         if (d / "history.jsonl").exists():
             hist = [json.loads(l) for l in (d / "history.jsonl").read_text().splitlines() if l.strip()]
         repos.append({"name": d.name, "meta": data["meta"], "findings": data["findings"], "history": hist,
-                      "report": f"../results/{d.name}/AUDIT.md"})
+                      "report": f"{repo_url()}/blob/main/results/{d.name}/AUDIT.md" if repo_url()
+                                else f"../results/{d.name}/AUDIT.md"})
     return repos
 
 
@@ -147,7 +159,7 @@ render();
 
 def results_index(repos):
     """results/README.md: the table of every audit, readable directly on GitHub."""
-    L = ["# Rapports d'audit", "", "Généré par `dashboard.py`. Vue interactive : [docs/index.html](../docs/index.html).", "",
+    L = ["# Rapports d'audit", "", "Généré par `dashboard.py`. Vue interactive : [tableau de bord en ligne](https://barthossss.github.io/audit-agents/) (source : [docs/index.html](../docs/index.html)).", "",
          "| Dépôt | Date | Moteur | Accessibilité | Sécurité | Green IT | Critiques | Total | Rapport |",
          "|---|---|---|---|---|---|---|---|---|"]
     for r in repos:

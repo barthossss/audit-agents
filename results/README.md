@@ -1,6 +1,6 @@
 # Rapports d'audit
 
-Généré par `dashboard.py`. Vue interactive : [docs/index.html](../docs/index.html).
+Généré par `dashboard.py`. Vue interactive : [tableau de bord en ligne](https://barthossss.github.io/audit-agents/) (source : [docs/index.html](../docs/index.html)).
 
 | Dépôt | Date | Moteur | Accessibilité | Sécurité | Green IT | Critiques | Total | Rapport |
 |---|---|---|---|---|---|---|---|---|
