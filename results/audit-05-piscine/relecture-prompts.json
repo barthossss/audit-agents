@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "target": "https://github.com/RoxaneGall/audit-05-piscine.git",
+    "name": "audit-05-piscine",
+    "date": "2026-12-04 16:03",
+    "model": "ollama/qwen3.5:4b",
+    "verifier": "ollama/qwen3.5:4b",
+    "axes": [
+      "accessibility",
+      "security",
+      "greenit"
+    ],
+    "files": 19,
+    "text_files": 16,
+    "seconds": 66.5,
+    "agent_stats": {
+      "accessibility": {
+        "batches": 1,
+        "done": 1,
+        "skipped": 0,
+        "seconds": 18.60850739479065,
+        "failures": 0
+      },
+      "security": {
+        "batches": 1,
+        "done": 1,
+        "skipped": 0,
+        "seconds": 19.794906854629517,
+        "failures": 0
+      },
+      "greenit": {
+        "batches": 1,
+        "done": 1,
+        "skipped": 0,
+        "seconds": 14.6719651222229,
+        "failures": 0
+      }
+    },
+    "llm_findings": 9,
+    "static_findings": 3,
+    "dropped": 0,
+    "rejected": 5,
+    "verify_passes": 2,
+    "status": "complet",
+    "commit": "27b258a3daf1f6840b40080934cf1983cc44e8e6",
+    "models": {
+      "agents": "ollama/qwen3.5:4b",
+      "verifier": "ollama/qwen3.5:4b"
+    },
+    "usage_agents_opencode": {
+      "entree": 26874,
+      "sortie": 2055,
+      "cache_lu": 30544
+    }
+  },
+  "findings": [
+    {
+      "axis": "accessibility",
+      "severity": "majeur",
+      "file": "public/index.html",
+      "line": 68,
+      "title": "Image sans attribut alt",
+      "fix": "Ajouter class=\"sr-only\" ou aria-hidden=\"true\" si l'image est purement décorative",
+      "rule": "img-alt",
+      "sources": [
+        "llm",
+        "static"
+      ],
+      "delta": "retrouvé"
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "scripts/initialiser.js",
+      "line": 1,
+      "title": "Mot de passe (compte de démo / par défaut) écrit dans un commentaire",
+      "fix": "Retirer le mot de passe du commentaire et remplacer par un compte créé via une API sécurisée ou utiliser bcrypt pour le hash initial.",
+      "rule": "comment-password",
+      "sources": [
+        "llm",
+        "static"
+      ],
+      "delta": "retrouvé"
+    },
+    {
+      "axis": "security",
+      "severity": "mineur",
+      "file": "src/routes/auth.js",
+      "line": 20,
+      "title": "Jeton d'authentification à durée de vie longue",
+      "fix": "Réduire l'expiration à 1h ou 1j pour limiter le risque de compromis des tokens. Utiliser expiresInSeconds au lieu d'expiresIn.",
+      "rule": "long-token",
+      "sources": [
+        "llm",
+        "static"
+      ],
+      "delta": "réévalué"
+    }
+  ]
+}

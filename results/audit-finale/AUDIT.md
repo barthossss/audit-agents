@@ -166,3 +166,5 @@ Le code audité est **identique** : aucune régression n'est possible. Les écar
 ## Vérifications complémentaires
 
 [Comparaison du passage Qwen local](relecture-locale.md) · [Deux passages du pré-scan](verification-statique.md)
+
+[Comparaison après modification des prompts](relecture-prompts.md)

@@ -16,3 +16,5 @@ Les numéros ci-dessous suivent l’ordre des entrées dans le [JSON historique]
 | 37–39 | Lecture limitée à 4 Kio pour reconnaître le texte, index des fins de ligne partagé entre les recherches d’un même fichier et une seule résolution du remote par chargement du dashboard. |
 | 40 | Une requête GraphQL paginée récupère les noms et identifiants des collaborateurs. Le fichier est remplacé après succès. |
 | 41 | Le répertoire de chaque pré-scan de test est supprimé à la sortie du contexte, y compris en cas d’exception. |
+
+Le [pré-scan après correction](controle-statique.json) du commit `b241db2` relève 24 signaux sur les fichiers suivis, hors dossiers benchmark et results, avec OSV hors ligne. Ce total inclut les exemples de tests et les motifs des détecteurs.
