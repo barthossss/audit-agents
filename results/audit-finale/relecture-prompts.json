@@ -1,0 +1,359 @@
+{
+  "meta": {
+    "target": "https://github.com/RoxaneGall/audit-finale.git",
+    "name": "audit-finale",
+    "date": "2026-12-04 16:05",
+    "model": "ollama/qwen3.5:4b",
+    "verifier": "ollama/qwen3.5:4b",
+    "axes": [
+      "accessibility",
+      "security",
+      "greenit"
+    ],
+    "files": 20,
+    "text_files": 15,
+    "seconds": 142.9,
+    "agent_stats": {
+      "accessibility": {
+        "batches": 1,
+        "done": 1,
+        "skipped": 0,
+        "seconds": 35.16675281524658,
+        "failures": 0
+      },
+      "security": {
+        "batches": 1,
+        "done": 1,
+        "skipped": 0,
+        "seconds": 34.10651731491089,
+        "failures": 0
+      },
+      "greenit": {
+        "batches": 1,
+        "done": 1,
+        "skipped": 0,
+        "seconds": 31.969774961471558,
+        "failures": 0
+      }
+    },
+    "llm_findings": 34,
+    "static_findings": 18,
+    "dropped": 0,
+    "rejected": 13,
+    "verify_passes": 2,
+    "status": "complet",
+    "commit": "b2d17d7e7a46486c75c47cd8ca1350858c561af0",
+    "models": {
+      "agents": "ollama/qwen3.5:4b",
+      "verifier": "ollama/qwen3.5:4b"
+    },
+    "usage_agents_opencode": {
+      "entree": 27393,
+      "sortie": 5184,
+      "cache_lu": 39076
+    }
+  },
+  "findings": [
+    {
+      "axis": "accessibility",
+      "severity": "critique",
+      "file": "public/css/style.css",
+      "line": 76,
+      "title": "Focus clavier masqué (outline: none)",
+      "fix": "Remplacer 'outline: 0' par 'outline: 2px solid #fff' ou utiliser :focus-visible avec un style de focus clair",
+      "rule": "focus",
+      "sources": [
+        "llm",
+        "static"
+      ],
+      "delta": "réévalué"
+    },
+    {
+      "axis": "accessibility",
+      "severity": "critique",
+      "file": "views/partials/entete.ejs",
+      "line": 2,
+      "title": "Langue de la page non déclarée (<html> sans lang)",
+      "fix": "Ajouter l'attribut lang (ex: lang=\"fr\") à la balise <html>",
+      "rule": "lang",
+      "sources": [
+        "llm",
+        "static"
+      ],
+      "delta": "réévalué"
+    },
+    {
+      "axis": "accessibility",
+      "severity": "majeur",
+      "file": "public/css/style.css",
+      "line": 65,
+      "title": "Contraste insuffisant #fff sur #8bc34a (2.10:1 < 4.5:1) pour « .bouton »",
+      "fix": "Assombrir le texte ou le fond pour atteindre au moins 4.5:1.",
+      "rule": "contrast",
+      "sources": [
+        "static"
+      ],
+      "delta": "retrouvé"
+    },
+    {
+      "axis": "accessibility",
+      "severity": "majeur",
+      "file": "views/index.ejs",
+      "line": 9,
+      "title": "Champ <input> sans label associé",
+      "fix": "Ajouter un <label for=\"filtre\">Filtre de recherche</label> avant le select",
+      "rule": "label",
+      "sources": [
+        "llm",
+        "static"
+      ],
+      "delta": "retrouvé"
+    },
+    {
+      "axis": "accessibility",
+      "severity": "majeur",
+      "file": "views/index.ejs",
+      "line": 10,
+      "title": "Champ <select> sans label associé",
+      "fix": "Ajouter <label for=\"id\">…</label> (le placeholder ne suffit pas).",
+      "rule": "label",
+      "sources": [
+        "static"
+      ],
+      "delta": "retrouvé"
+    },
+    {
+      "axis": "accessibility",
+      "severity": "majeur",
+      "file": "views/index.ejs",
+      "line": 25,
+      "title": "Image sans attribut alt",
+      "fix": "Ajouter un texte alternatif décrivant l'image (ex: \"Avatar de [prénom]\")",
+      "rule": "img-alt",
+      "sources": [
+        "llm",
+        "static"
+      ],
+      "delta": "retrouvé"
+    },
+    {
+      "axis": "accessibility",
+      "severity": "mineur",
+      "file": "views/index.ejs",
+      "line": 27,
+      "title": "Hiérarchie de titres : saut de h1 à h3",
+      "fix": "Remplacer <h3> par <h2> ou réorganiser la structure pour éviter le saut de niveau",
+      "rule": "headings",
+      "sources": [
+        "llm",
+        "static"
+      ],
+      "delta": "retrouvé"
+    },
+    {
+      "axis": "security",
+      "severity": "critique",
+      "file": ".env",
+      "line": 1,
+      "title": "Fichier .env commité dans le dépôt",
+      "fix": "Ne jamais committer de clés API. Stockez les secrets dans des variables d'environnement ou utilisez un gestionnaire de secrets.",
+      "rule": "dotenv",
+      "sources": [
+        "llm",
+        "static"
+      ],
+      "delta": "retrouvé"
+    },
+    {
+      "axis": "security",
+      "severity": "critique",
+      "file": "routes/trajets.js",
+      "line": 18,
+      "title": "Injection SQL : requête construite par concaténation / f-string",
+      "fix": "Utilisez les paramètres liés pour la requête SQL : db.all(sql, [ville]).",
+      "rule": "sqli",
+      "sources": [
+        "llm",
+        "static"
+      ],
+      "delta": "retrouvé"
+    },
+    {
+      "axis": "security",
+      "severity": "critique",
+      "file": "routes/trajets.js",
+      "line": 23,
+      "title": "Utilisation de eval()",
+      "fix": "Remplacez l'utilisation de eval() par une évaluation de code plus sécurisée (exemple : une fonction de validation personnalisée).",
+      "rule": "eval",
+      "sources": [
+        "llm",
+        "static"
+      ],
+      "delta": "retrouvé"
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "package.json",
+      "line": 10,
+      "title": "Dépendance vulnérable : axios 0.27.2 (CSRF / SSRF (CVE-2023-45857))",
+      "fix": "Mise à jour vers la dernière version stable de axios (>1.x) pour exploiter les dernières sécurité.",
+      "rule": "deps",
+      "sources": [
+        "llm",
+        "static"
+      ],
+      "delta": "retrouvé"
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "package.json",
+      "line": 13,
+      "title": "Dépendance vulnérable : express 4.17.1 (plusieurs CVE (open redirect CVE-2024-29041))",
+      "fix": "Mettre à jour express en >= 4.19.2 et lancer npm audit / pip-audit.",
+      "rule": "deps",
+      "sources": [
+        "static"
+      ],
+      "delta": "retrouvé"
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "package.json",
+      "line": 15,
+      "title": "Dépendance vulnérable : moment 2.29.3 (ReDoS (CVE-2022-31129), projet en maintenance)",
+      "fix": "Mise à jour de moment vers une version plus récente (>2.29.4) ou remplacez par une alternative plus moderne.",
+      "rule": "deps",
+      "sources": [
+        "llm",
+        "static"
+      ],
+      "delta": "retrouvé"
+    },
+    {
+      "axis": "security",
+      "severity": "critique",
+      "file": "routes/compte.js",
+      "line": 8,
+      "title": "Hashing des mots de passe avec SHA-1 faible",
+      "fix": "Utilisez bcrypt ou argon2 pour le hachage. Exemple : require('bcrypt').genSalt() et hash.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "Le code utilise explicitement SHA-1 pour hacher les mots de passe, ce qui est cryptographiquement obsolète et vulnérable aux attaques par force brute.",
+      "delta": "nouveau"
+    },
+    {
+      "axis": "security",
+      "severity": "critique",
+      "file": "server.js",
+      "line": 14,
+      "title": "Fallback secret par défaut pour session",
+      "fix": "Définition de_SECRET_SESSION au runtime ou ne jamais permettre un fallback prévisible.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "L'utilisation d'une chaîne de caractères prédéfinie en tant que valeur par défaut pour le secret de session expose la clé de chiffrement aux attaques si l'environnement n'est pas correctement configuré.",
+      "delta": "réévalué"
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "server.js",
+      "line": 17,
+      "title": "Cookie non sécurisé avec secure: false",
+      "fix": "Définition de cookie.secure = true et cookie.httpOnly = true en production. Utilisez HTTPS.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "Le code définit explicitement `secure: false` dans la configuration du cookie de session, ce qui permet l'envoi des cookies sur les connexions HTTP non chiffrées.",
+      "delta": "retrouvé"
+    },
+    {
+      "axis": "greenit",
+      "severity": "critique",
+      "file": "public/img/campus.png",
+      "line": null,
+      "title": "Fichier média lourd : 3 Mo",
+      "fix": "Compresser et redimensionner à la taille d'affichage ; convertir en WebP/AVIF (images) ou WebM/H.265 (vidéo) ; charger en lazy-loading.",
+      "rule": "heavy-asset",
+      "sources": [
+        "static"
+      ],
+      "delta": "retrouvé"
+    },
+    {
+      "axis": "greenit",
+      "severity": "majeur",
+      "file": "package.json",
+      "line": 15,
+      "title": "Librairie lourde ou superflue : moment",
+      "fix": "Remplacer par date-fns / Intl.DateTimeFormat.",
+      "rule": "heavy-lib",
+      "sources": [
+        "llm",
+        "static"
+      ],
+      "delta": "retrouvé"
+    },
+    {
+      "axis": "greenit",
+      "severity": "majeur",
+      "file": "public/img/avatars/membre-1.png",
+      "line": null,
+      "title": "Fichier média lourd : 1 Mo",
+      "fix": "Compresser et redimensionner à la taille d'affichage ; convertir en WebP/AVIF (images) ou WebM/H.265 (vidéo) ; charger en lazy-loading.",
+      "rule": "heavy-asset",
+      "sources": [
+        "static"
+      ],
+      "delta": "retrouvé"
+    },
+    {
+      "axis": "greenit",
+      "severity": "majeur",
+      "file": "public/img/avatars/membre-2.png",
+      "line": null,
+      "title": "Fichier média lourd : 1 Mo",
+      "fix": "Compresser et redimensionner à la taille d'affichage ; convertir en WebP/AVIF (images) ou WebM/H.265 (vidéo) ; charger en lazy-loading.",
+      "rule": "heavy-asset",
+      "sources": [
+        "static"
+      ],
+      "delta": "retrouvé"
+    },
+    {
+      "axis": "greenit",
+      "severity": "majeur",
+      "file": "public/img/avatars/membre-3.png",
+      "line": null,
+      "title": "Fichier média lourd : 840 Ko",
+      "fix": "Compresser et redimensionner à la taille d'affichage ; convertir en WebP/AVIF (images) ou WebM/H.265 (vidéo) ; charger en lazy-loading.",
+      "rule": "heavy-asset",
+      "sources": [
+        "static"
+      ],
+      "delta": "retrouvé"
+    },
+    {
+      "axis": "greenit",
+      "severity": "mineur",
+      "file": "public/js/carte.js",
+      "line": 7,
+      "title": "Polling toutes les 2s pour mettre à jour la disponibilité des places",
+      "fix": "Charger uniquement au chargement de page",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "L'utilisation d'un setInterval pour rafraîchir les données toutes les 2 secondes consomme des ressources serveur et réseau inutiles, ce qui va à l'encontre des principes d'écoconception.",
+      "delta": "retrouvé"
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "target": "https://github.com/barthossss/audit-agents",
+    "name": "audit-agents",
+    "date": "2026-12-04 16:03",
+    "model": null,
+    "verifier": null,
+    "axes": [
+      "accessibility",
+      "security",
+      "greenit"
+    ],
+    "files": 58,
+    "text_files": 58,
+    "seconds": 0.2,
+    "agent_stats": {},
+    "llm_findings": 0,
+    "static_findings": 32,
+    "dropped": 0,
+    "rejected": 0,
+    "verify_passes": 2,
+    "status": "complet",
+    "commit": "b241db2266f8d1d6d7327c03851b56bfa0bc2cf3",
+    "models": {
+      "agents": null,
+      "verifier": null
+    }
+  },
+  "findings": [
+    {
+      "axis": "accessibility",
+      "severity": "majeur",
+      "file": "docs/index.html",
+      "line": 56,
+      "title": "Focus clavier masqué (outline: none)",
+      "fix": "Conserver un indicateur de focus visible (:focus-visible avec outline contrasté).",
+      "rule": "focus",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "critique",
+      "file": "docs/index.html",
+      "line": 56,
+      "title": "Injection SQL : requête construite par concaténation / f-string",
+      "fix": "Utiliser des requêtes paramétrées (placeholders ? / %s) ou un ORM.",
+      "rule": "sqli",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "critique",
+      "file": "tests/test_agents.py",
+      "line": 69,
+      "title": "Identifiants dans une URL de connexion",
+      "fix": "Retirer le secret du code, le révoquer/faire tourner, le lire depuis une variable d'environnement ou un coffre (Vault).",
+      "rule": "secret",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "critique",
+      "file": "tests/test_static_checks.py",
+      "line": 25,
+      "title": "Injection SQL : requête construite par concaténation / f-string",
+      "fix": "Utiliser des requêtes paramétrées (placeholders ? / %s) ou un ORM.",
+      "rule": "sqli",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "critique",
+      "file": "tests/test_static_checks.py",
+      "line": 26,
+      "title": "Injection SQL : requête construite par concaténation / f-string",
+      "fix": "Utiliser des requêtes paramétrées (placeholders ? / %s) ou un ORM.",
+      "rule": "sqli",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "critique",
+      "file": "tests/test_static_checks.py",
+      "line": 27,
+      "title": "Injection SQL : requête construite par concaténation / f-string",
+      "fix": "Utiliser des requêtes paramétrées (placeholders ? / %s) ou un ORM.",
+      "rule": "sqli",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "critique",
+      "file": "tests/test_static_checks.py",
+      "line": 34,
+      "title": "Injection SQL : requête construite par concaténation / f-string",
+      "fix": "Utiliser des requêtes paramétrées (placeholders ? / %s) ou un ORM.",
+      "rule": "sqli",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "auditor/static_checks.py",
+      "line": 59,
+      "title": "Utilisation de eval()",
+      "fix": "Supprimer eval ; parser explicitement la donnée.",
+      "rule": "eval",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "auditor/static_checks.py",
+      "line": 64,
+      "title": "XSS potentielle : injection HTML non échappée",
+      "fix": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify).",
+      "rule": "xss",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "auditor/static_checks.py",
+      "line": 67,
+      "title": "Vérification TLS désactivée",
+      "fix": "Réactiver la vérification des certificats.",
+      "rule": "tls",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "docs/dashboard.template.html",
+      "line": 68,
+      "title": "XSS potentielle : injection HTML non échappée",
+      "fix": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify).",
+      "rule": "xss",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "docs/dashboard.template.html",
+      "line": 81,
+      "title": "XSS potentielle : injection HTML non échappée",
+      "fix": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify).",
+      "rule": "xss",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "docs/dashboard.template.html",
+      "line": 86,
+      "title": "XSS potentielle : injection HTML non échappée",
+      "fix": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify).",
+      "rule": "xss",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "docs/dashboard.template.html",
+      "line": 118,
+      "title": "XSS potentielle : injection HTML non échappée",
+      "fix": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify).",
+      "rule": "xss",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "docs/index.html",
+      "line": 56,
+      "title": "Utilisation de eval()",
+      "fix": "Supprimer eval ; parser explicitement la donnée.",
+      "rule": "eval",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "docs/index.html",
+      "line": 68,
+      "title": "XSS potentielle : injection HTML non échappée",
+      "fix": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify).",
+      "rule": "xss",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "docs/index.html",
+      "line": 81,
+      "title": "XSS potentielle : injection HTML non échappée",
+      "fix": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify).",
+      "rule": "xss",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "docs/index.html",
+      "line": 86,
+      "title": "XSS potentielle : injection HTML non échappée",
+      "fix": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify).",
+      "rule": "xss",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "docs/index.html",
+      "line": 118,
+      "title": "XSS potentielle : injection HTML non échappée",
+      "fix": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify).",
+      "rule": "xss",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "tests/test_agents.py",
+      "line": 85,
+      "title": "Utilisation de eval()",
+      "fix": "Supprimer eval ; parser explicitement la donnée.",
+      "rule": "eval",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "tests/test_static_checks.py",
+      "line": 39,
+      "title": "XSS potentielle : injection HTML non échappée",
+      "fix": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify).",
+      "rule": "xss",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "tests/test_static_checks.py",
+      "line": 44,
+      "title": "XSS potentielle : injection HTML non échappée",
+      "fix": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify).",
+      "rule": "xss",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "mineur",
+      "file": "tests/test_static_checks.py",
+      "line": 77,
+      "title": "Jeton d'authentification à durée de vie longue",
+      "fix": "Réduire la durée (ex. 15 min à 1 h) et utiliser un jeton de rafraîchissement révocable.",
+      "rule": "long-token",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "greenit",
+      "severity": "majeur",
+      "file": "tests/test_static_checks.py",
+      "line": 118,
+      "title": "Polling toutes les 2000 ms (setInterval)",
+      "fix": "Espacer fortement, ou passer à des événements / WebSocket / SSE.",
+      "rule": "polling",
+      "sources": [
+        "static"
+      ]
+    }
+  ]
+}

@@ -12,6 +12,8 @@ Lis intégralement chaque fichier du lot ci-dessous, et utilise l'inventaire des
 9. Manipulations du DOM répétées dans une boucle (innerHTML += dans un forEach).
 10. Scripts tiers superflus (trackers, widgets) et ressources non minifiées ou non compressées.
 
+Pour chaque coût répété, cite la ressource et le déclencheur observés. Regroupe les descriptions du même appel périodique. Utilise les tailles mesurées de l’inventaire et ne chiffre un gain que si les données permettent de le calculer.
+
 Barème de sévérité :
 - critique : gaspillage massif à chaque chargement (média de plusieurs Mo, requêtes en boucle infinie)
 - majeur : gaspillage notable (polling, librairie lourde, image > 200 Ko, O(n²))
