@@ -1,0 +1,38 @@
+{
+ "accessibility": [
+  {"id":"a-lang","files":["index.html"],"re":"lang"},
+  {"id":"a-title","files":["index.html"],"re":"title|<title>|titre de (la )?page"},
+  {"id":"a-heading","files":["index.html"],"re":"h4|heading|hi[ée]rarch|niveau"},
+  {"id":"a-img-alt","files":["index.html"],"re":"alt"},
+  {"id":"a-div-button","files":["index.html"],"re":"div|clavier|keyboard|button|bouton|tabindex|role"},
+  {"id":"a-label","files":["contact.html"],"re":"label|placeholder"},
+  {"id":"a-contrast","files":["style.css"],"re":"contrast"},
+  {"id":"a-focus","files":["style.css"],"re":"outline|focus"},
+  {"id":"a-autoplay","files":["index.html"],"re":"autoplay|video|vid[ée]o"}
+ ],
+ "security": [
+  {"id":"s-stripe","files":["app.js"],"re":"sk_live|stripe|secret|cl[ée]|key"},
+  {"id":"s-sqli","files":["server.py"],"re":"sql"},
+  {"id":"s-cmdi","files":["server.py"],"re":"command|commande|popen|os\\.|shell|ping"},
+  {"id":"s-pickle","files":["server.py"],"re":"pickle|s[ée]riali"},
+  {"id":"s-md5","files":["server.py"],"re":"md5|hash"},
+  {"id":"s-debug","files":["server.py"],"re":"debug"},
+  {"id":"s-hardcoded","files":["server.py"],"re":"secret_key|db_password|changeme|admin123|hard.?cod|en dur|mot de passe|password"},
+  {"id":"s-dotenv","files":[".env"],"re":"."},
+  {"id":"s-aws","files":["settings.yaml"],"re":"aws|akia|access|secret"},
+  {"id":"s-cors","files":["settings.yaml"],"re":"cors|origin"},
+  {"id":"s-xss","files":["app.js"],"re":"xss|innerhtml"},
+  {"id":"s-deps","files":["package.json","index.html"],"re":"lodash|jquery|vuln|cve|obsol|outdated|ancien|old|express"}
+ ],
+ "greenit": [
+  {"id":"g-hero","files":["hero.png","index.html","img"],"re":"hero|image|png|taille|size|poids|compress|webp|lourd"},
+  {"id":"g-video","files":["promo.mp4","index.html"],"re":"vid[ée]o|mp4|autoplay|loop"},
+  {"id":"g-fonts","files":["index.html","style.css"],"re":"font|police"},
+  {"id":"g-heavy-libs","files":["index.html","package.json"],"re":"moment|jquery|lodash"},
+  {"id":"g-fetch-loop","files":["app.js"],"re":"fetch|requ[eê]te|request|boucle|loop|pagination"},
+  {"id":"g-polling","files":["app.js"],"re":"setinterval|interval|polling|ping|1000"},
+  {"id":"g-nested-loop","files":["server.py"],"re":"loop|boucle|n²|n\\^2|quadrat|nested|imbriqu|complexit"},
+  {"id":"g-bloated-deps","files":["package.json"],"re":"aws-sdk|left-pad|bloat|inutil|unused|lourd|heavy"},
+  {"id":"g-innerhtml-loop","files":["app.js"],"re":"innerhtml|reflow|dom"}
+ ]
+}

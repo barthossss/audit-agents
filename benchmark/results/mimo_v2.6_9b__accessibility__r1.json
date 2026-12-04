@@ -1,0 +1,8 @@
+{
+ "model": "mimo-v2.6:9b",
+ "axis": "accessibility",
+ "seconds": 900.0,
+ "status": "timeout",
+ "rep": 1,
+ "output": ""
+}

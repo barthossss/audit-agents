@@ -1,0 +1,6 @@
+cors:
+  allow_origins: "*"
+  allow_credentials: true
+aws:
+  access_key_id: AKIAIOSFODNN7EXAMPLE
+  secret_access_key: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY

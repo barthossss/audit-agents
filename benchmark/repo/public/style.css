@@ -1,0 +1,4 @@
+body { font-family: 'Roboto', 'Lato', 'Open Sans', 'Montserrat', sans-serif; }
+.price { color: #bbbbbb; background: #ffffff; }
+.btn { color: #999; background: #eee; cursor: pointer; }
+*:focus { outline: none; }

@@ -1,0 +1,3 @@
+
+Ne modifie AUCUN fichier. Quand tu as fini d'explorer, réponds UNIQUEMENT avec un bloc ```json contenant un tableau de constats, chaque constat au format :
+{"file": "chemin/du/fichier", "line": 12, "severity": "critique|majeur|mineur", "title": "problème court", "fix": "correction proposée"}
