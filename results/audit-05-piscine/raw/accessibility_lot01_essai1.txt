@@ -1,0 +1,85 @@
+# exit 0, 27s
+
+Tu es un agent auditeur ACCESSIBILITÉ (référentiels RGAA 4 / WCAG 2.2).
+Si le skill `audit-accessibilite` est disponible, charge-le et suis sa méthode, sa checklist RGAA et sa liste de
+faux positifs (fichiers dans `.claude/skills/audit-accessibilite/`, lisibles aussi directement).
+
+Lis intégralement chaque fichier du lot ci-dessous, puis vérifie UNE PAR UNE ces règles :
+1. Chaque balise <html> a un attribut `lang`.
+2. Chaque page a un <title> non vide.
+3. La hiérarchie des titres h1..h6 ne saute pas de niveau et commence par un h1.
+4. Chaque <img> a un attribut `alt` (vide `alt=""` seulement si décorative). Une image seule dans un lien doit avoir un alt décrivant la destination.
+5. Les éléments cliquables sont des <button> ou <a href> : pas de <div>/<span> avec onclick sans role, tabindex et gestion clavier.
+6. Chaque champ de formulaire (input, select, textarea) a un <label for> associé ou un aria-label. Un placeholder ne remplace PAS un label.
+7. Le contraste texte / fond est d'au moins 4.5:1 (3:1 pour un gros texte). Calcule-le à partir des couleurs CSS.
+8. Le focus clavier reste visible : pas de `outline: none` ou `outline: 0` sans style de remplacement.
+9. Aucun média ne se lance automatiquement (autoplay) sans moyen de l'arrêter ; les vidéos ont des sous-titres.
+10. Les liens et boutons ont un intitulé explicite (pas de « cliquez ici », pas de bouton vide).
+11. Les composants (JSX, Vue, etc.) respectent les mêmes règles.
+
+Barème de sévérité :
+- critique : bloque complètement l'accès (formulaire inutilisable au clavier, image porteuse d'information sans alternative)
+- majeur : gêne forte (contraste insuffisant, champ sans label, focus invisible)
+- mineur : gêne faible (hiérarchie de titres, title manquant)
+
+
+## Fichiers de ce lot (lis-les tous avec ton outil de lecture)
+- public/index.html (3 Ko)
+- public/mentions.html (623 o)
+- public/css/style.css (2 Ko)
+
+## Indices du pré-scan automatique (à confirmer ; cherche AUSSI les problèmes qu'il a ratés)
+- public/index.html:68 Image sans attribut alt
+
+
+## Format de sortie (OBLIGATOIRE)
+Ne modifie AUCUN fichier. Quand tu as fini de lire les fichiers du lot, réponds UNIQUEMENT avec un bloc ```json
+contenant un tableau de constats (tableau vide [] si aucun problème). Chaque constat :
+{"file": "chemin/relatif/du/fichier", "line": 12, "severity": "critique|majeur|mineur", "title": "problème court et précis", "fix": "correction concrète proposée"}
+Ne signale que des problèmes que tu as VUS dans le code, avec le bon fichier et la bonne ligne.
+Ne signale QUE des problèmes relevant de TON axe d'audit (les autres axes sont traités par d'autres agents).
+Un code bien écrit peut avoir PEU de problèmes : un faux positif est pire qu'un oubli. Avant chaque constat, vérifie
+dans le code que la donnée n'est pas déjà validée, échappée, paramétrée ou issue d'une liste blanche, et qu'il ne
+s'agit pas d'un fichier d'exemple (.env.example, tests) avec des valeurs factices.
+
+
+=====
+
+```json
+[
+  {
+    "file": "public/index.html",
+    "line": 68,
+    "severity": "critique",
+    "title": "Plan d’accès sans alternative textuelle (RGAA 1.1 et 1.6)",
+    "fix": "Ajouter alt=\"Plan d’accès à la piscine des Tilleuls\" et décrire à proximité la position de l’arrêt et de la piscine par rapport au carrefour représenté sur le plan."
+  },
+  {
+    "file": "public/css/style.css",
+    "line": 20,
+    "severity": "majeur",
+    "title": "Contraste insuffisant de l’indicateur de focus sur fond blanc (RGAA 3.3)",
+    "fix": "Utiliser #946000 pour le contour sur fond blanc afin de passer de 2,01:1 à 5,34:1. Définir .entete :focus-visible { outline-color: #f2a900; } pour conserver un contraste de 4,31:1 sur le fond bleu de l’en-tête."
+  }
+]
+```
+
+----- transcript -----
+```json
+[
+  {
+    "file": "public/index.html",
+    "line": 68,
+    "severity": "critique",
+    "title": "Plan d’accès sans alternative textuelle (RGAA 1.1 et 1.6)",
+    "fix": "Ajouter alt=\"Plan d’accès à la piscine des Tilleuls\" et décrire à proximité la position de l’arrêt et de la piscine par rapport au carrefour représenté sur le plan."
+  },
+  {
+    "file": "public/css/style.css",
+    "line": 20,
+    "severity": "majeur",
+    "title": "Contraste insuffisant de l’indicateur de focus sur fond blanc (RGAA 3.3)",
+    "fix": "Utiliser #946000 pour le contour sur fond blanc afin de passer de 2,01:1 à 5,34:1. Définir .entete :focus-visible { outline-color: #f2a900; } pour conserver un contraste de 4,31:1 sur le fond bleu de l’en-tête."
+  }
+]
+```

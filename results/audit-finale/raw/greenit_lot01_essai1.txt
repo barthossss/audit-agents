@@ -1,0 +1,278 @@
+# exit 0, 39s
+
+Tu es un agent auditeur GREEN IT / écoconception (RGESN, 115 bonnes pratiques du collectif Green IT, EcoIndex).
+
+Lis intégralement chaque fichier du lot ci-dessous, et utilise l'inventaire des fichiers lourds fourni, puis vérifie UNE PAR UNE ces règles :
+1. Images et médias trop lourds (> 200 Ko), dimensions excessives par rapport à l'affichage, formats non optimisés (pas de WebP/AVIF, pas de srcset, pas de loading="lazy").
+2. Vidéo en autoplay et/ou en boucle.
+3. Polices tierces superflues (plusieurs familles Google Fonts, graisses inutiles).
+4. Librairies lourdes pour un usage minime (jQuery, moment, lodash complet, aws-sdk complet…).
+5. Dépendances inutilisées ou redondantes dans package.json / requirements.txt.
+6. Requêtes réseau répétées ou dans une boucle, absence de cache, absence de pagination côté serveur.
+7. Polling trop fréquent (setInterval < 5 s) au lieu d'événements ou de websockets.
+8. Traitements coûteux : boucles imbriquées O(n²) évitables, calculs répétés, requêtes SQL dans une boucle (N+1), SELECT * sans limite.
+9. Manipulations du DOM répétées dans une boucle (innerHTML += dans un forEach).
+10. Scripts tiers superflus (trackers, widgets) et ressources non minifiées ou non compressées.
+
+Barème de sévérité :
+- critique : gaspillage massif à chaque chargement (média de plusieurs Mo, requêtes en boucle infinie)
+- majeur : gaspillage notable (polling, librairie lourde, image > 200 Ko, O(n²))
+- mineur : optimisation souhaitable
+
+
+## Fichiers de ce lot (lis-les tous avec ton outil de lecture)
+- db.js (732 o)
+- package.json (407 o)
+- server.js (765 o)
+- public/css/style.css (1 Ko)
+- public/js/carte.js (748 o)
+- routes/compte.js (1 Ko)
+- routes/trajets.js (2 Ko)
+- views/index.ejs (2 Ko)
+- views/trajet.ejs (1 Ko)
+- views/partials/entete.ejs (830 o)
+- views/partials/pied.ejs (177 o)
+
+## Inventaire des médias lourds du dépôt (déjà mesuré)
+- public/img/campus.png : 3 Mo
+- public/img/avatars/membre-2.png : 1 Mo
+- public/img/avatars/membre-1.png : 1 Mo
+- public/img/avatars/membre-3.png : 840 Ko
+
+## Indices du pré-scan automatique (à confirmer ; cherche AUSSI les problèmes qu'il a ratés)
+- package.json:15 Librairie lourde ou superflue : moment
+
+
+## Format de sortie (OBLIGATOIRE)
+Ne modifie AUCUN fichier. Quand tu as fini de lire les fichiers du lot, réponds UNIQUEMENT avec un bloc ```json
+contenant un tableau de constats (tableau vide [] si aucun problème). Chaque constat :
+{"file": "chemin/relatif/du/fichier", "line": 12, "severity": "critique|majeur|mineur", "title": "problème court et précis", "fix": "correction concrète proposée"}
+Ne signale que des problèmes que tu as VUS dans le code, avec le bon fichier et la bonne ligne.
+Ne signale QUE des problèmes relevant de TON axe d'audit (les autres axes sont traités par d'autres agents).
+Un code bien écrit peut avoir PEU de problèmes : un faux positif est pire qu'un oubli. Avant chaque constat, vérifie
+dans le code que la donnée n'est pas déjà validée, échappée, paramétrée ou issue d'une liste blanche, et qu'il ne
+s'agit pas d'un fichier d'exemple (.env.example, tests) avec des valeurs factices.
+
+
+=====
+
+```json
+[
+  {
+    "file": "views/index.ejs",
+    "line": 4,
+    "severity": "critique",
+    "title": "Bannière d’accueil de 3 Mo servie en PNG à toutes les tailles d’écran",
+    "fix": "Encoder la bannière en AVIF ou WebP, produire plusieurs largeurs et renseigner srcset et sizes pour adapter le téléchargement à la largeur d’affichage."
+  },
+  {
+    "file": "views/index.ejs",
+    "line": 25,
+    "severity": "majeur",
+    "title": "Avatars de 840 Ko à 1 Mo chargés dès l’ouverture pour un affichage de 48 × 48 px",
+    "fix": "Générer des variantes WebP de 48 et 96 px à partir des PNG de 700 × 700 px, puis utiliser srcset et loading=\"lazy\" dans la liste."
+  },
+  {
+    "file": "views/trajet.ejs",
+    "line": 4,
+    "severity": "majeur",
+    "title": "La fiche charge les avatars PNG originaux de 840 Ko à 1 Mo",
+    "fix": "Définir la taille d’affichage du portrait et servir une variante WebP dimensionnée pour cette taille."
+  },
+  {
+    "file": "package.json",
+    "line": 15,
+    "severity": "mineur",
+    "title": "Moment est installé pour un seul formatage de date côté serveur",
+    "fix": "Utiliser un formateur Intl.DateTimeFormat réutilisable avec la locale française et conserver le rendu souhaité avec formatToParts, puis retirer moment des dépendances."
+  },
+  {
+    "file": "routes/trajets.js",
+    "line": 26,
+    "severity": "majeur",
+    "title": "Un géocodage externe est exécuté par trajet alors que sa réponse n’est pas affichée",
+    "fix": "Supprimer l’appel et l’affectation à trajet.position, puis retirer la fonction coordonnees, l’import axios et la dépendance axios devenue inutile."
+  },
+  {
+    "file": "routes/trajets.js",
+    "line": 17,
+    "severity": "majeur",
+    "title": "La recherche charge tous les trajets correspondants sans pagination côté serveur",
+    "fix": "Appliquer les filtres prédéfinis dans la requête SQL, sélectionner uniquement les colonnes utilisées et paginer avec une limite et un ordre stable sur la date et l’identifiant."
+  },
+  {
+    "file": "routes/trajets.js",
+    "line": 38,
+    "severity": "majeur",
+    "title": "La fiche récupère tous les commentaires avec SELECT * sans limite",
+    "fix": "Sélectionner les champs affichés et ne charger qu’une page de commentaires à la fois, avec un ordre stable sur l’identifiant."
+  },
+  {
+    "file": "public/js/carte.js",
+    "line": 7,
+    "severity": "majeur",
+    "title": "Chaque fiche interroge le serveur toutes les deux secondes pour connaître les places",
+    "fix": "Mettre à jour la disponibilité après une réservation et, si les modifications des autres utilisateurs doivent s’afficher en temps réel, utiliser des événements serveur déclenchés uniquement quand le nombre de places change."
+  },
+  {
+    "file": "public/js/carte.js",
+    "line": 12,
+    "severity": "mineur",
+    "title": "Les quatre indicateurs de places sont réécrits à chaque réponse",
+    "fix": "Conserver les références des indicateurs et modifier uniquement ceux dont l’état change."
+  },
+  {
+    "file": "public/js/carte.js",
+    "line": 18,
+    "severity": "mineur",
+    "title": "Le clic sur Réserver recharge toute la fiche à la réception de toute réponse HTTP",
+    "fix": "Traiter le statut de la réponse et actualiser les indicateurs de disponibilité sur place après une réservation réussie."
+  },
+  {
+    "file": "views/partials/entete.ejs",
+    "line": 10,
+    "severity": "majeur",
+    "title": "Leaflet est chargé sur toutes les pages pour une carte masquée",
+    "fix": "Retirer le script et la feuille de style Leaflet de l’en-tête commun, puis supprimer le conteneur masqué et l’initialisation qui demande les tuiles OpenStreetMap."
+  },
+  {
+    "file": "views/partials/entete.ejs",
+    "line": 8,
+    "severity": "mineur",
+    "title": "Font Awesome est chargé en version complète et non minifiée pour deux icônes",
+    "fix": "Remplacer les deux icônes par des SVG intégrés et supprimer la feuille de style externe."
+  },
+  {
+    "file": "views/trajet.ejs",
+    "line": 16,
+    "severity": "mineur",
+    "title": "La carte OpenStreetMap intégrée est chargée dès l’ouverture de la fiche",
+    "fix": "Afficher un bouton « Afficher la carte » et créer l’iframe à la demande."
+  },
+  {
+    "file": "server.js",
+    "line": 12,
+    "severity": "mineur",
+    "title": "Les ressources statiques sont servies sans durée de fraîcheur explicite",
+    "fix": "Versionner les URL des fichiers CSS, JavaScript et images, puis définir une durée de cache longue et immutable pour les ressources versionnées."
+  },
+  {
+    "file": "server.js",
+    "line": 15,
+    "severity": "mineur",
+    "title": "Les sessions sont sauvegardées à chaque requête même sans modification",
+    "fix": "Désactiver resave avec le stockage de session utilisé et désactiver saveUninitialized pour éviter de sauvegarder les sessions anonymes vides."
+  }
+]
+```
+
+----- transcript -----
+```json
+[
+  {
+    "file": "views/index.ejs",
+    "line": 4,
+    "severity": "critique",
+    "title": "Bannière d’accueil de 3 Mo servie en PNG à toutes les tailles d’écran",
+    "fix": "Encoder la bannière en AVIF ou WebP, produire plusieurs largeurs et renseigner srcset et sizes pour adapter le téléchargement à la largeur d’affichage."
+  },
+  {
+    "file": "views/index.ejs",
+    "line": 25,
+    "severity": "majeur",
+    "title": "Avatars de 840 Ko à 1 Mo chargés dès l’ouverture pour un affichage de 48 × 48 px",
+    "fix": "Générer des variantes WebP de 48 et 96 px à partir des PNG de 700 × 700 px, puis utiliser srcset et loading=\"lazy\" dans la liste."
+  },
+  {
+    "file": "views/trajet.ejs",
+    "line": 4,
+    "severity": "majeur",
+    "title": "La fiche charge les avatars PNG originaux de 840 Ko à 1 Mo",
+    "fix": "Définir la taille d’affichage du portrait et servir une variante WebP dimensionnée pour cette taille."
+  },
+  {
+    "file": "package.json",
+    "line": 15,
+    "severity": "mineur",
+    "title": "Moment est installé pour un seul formatage de date côté serveur",
+    "fix": "Utiliser un formateur Intl.DateTimeFormat réutilisable avec la locale française et conserver le rendu souhaité avec formatToParts, puis retirer moment des dépendances."
+  },
+  {
+    "file": "routes/trajets.js",
+    "line": 26,
+    "severity": "majeur",
+    "title": "Un géocodage externe est exécuté par trajet alors que sa réponse n’est pas affichée",
+    "fix": "Supprimer l’appel et l’affectation à trajet.position, puis retirer la fonction coordonnees, l’import axios et la dépendance axios devenue inutile."
+  },
+  {
+    "file": "routes/trajets.js",
+    "line": 17,
+    "severity": "majeur",
+    "title": "La recherche charge tous les trajets correspondants sans pagination côté serveur",
+    "fix": "Appliquer les filtres prédéfinis dans la requête SQL, sélectionner uniquement les colonnes utilisées et paginer avec une limite et un ordre stable sur la date et l’identifiant."
+  },
+  {
+    "file": "routes/trajets.js",
+    "line": 38,
+    "severity": "majeur",
+    "title": "La fiche récupère tous les commentaires avec SELECT * sans limite",
+    "fix": "Sélectionner les champs affichés et ne charger qu’une page de commentaires à la fois, avec un ordre stable sur l’identifiant."
+  },
+  {
+    "file": "public/js/carte.js",
+    "line": 7,
+    "severity": "majeur",
+    "title": "Chaque fiche interroge le serveur toutes les deux secondes pour connaître les places",
+    "fix": "Mettre à jour la disponibilité après une réservation et, si les modifications des autres utilisateurs doivent s’afficher en temps réel, utiliser des événements serveur déclenchés uniquement quand le nombre de places change."
+  },
+  {
+    "file": "public/js/carte.js",
+    "line": 12,
+    "severity": "mineur",
+    "title": "Les quatre indicateurs de places sont réécrits à chaque réponse",
+    "fix": "Conserver les références des indicateurs et modifier uniquement ceux dont l’état change."
+  },
+  {
+    "file": "public/js/carte.js",
+    "line": 18,
+    "severity": "mineur",
+    "title": "Le clic sur Réserver recharge toute la fiche à la réception de toute réponse HTTP",
+    "fix": "Traiter le statut de la réponse et actualiser les indicateurs de disponibilité sur place après une réservation réussie."
+  },
+  {
+    "file": "views/partials/entete.ejs",
+    "line": 10,
+    "severity": "majeur",
+    "title": "Leaflet est chargé sur toutes les pages pour une carte masquée",
+    "fix": "Retirer le script et la feuille de style Leaflet de l’en-tête commun, puis supprimer le conteneur masqué et l’initialisation qui demande les tuiles OpenStreetMap."
+  },
+  {
+    "file": "views/partials/entete.ejs",
+    "line": 8,
+    "severity": "mineur",
+    "title": "Font Awesome est chargé en version complète et non minifiée pour deux icônes",
+    "fix": "Remplacer les deux icônes par des SVG intégrés et supprimer la feuille de style externe."
+  },
+  {
+    "file": "views/trajet.ejs",
+    "line": 16,
+    "severity": "mineur",
+    "title": "La carte OpenStreetMap intégrée est chargée dès l’ouverture de la fiche",
+    "fix": "Afficher un bouton « Afficher la carte » et créer l’iframe à la demande."
+  },
+  {
+    "file": "server.js",
+    "line": 12,
+    "severity": "mineur",
+    "title": "Les ressources statiques sont servies sans durée de fraîcheur explicite",
+    "fix": "Versionner les URL des fichiers CSS, JavaScript et images, puis définir une durée de cache longue et immutable pour les ressources versionnées."
+  },
+  {
+    "file": "server.js",
+    "line": 15,
+    "severity": "mineur",
+    "title": "Les sessions sont sauvegardées à chaque requête même sans modification",
+    "fix": "Désactiver resave avec le stockage de session utilisé et désactiver saveUninitialized pour éviter de sauvegarder les sessions anonymes vides."
+  }
+]
+```

@@ -1,0 +1,254 @@
+{
+  "meta": {
+    "target": "https://github.com/RoxaneGall/audit-05-piscine.git",
+    "name": "audit-05-piscine",
+    "date": "2026-12-04 10:36",
+    "model": "codex",
+    "verifier": "claude",
+    "axes": [
+      "accessibility",
+      "security",
+      "greenit"
+    ],
+    "files": 19,
+    "text_files": 16,
+    "seconds": 186.3,
+    "agent_stats": {
+      "accessibility": {
+        "batches": 1,
+        "done": 1,
+        "skipped": 0,
+        "seconds": 27.239860773086548,
+        "failures": 0
+      },
+      "security": {
+        "batches": 1,
+        "done": 1,
+        "skipped": 0,
+        "seconds": 51.68911075592041,
+        "failures": 0
+      },
+      "greenit": {
+        "batches": 1,
+        "done": 1,
+        "skipped": 0,
+        "seconds": 17.873111486434937,
+        "failures": 0
+      }
+    },
+    "llm_findings": 18,
+    "static_findings": 3,
+    "dropped": 0,
+    "rejected": 2,
+    "status": "complet"
+  },
+  "findings": [
+    {
+      "axis": "accessibility",
+      "severity": "critique",
+      "file": "public/index.html",
+      "line": 68,
+      "title": "Image sans attribut alt",
+      "fix": "Ajouter alt=\"Plan d’accès à la piscine des Tilleuls\" et décrire à proximité la position de l’arrêt et de la piscine par rapport au carrefour représenté sur le plan.",
+      "rule": "img-alt",
+      "sources": [
+        "llm",
+        "static"
+      ]
+    },
+    {
+      "axis": "accessibility",
+      "severity": "majeur",
+      "file": "public/css/style.css",
+      "line": 20,
+      "title": "Contraste insuffisant de l’indicateur de focus sur fond blanc (RGAA 3.3)",
+      "fix": "Utiliser #946000 pour le contour sur fond blanc afin de passer de 2,01:1 à 5,34:1. Définir .entete :focus-visible { outline-color: #f2a900; } pour conserver un contraste de 4,31:1 sur le fond bleu de l’en-tête.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "Le contour de focus #f2a900 (ligne 20) s'affiche sur le fond blanc du body (--fond: #ffffff) avec un contraste d'environ 2:1, sous le seuil de 3:1 exigé pour les composants d'interface (RGAA 3.3, WCAG 1.4.11) ; il n'est conforme que sur le fond bleu de .entete (environ 4,3:1)."
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "package.json",
+      "line": 19,
+      "title": "Express 4.21.2 embarque un parseur de corps vulnérable au déni de service",
+      "fix": "Mettre à jour Express et vérifier que la version résolue de body-parser est au moins 1.20.9 sur la branche 1.x ou 2.4.0 sur la branche 2.x. Désactiver inflate sur express.json si les corps compressés sont inutiles. [Avis CVE-2026-111181](https://github.com/expressjs/body-parser/security/advisories/GHSA-27r3-jxmh-p828)",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "Express 4.21.2 fixe body-parser à 1.20.3 exactement, donc en dessous de la version 1.20.9 exigée ; il n'y a pas de package-lock pour changer la version résolue. Je n'ai pas pu vérifier l'avis CVE-2026-111181 lui-même, mais body-parser 1.20.3 embarque qs 6.13.0, touché par un déni de service connu (C"
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "scripts/initialiser.js",
+      "line": 1,
+      "title": "Mot de passe (compte de démo / par défaut) écrit dans un commentaire",
+      "fix": "Supprimer le mot de passe du code, forcer sa création/changement au premier lancement.",
+      "rule": "comment-password",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "scripts/initialiser.js",
+      "line": 13,
+      "title": "Compte de démonstration installé par défaut",
+      "fix": "Réserver la création du compte de démonstration à une commande de développement distincte, générer un mot de passe unique à chaque création et supprimer le compte des bases déployées.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "Le script d'initialisation du schéma insère toujours le compte demo@tilleuls.example. Son mot de passe « demo-piscine » est écrit en clair dans le commentaire de la ligne 1, et aucune condition ne limite cette création à l'environnement de développement : toute base initialisée en production contien"
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "src/routes/auth.js",
+      "line": 20,
+      "title": "Jeton d'authentification à durée de vie longue",
+      "fix": "Limiter les jetons d’accès à 15 minutes. Si une session longue est nécessaire, utiliser des jetons de renouvellement rotatifs et révocables côté serveur.",
+      "rule": "long-token",
+      "sources": [
+        "llm",
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "src/routes/creneaux.js",
+      "line": 27,
+      "title": "Un compte peut épuiser les places en réservant plusieurs fois le même créneau",
+      "fix": "Imposer une contrainte UNIQUE sur le couple creneau_id et nageur_id après traitement des doublons existants. Renvoyer 409 pour une réservation répétée et préserver l’annulation du décrément en cas d’échec.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "La transaction `reserver` décrémente `places_restantes` puis insère dans `reservations` sans vérifier si ce nageur a déjà réservé ce créneau, et le code ne montre aucune contrainte UNIQUE sur (creneau_id, nageur_id) : un seul compte authentifié peut donc répéter POST /:id/reservation jusqu'à épuiser"
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "src/server.js",
+      "line": 9,
+      "title": "La configuration accepte un secret JWT faible ou la valeur d’exemple",
+      "fix": "Exiger une clé HS256 générée aléatoirement d’au moins 32 octets, fournie par le gestionnaire de secrets. Contrôler sa longueur après décodage et rejeter explicitement la valeur d’exemple.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "La ligne 9 vérifie seulement que JWT_SECRET existe : une valeur courte, faible ou recopiée de .env.example est acceptée sans contrôle de longueur ni rejet explicite, ce qui permet de forger des jetons si ce secret est connu ou deviné."
+    },
+    {
+      "axis": "security",
+      "severity": "mineur",
+      "file": "src/server.js",
+      "line": 34,
+      "title": "Le corps d’une requête de connexion malformée peut être journalisé",
+      "fix": "Journaliser uniquement des champs sélectionnés comme le type d’erreur et l’identifiant de requête. Exclure le corps, les en-têtes d’authentification et les messages du parseur susceptibles de reproduire la saisie.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "Quand le JSON est malformé, express.json() lève une SyntaxError dont la propriété body contient le corps brut et dont le message peut en reprendre un extrait. Comme console.error(err) affiche ces propriétés, le mot de passe d'une requête de connexion malformée vers /api/auth peut se retrouver dans l"
+    },
+    {
+      "axis": "security",
+      "severity": "mineur",
+      "file": "src/routes/creneaux.js",
+      "line": 10,
+      "title": "La liste des tris accepte des propriétés héritées",
+      "fix": "Exiger une chaîne et vérifier la clé avec Object.hasOwn(TRI, tri) avant de lire la colonne interpolée. Utiliser debut par défaut en l’absence de paramètre et renvoyer 400 pour une valeur invalide.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": ""
+    },
+    {
+      "axis": "security",
+      "severity": "mineur",
+      "file": "src/routes/creneaux.js",
+      "line": 27,
+      "title": "La réservation accepte les créneaux déjà commencés",
+      "fix": "Ajouter à la mise à jour transactionnelle la condition de date utilisée par la liste publique pour refuser les réservations après le début du créneau.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "La mise à jour de la ligne 27 ne filtre que sur `id` et `places_restantes > 0`, sans la condition `debut >= datetime('now')` appliquée par la liste publique (ligne 14) ; un utilisateur authentifié peut donc réserver par un POST direct un créneau déjà commencé ou passé, ce qui contourne une règle mét"
+    },
+    {
+      "axis": "greenit",
+      "severity": "mineur",
+      "file": "public/index.html",
+      "line": 7,
+      "title": "CSS et JavaScript servis sans minification",
+      "fix": "Minifier style.css et app.js lors de la préparation du déploiement et servir les versions minifiées avec la compression HTTP déjà activée.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "La ligne 7 (et la ligne 8) charge directement css/style.css et js/app.js. Ces noms n'ont pas de suffixe .min et rien n'indique d'étape de build. Le constat relève bien de l'axe Green IT, mais l'impact est faible : il y a peu de ressources et la compression HTTP est déjà activée. Le contenu des fichi"
+    },
+    {
+      "axis": "greenit",
+      "severity": "mineur",
+      "file": "public/index.html",
+      "line": 68,
+      "title": "Plan d’accès chargé dès l’ouverture de la page",
+      "fix": "Ajouter loading=\"lazy\" au plan situé en bas de page pour différer sa requête jusqu’à ce qu’il approche de la zone visible.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "L'image img/plan.svg de la ligne 68 est en bas de page, sous le formulaire, et n'a pas d'attribut loading=\"lazy\" : le navigateur la télécharge dès l'ouverture, même si l'utilisateur ne fait jamais défiler la page jusque-là. L'impact reste faible pour un SVG, et les attributs width et height sont déj"
+    },
+    {
+      "axis": "greenit",
+      "severity": "mineur",
+      "file": "public/js/app.js",
+      "line": 28,
+      "title": "Date formatée deux fois par créneau",
+      "fix": "Créer le formateur Intl.DateTimeFormat une seule fois et réutiliser la date formatée dans le texte visible et le libellé du bouton.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "Pour chaque créneau, formaterHeure(c.debut) est appelée deux fois (lignes 28 et 32). Chaque appel crée un nouvel objet Intl.DateTimeFormat, qui coûte cher à instancier : c'est un gaspillage de calcul réel, mais faible."
+    },
+    {
+      "axis": "greenit",
+      "severity": "mineur",
+      "file": "public/js/app.js",
+      "line": 35,
+      "title": "Insertion dans le DOM à chaque itération",
+      "fix": "Construire les éléments de liste dans un DocumentFragment, puis appeler liste.replaceChildren(fragment) une seule fois après la boucle.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "Ligne 35, chaque <li> est ajouté à la liste déjà affichée (liste.appendChild(li)) à chaque tour de boucle, mais rien dans la boucle ne lit la mise en page : le navigateur regroupe donc les recalculs et le gain d'un DocumentFragment suivi d'un seul replaceChildren reste faible pour une courte liste d"
+    },
+    {
+      "axis": "greenit",
+      "severity": "mineur",
+      "file": "src/routes/creneaux.js",
+      "line": 14,
+      "title": "Filtrage et tri par date sans index",
+      "fix": "Ajouter un index SQLite sur creneaux(debut) pour accélérer le filtre sur les créneaux à venir et le tri par défaut, puis vérifier son utilisation avec EXPLAIN QUERY PLAN.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "La requête filtre sur `debut >= datetime('now')` et trie par `debut` par défaut, mais aucun `CREATE INDEX` sur `creneaux(debut)` n'apparaît dans le code fourni ni dans le dépôt. SQLite parcourt donc toute la table et trie en mémoire à chaque appel. Ce surcoût de calcul relève bien de l'écoconception"
+    }
+  ]
+}

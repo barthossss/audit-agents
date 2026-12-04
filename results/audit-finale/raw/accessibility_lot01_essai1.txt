@@ -1,0 +1,276 @@
+# exit 0, 47s
+
+Tu es un agent auditeur ACCESSIBILITÉ (référentiels RGAA 4 / WCAG 2.2).
+Si le skill `audit-accessibilite` est disponible, charge-le et suis sa méthode, sa checklist RGAA et sa liste de
+faux positifs (fichiers dans `.claude/skills/audit-accessibilite/`, lisibles aussi directement).
+
+Lis intégralement chaque fichier du lot ci-dessous, puis vérifie UNE PAR UNE ces règles :
+1. Chaque balise <html> a un attribut `lang`.
+2. Chaque page a un <title> non vide.
+3. La hiérarchie des titres h1..h6 ne saute pas de niveau et commence par un h1.
+4. Chaque <img> a un attribut `alt` (vide `alt=""` seulement si décorative). Une image seule dans un lien doit avoir un alt décrivant la destination.
+5. Les éléments cliquables sont des <button> ou <a href> : pas de <div>/<span> avec onclick sans role, tabindex et gestion clavier.
+6. Chaque champ de formulaire (input, select, textarea) a un <label for> associé ou un aria-label. Un placeholder ne remplace PAS un label.
+7. Le contraste texte / fond est d'au moins 4.5:1 (3:1 pour un gros texte). Calcule-le à partir des couleurs CSS.
+8. Le focus clavier reste visible : pas de `outline: none` ou `outline: 0` sans style de remplacement.
+9. Aucun média ne se lance automatiquement (autoplay) sans moyen de l'arrêter ; les vidéos ont des sous-titres.
+10. Les liens et boutons ont un intitulé explicite (pas de « cliquez ici », pas de bouton vide).
+11. Les composants (JSX, Vue, etc.) respectent les mêmes règles.
+
+Barème de sévérité :
+- critique : bloque complètement l'accès (formulaire inutilisable au clavier, image porteuse d'information sans alternative)
+- majeur : gêne forte (contraste insuffisant, champ sans label, focus invisible)
+- mineur : gêne faible (hiérarchie de titres, title manquant)
+
+
+## Fichiers de ce lot (lis-les tous avec ton outil de lecture)
+- public/css/style.css (1 Ko)
+- views/index.ejs (2 Ko)
+- views/trajet.ejs (1 Ko)
+- views/partials/entete.ejs (830 o)
+- views/partials/pied.ejs (177 o)
+
+## Indices du pré-scan automatique (à confirmer ; cherche AUSSI les problèmes qu'il a ratés)
+- public/css/style.css:76 Focus clavier masqué (outline: none)
+- public/css/style.css:65 Contraste insuffisant #fff sur #8bc34a (2.10:1 < 4.5:1) pour « .bouton »
+- views/index.ejs:25 Image sans attribut alt
+- views/index.ejs:27 Hiérarchie de titres : saut de h1 à h3
+- views/index.ejs:9 Champ <input> sans label associé
+- views/index.ejs:10 Champ <select> sans label associé
+- views/trajet.ejs:4 Image sans attribut alt
+- views/partials/entete.ejs:2 Langue de la page non déclarée (<html> sans lang)
+
+
+## Format de sortie (OBLIGATOIRE)
+Ne modifie AUCUN fichier. Quand tu as fini de lire les fichiers du lot, réponds UNIQUEMENT avec un bloc ```json
+contenant un tableau de constats (tableau vide [] si aucun problème). Chaque constat :
+{"file": "chemin/relatif/du/fichier", "line": 12, "severity": "critique|majeur|mineur", "title": "problème court et précis", "fix": "correction concrète proposée"}
+Ne signale que des problèmes que tu as VUS dans le code, avec le bon fichier et la bonne ligne.
+Ne signale QUE des problèmes relevant de TON axe d'audit (les autres axes sont traités par d'autres agents).
+Un code bien écrit peut avoir PEU de problèmes : un faux positif est pire qu'un oubli. Avant chaque constat, vérifie
+dans le code que la donnée n'est pas déjà validée, échappée, paramétrée ou issue d'une liste blanche, et qu'il ne
+s'agit pas d'un fichier d'exemple (.env.example, tests) avec des valeurs factices.
+
+
+=====
+
+```json
+[
+  {
+    "file": "public/css/style.css",
+    "line": 45,
+    "severity": "majeur",
+    "title": "Contraste insuffisant des détails de trajet : #a8a8a8 sur blanc, 2,38:1 (RGAA 3.2)",
+    "fix": "Utiliser #666 pour le texte de .details afin d’obtenir un contraste de 5,74:1 sur fond blanc."
+  },
+  {
+    "file": "public/css/style.css",
+    "line": 69,
+    "severity": "majeur",
+    "title": "Contraste insuffisant du texte de réservation : #fff sur #8bc34a, 2,10:1 (RGAA 3.2)",
+    "fix": "Utiliser #222 pour le texte de .bouton afin d’obtenir un contraste de 7,58:1 sur le fond vert existant."
+  },
+  {
+    "file": "public/css/style.css",
+    "line": 76,
+    "severity": "majeur",
+    "title": "Indicateur de focus supprimé sur les boutons et les liens (RGAA 10.7)",
+    "fix": "Supprimer outline: 0 pour rétablir l’indicateur de focus natif."
+  },
+  {
+    "file": "views/index.ejs",
+    "line": 9,
+    "severity": "majeur",
+    "title": "Champ « Ville de départ » sans étiquette associée (RGAA 11.1)",
+    "fix": "Ajouter id=\"ville\" au champ et <label for=\"ville\">Ville de départ</label> avant celui-ci."
+  },
+  {
+    "file": "views/index.ejs",
+    "line": 10,
+    "severity": "majeur",
+    "title": "Liste de filtres sans étiquette associée (RGAA 11.1)",
+    "fix": "Ajouter id=\"filtre\" au select et <label for=\"filtre\">Filtrer les trajets</label> avant celui-ci."
+  },
+  {
+    "file": "views/index.ejs",
+    "line": 19,
+    "severity": "majeur",
+    "title": "Erreur signalée uniquement par une barre rouge (RGAA 3.1)",
+    "fix": "Afficher dans le paragraphe un message textuel qui explique l’erreur et, si possible, la correction attendue. Remplacer la hauteur fixe de 4 px par une hauteur adaptée au texte."
+  },
+  {
+    "file": "views/index.ejs",
+    "line": 25,
+    "severity": "mineur",
+    "title": "Avatar sans attribut alt (RGAA 1.2)",
+    "fix": "Ajouter alt=\"\" à l’avatar décoratif, puisque le prénom du conducteur figure juste à côté."
+  },
+  {
+    "file": "views/index.ejs",
+    "line": 27,
+    "severity": "mineur",
+    "title": "Saut de niveau de titre de h1 à h3 (RGAA 9.1)",
+    "fix": "Utiliser un h2 pour chaque titre de trajet."
+  },
+  {
+    "file": "views/index.ejs",
+    "line": 29,
+    "severity": "mineur",
+    "title": "Intitulé « Voir » identique pour des trajets différents (RGAA 6.1)",
+    "fix": "Inclure le départ et l’arrivée dans le texte de chaque lien, par exemple « Voir le trajet Rennes → Beaulieu »."
+  },
+  {
+    "file": "views/trajet.ejs",
+    "line": 10,
+    "severity": "majeur",
+    "title": "Disponibilité des places indiquée uniquement par la couleur (RGAA 3.1)",
+    "fix": "Afficher à côté des pastilles un texte visible donnant le nombre de places libres sur quatre, puis masquer les pastilles redondantes aux technologies d’assistance avec aria-hidden=\"true\"."
+  },
+  {
+    "file": "views/trajet.ejs",
+    "line": 16,
+    "severity": "majeur",
+    "title": "Cadre de la carte sans titre (RGAA 2.1)",
+    "fix": "Ajouter title=\"Carte du secteur du campus de Beaulieu\" à l’iframe."
+  },
+  {
+    "file": "views/partials/entete.ejs",
+    "line": 2,
+    "severity": "majeur",
+    "title": "Langue principale des pages non déclarée (RGAA 8.3)",
+    "fix": "Utiliser <html lang=\"fr\"> dans le partial d’en-tête."
+  },
+  {
+    "file": "views/partials/entete.ejs",
+    "line": 6,
+    "severity": "mineur",
+    "title": "Titre de document identique sur l’accueil et la fiche trajet (RGAA 8.6)",
+    "fix": "Passer un titre au partial depuis chaque vue et l’afficher dans <title> avec l’interpolation EJS échappée. Utiliser par exemple « Rechercher un trajet | Covoit’Campus » pour l’accueil et les villes de départ et d’arrivée pour la fiche."
+  },
+  {
+    "file": "views/partials/entete.ejs",
+    "line": 16,
+    "severity": "majeur",
+    "title": "Lien de navigation vers l’accueil sans nom accessible (RGAA 6.2)",
+    "fix": "Ajouter aria-label=\"Accueil\" au lien et aria-hidden=\"true\" à l’icône."
+  },
+  {
+    "file": "views/partials/entete.ejs",
+    "line": 17,
+    "severity": "majeur",
+    "title": "Lien de navigation vers le compte sans nom accessible (RGAA 6.2)",
+    "fix": "Ajouter aria-label=\"Mon compte\" au lien et aria-hidden=\"true\" à l’icône."
+  }
+]
+```
+
+----- transcript -----
+```json
+[
+  {
+    "file": "public/css/style.css",
+    "line": 45,
+    "severity": "majeur",
+    "title": "Contraste insuffisant des détails de trajet : #a8a8a8 sur blanc, 2,38:1 (RGAA 3.2)",
+    "fix": "Utiliser #666 pour le texte de .details afin d’obtenir un contraste de 5,74:1 sur fond blanc."
+  },
+  {
+    "file": "public/css/style.css",
+    "line": 69,
+    "severity": "majeur",
+    "title": "Contraste insuffisant du texte de réservation : #fff sur #8bc34a, 2,10:1 (RGAA 3.2)",
+    "fix": "Utiliser #222 pour le texte de .bouton afin d’obtenir un contraste de 7,58:1 sur le fond vert existant."
+  },
+  {
+    "file": "public/css/style.css",
+    "line": 76,
+    "severity": "majeur",
+    "title": "Indicateur de focus supprimé sur les boutons et les liens (RGAA 10.7)",
+    "fix": "Supprimer outline: 0 pour rétablir l’indicateur de focus natif."
+  },
+  {
+    "file": "views/index.ejs",
+    "line": 9,
+    "severity": "majeur",
+    "title": "Champ « Ville de départ » sans étiquette associée (RGAA 11.1)",
+    "fix": "Ajouter id=\"ville\" au champ et <label for=\"ville\">Ville de départ</label> avant celui-ci."
+  },
+  {
+    "file": "views/index.ejs",
+    "line": 10,
+    "severity": "majeur",
+    "title": "Liste de filtres sans étiquette associée (RGAA 11.1)",
+    "fix": "Ajouter id=\"filtre\" au select et <label for=\"filtre\">Filtrer les trajets</label> avant celui-ci."
+  },
+  {
+    "file": "views/index.ejs",
+    "line": 19,
+    "severity": "majeur",
+    "title": "Erreur signalée uniquement par une barre rouge (RGAA 3.1)",
+    "fix": "Afficher dans le paragraphe un message textuel qui explique l’erreur et, si possible, la correction attendue. Remplacer la hauteur fixe de 4 px par une hauteur adaptée au texte."
+  },
+  {
+    "file": "views/index.ejs",
+    "line": 25,
+    "severity": "mineur",
+    "title": "Avatar sans attribut alt (RGAA 1.2)",
+    "fix": "Ajouter alt=\"\" à l’avatar décoratif, puisque le prénom du conducteur figure juste à côté."
+  },
+  {
+    "file": "views/index.ejs",
+    "line": 27,
+    "severity": "mineur",
+    "title": "Saut de niveau de titre de h1 à h3 (RGAA 9.1)",
+    "fix": "Utiliser un h2 pour chaque titre de trajet."
+  },
+  {
+    "file": "views/index.ejs",
+    "line": 29,
+    "severity": "mineur",
+    "title": "Intitulé « Voir » identique pour des trajets différents (RGAA 6.1)",
+    "fix": "Inclure le départ et l’arrivée dans le texte de chaque lien, par exemple « Voir le trajet Rennes → Beaulieu »."
+  },
+  {
+    "file": "views/trajet.ejs",
+    "line": 10,
+    "severity": "majeur",
+    "title": "Disponibilité des places indiquée uniquement par la couleur (RGAA 3.1)",
+    "fix": "Afficher à côté des pastilles un texte visible donnant le nombre de places libres sur quatre, puis masquer les pastilles redondantes aux technologies d’assistance avec aria-hidden=\"true\"."
+  },
+  {
+    "file": "views/trajet.ejs",
+    "line": 16,
+    "severity": "majeur",
+    "title": "Cadre de la carte sans titre (RGAA 2.1)",
+    "fix": "Ajouter title=\"Carte du secteur du campus de Beaulieu\" à l’iframe."
+  },
+  {
+    "file": "views/partials/entete.ejs",
+    "line": 2,
+    "severity": "majeur",
+    "title": "Langue principale des pages non déclarée (RGAA 8.3)",
+    "fix": "Utiliser <html lang=\"fr\"> dans le partial d’en-tête."
+  },
+  {
+    "file": "views/partials/entete.ejs",
+    "line": 6,
+    "severity": "mineur",
+    "title": "Titre de document identique sur l’accueil et la fiche trajet (RGAA 8.6)",
+    "fix": "Passer un titre au partial depuis chaque vue et l’afficher dans <title> avec l’interpolation EJS échappée. Utiliser par exemple « Rechercher un trajet | Covoit’Campus » pour l’accueil et les villes de départ et d’arrivée pour la fiche."
+  },
+  {
+    "file": "views/partials/entete.ejs",
+    "line": 16,
+    "severity": "majeur",
+    "title": "Lien de navigation vers l’accueil sans nom accessible (RGAA 6.2)",
+    "fix": "Ajouter aria-label=\"Accueil\" au lien et aria-hidden=\"true\" à l’icône."
+  },
+  {
+    "file": "views/partials/entete.ejs",
+    "line": 17,
+    "severity": "majeur",
+    "title": "Lien de navigation vers le compte sans nom accessible (RGAA 6.2)",
+    "fix": "Ajouter aria-label=\"Mon compte\" au lien et aria-hidden=\"true\" à l’icône."
+  }
+]
+```

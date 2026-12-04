@@ -1,0 +1,375 @@
+# exit 0, 64s
+
+Tu es un agent auditeur SÉCURITÉ applicative (OWASP Top 10, OWASP Cheat Sheets).
+
+Lis intégralement chaque fichier du lot ci-dessous, puis vérifie UNE PAR UNE ces règles :
+1. Aucun secret commité : clé d'API, token, mot de passe, clé privée, chaîne de connexion avec identifiants, fichier .env.
+2. Pas d'injection SQL : requête construite par concaténation, f-string, format() ou template avec une donnée utilisateur.
+3. Pas d'injection de commande : os.system, os.popen, subprocess(shell=True), child_process.exec, eval, exec avec une entrée utilisateur.
+4. Pas de XSS : innerHTML, outerHTML, document.write, dangerouslySetInnerHTML, v-html, `|safe` avec une donnée non échappée.
+5. Pas de désérialisation non sûre : pickle.loads, yaml.load sans SafeLoader, unserialize PHP sur une donnée externe.
+6. Cryptographie correcte : pas de md5 ni sha1 pour les mots de passe (utiliser bcrypt / argon2), pas d'aléatoire non cryptographique pour des tokens.
+7. Configuration : pas de debug=True en production, CORS non ouvert à "*" avec credentials, cookies avec Secure / HttpOnly, pas de verify=False.
+8. Contrôle d'accès : routes sensibles sans authentification, IDOR, path traversal (chemin de fichier construit avec une entrée utilisateur).
+9. Entrées utilisateur validées (type, longueur, format) avant usage.
+10. Dépendances obsolètes ou vulnérables (package.json, requirements.txt, scripts CDN à version figée ancienne).
+
+Barème de sévérité :
+- critique : exploitable directement (secret de production exposé, injection SQL ou de commande, RCE)
+- majeur : exploitable sous conditions (XSS, hash faible, debug actif, CORS permissif, dépendance vulnérable)
+- mineur : mauvaise pratique sans exploitation directe
+
+
+## Fichiers de ce lot (lis-les tous avec ton outil de lecture)
+- .env (155 o)
+- db.js (732 o)
+- package.json (407 o)
+- server.js (765 o)
+- public/js/carte.js (748 o)
+- routes/compte.js (1 Ko)
+- routes/trajets.js (2 Ko)
+- views/index.ejs (2 Ko)
+- views/trajet.ejs (1 Ko)
+- views/partials/entete.ejs (830 o)
+- views/partials/pied.ejs (177 o)
+
+## Indices du pré-scan automatique (à confirmer ; cherche AUSSI les problèmes qu'il a ratés)
+- .env:1 Fichier .env commité dans le dépôt
+- package.json:10 Dépendance vulnérable : axios 0.27.2 (CSRF / SSRF (CVE-2023-45857))
+- package.json:13 Dépendance vulnérable : express 4.17.1 (plusieurs CVE (open redirect CVE-2024-29041))
+- package.json:15 Dépendance vulnérable : moment 2.29.3 (ReDoS (CVE-2022-31129), projet en maintenance)
+- routes/trajets.js:17 Injection SQL : requête construite par concaténation / f-string
+- routes/trajets.js:23 Utilisation de eval()
+
+
+## Format de sortie (OBLIGATOIRE)
+Ne modifie AUCUN fichier. Quand tu as fini de lire les fichiers du lot, réponds UNIQUEMENT avec un bloc ```json
+contenant un tableau de constats (tableau vide [] si aucun problème). Chaque constat :
+{"file": "chemin/relatif/du/fichier", "line": 12, "severity": "critique|majeur|mineur", "title": "problème court et précis", "fix": "correction concrète proposée"}
+Ne signale que des problèmes que tu as VUS dans le code, avec le bon fichier et la bonne ligne.
+Ne signale QUE des problèmes relevant de TON axe d'audit (les autres axes sont traités par d'autres agents).
+Un code bien écrit peut avoir PEU de problèmes : un faux positif est pire qu'un oubli. Avant chaque constat, vérifie
+dans le code que la donnée n'est pas déjà validée, échappée, paramétrée ou issue d'une liste blanche, et qu'il ne
+s'agit pas d'un fichier d'exemple (.env.example, tests) avec des valeurs factices.
+
+
+=====
+
+```json
+[
+  {
+    "file": ".env",
+    "line": 2,
+    "severity": "majeur",
+    "title": "Secret de session et clé de géocodage dans un fichier .env suivi par Git",
+    "fix": "Retirer .env des fichiers suivis, l’ajouter à .gitignore et injecter les secrets au déploiement. Faire tourner le secret de session, invalider les sessions existantes et révoquer la clé de géocodage si elle est active."
+  },
+  {
+    "file": "server.js",
+    "line": 12,
+    "severity": "critique",
+    "title": "La racine statique expose le fichier SQLite avant toute authentification",
+    "fix": "Monter express.static uniquement sur le répertoire public avec le préfixe /public et placer la base SQLite hors de l’arborescence publique."
+  },
+  {
+    "file": "server.js",
+    "line": 14,
+    "severity": "majeur",
+    "title": "Secret de signature de session prévisible en cas de configuration manquante",
+    "fix": "Supprimer la valeur de secours et refuser le démarrage si SESSION_SECRET est absent. Injecter un secret généré avec au moins 32 octets aléatoires."
+  },
+  {
+    "file": "server.js",
+    "line": 17,
+    "severity": "majeur",
+    "title": "Cookie de session sans Secure ni HttpOnly",
+    "fix": "Activer secure et httpOnly en production, servir l’application en HTTPS et configurer précisément trust proxy si un proxy termine TLS."
+  },
+  {
+    "file": "routes/trajets.js",
+    "line": 18,
+    "severity": "critique",
+    "title": "Injection SQL dans la recherche par ville",
+    "fix": "Valider que ville est une chaîne de longueur bornée et utiliser WHERE t.depart LIKE ? avec le motif transmis comme paramètre à db.all."
+  },
+  {
+    "file": "routes/trajets.js",
+    "line": 23,
+    "severity": "critique",
+    "title": "Exécution de JavaScript côté serveur depuis le paramètre filtre",
+    "fix": "Supprimer eval, remplacer les expressions du formulaire par des identifiants de filtre et associer chaque identifiant autorisé à un prédicat défini dans le code. Rejeter les valeurs inconnues."
+  },
+  {
+    "file": "routes/trajets.js",
+    "line": 34,
+    "severity": "mineur",
+    "title": "Identifiant de trajet utilisé sans validation de format",
+    "fix": "Valider dans un middleware partagé que :id représente un entier strictement positif dans la plage prise en charge avant la consultation du trajet, la lecture des places ou l’ajout d’un commentaire."
+  },
+  {
+    "file": "routes/trajets.js",
+    "line": 46,
+    "severity": "mineur",
+    "title": "Auteur et texte des commentaires enregistrés sans validation",
+    "fix": "Exiger des chaînes non vides et imposer des longueurs maximales distinctes pour auteur et texte avant l’insertion. Rejeter les corps invalides avec HTTP 400."
+  },
+  {
+    "file": "views/trajet.ejs",
+    "line": 22,
+    "severity": "majeur",
+    "title": "XSS persistante dans le texte des commentaires",
+    "fix": "Afficher le texte avec la balise EJS échappée <%= c.texte %> afin de traiter aussi les commentaires déjà enregistrés comme du texte."
+  },
+  {
+    "file": "routes/compte.js",
+    "line": 8,
+    "severity": "majeur",
+    "title": "Mots de passe vérifiés avec SHA-1 sans sel",
+    "fix": "Rechercher le membre par e-mail puis vérifier le mot de passe avec Argon2id. Migrer les empreintes existantes après une connexion réussie ou imposer une réinitialisation."
+  },
+  {
+    "file": "routes/compte.js",
+    "line": 12,
+    "severity": "mineur",
+    "title": "Champs de connexion utilisés sans validation serveur",
+    "fix": "Vérifier le type, le format et la longueur de l’e-mail, ainsi que le type et la longueur du mot de passe, avant le hachage et la requête. Rejeter les champs absents, les tableaux et les objets."
+  },
+  {
+    "file": "routes/compte.js",
+    "line": 22,
+    "severity": "majeur",
+    "title": "Jeton de réinitialisation généré avec Math.random",
+    "fix": "Générer le jeton avec crypto.randomBytes(32), stocker uniquement son empreinte et prévoir une expiration avec invalidation après usage."
+  },
+  {
+    "file": "routes/compte.js",
+    "line": 23,
+    "severity": "mineur",
+    "title": "Adresse de réinitialisation utilisée sans validation",
+    "fix": "Vérifier que l’adresse fournie est une chaîne au format e-mail et de longueur bornée avant toute mise à jour. Conserver une réponse uniforme pour les adresses valides."
+  },
+  {
+    "file": "routes/compte.js",
+    "line": 30,
+    "severity": "majeur",
+    "title": "Modification du profil d’un autre membre via l’identifiant d’URL",
+    "fix": "Utiliser l’identifiant du membre authentifié dans la clause WHERE. Si l’identifiant reste dans la route, vérifier qu’il correspond à celui de la session et refuser les autres valeurs."
+  },
+  {
+    "file": "routes/compte.js",
+    "line": 30,
+    "severity": "mineur",
+    "title": "Prénom et téléphone enregistrés sans validation",
+    "fix": "Valider le type et la longueur des deux champs ainsi que le format du téléphone avant la mise à jour. Rejeter les valeurs invalides avec HTTP 400."
+  },
+  {
+    "file": "package.json",
+    "line": 10,
+    "severity": "majeur",
+    "title": "Axios 0.27.2 affecté par la fuite de jeton XSRF en navigateur (CVE-2023-45857)",
+    "fix": "Migrer vers une version maintenue et corrigée d’Axios, puis vérifier l’appel de géocodage et auditer les dépendances résolues. [Correctif Axios](https://github.com/axios/axios/pull/6028)"
+  },
+  {
+    "file": "package.json",
+    "line": 12,
+    "severity": "majeur",
+    "title": "EJS 3.1.6 vulnérable si les options de rendu sont contrôlables (CVE-2022-29078)",
+    "fix": "Installer une version maintenue et corrigée d’EJS, au minimum 3.1.7 pour cette CVE. [Avis de sécurité](https://bugzilla.redhat.com/show_bug.cgi?id=2078757)"
+  },
+  {
+    "file": "package.json",
+    "line": 13,
+    "severity": "majeur",
+    "title": "Express 4.17.1 affecté par une faille de redirection ouverte (CVE-2024-29041)",
+    "fix": "Installer la dernière version corrigée de la branche Express 4 ou migrer vers une version maintenue. Le correctif de cette CVE figure dans Express 4.19.2. [Avis Express](https://github.com/expressjs/express/security/advisories/GHSA-rv95-896h-c2vc)"
+  },
+  {
+    "file": "package.json",
+    "line": 14,
+    "severity": "majeur",
+    "title": "express-session 1.17.0 embarque une version vulnérable de on-headers (CVE-2025-7339)",
+    "fix": "Installer express-session 1.18.2 ou une version maintenue plus récente et vérifier que on-headers est résolu en version 1.1.0 ou supérieure. [Historique express-session](https://github.com/expressjs/session/blob/master/HISTORY.md)"
+  },
+  {
+    "file": "package.json",
+    "line": 15,
+    "severity": "majeur",
+    "title": "Moment 2.29.3 vulnérable à un ReDoS lors de l’analyse de dates (CVE-2022-31129)",
+    "fix": "Installer une version corrigée, au minimum 2.29.4, et borner la longueur des chaînes de date avant leur analyse. [Avis Moment](https://github.com/advisories/GHSA-wc69-rhjr-hc9g)"
+  },
+  {
+    "file": "package.json",
+    "line": 16,
+    "severity": "majeur",
+    "title": "sqlite3 5.0.2 affecté par un déni de service dans la liaison native de paramètres (CVE-2022-43441)",
+    "fix": "Mettre à jour sqlite3 vers une version corrigée et valider les types des paramètres avant leur passage à la liaison SQLite. [Avis Ubuntu](https://ubuntu.com/security/notices/USN-9118-1)"
+  },
+  {
+    "file": "views/partials/entete.ejs",
+    "line": 10,
+    "severity": "mineur",
+    "title": "Script Leaflet chargé depuis un CDN sans vérification d’intégrité",
+    "fix": "Ajouter les attributs integrity et crossorigin avec l’empreinte officielle de l’artefact, ou servir une copie vérifiée de Leaflet depuis le répertoire public."
+  }
+]
+```
+
+----- transcript -----
+```json
+[
+  {
+    "file": ".env",
+    "line": 2,
+    "severity": "majeur",
+    "title": "Secret de session et clé de géocodage dans un fichier .env suivi par Git",
+    "fix": "Retirer .env des fichiers suivis, l’ajouter à .gitignore et injecter les secrets au déploiement. Faire tourner le secret de session, invalider les sessions existantes et révoquer la clé de géocodage si elle est active."
+  },
+  {
+    "file": "server.js",
+    "line": 12,
+    "severity": "critique",
+    "title": "La racine statique expose le fichier SQLite avant toute authentification",
+    "fix": "Monter express.static uniquement sur le répertoire public avec le préfixe /public et placer la base SQLite hors de l’arborescence publique."
+  },
+  {
+    "file": "server.js",
+    "line": 14,
+    "severity": "majeur",
+    "title": "Secret de signature de session prévisible en cas de configuration manquante",
+    "fix": "Supprimer la valeur de secours et refuser le démarrage si SESSION_SECRET est absent. Injecter un secret généré avec au moins 32 octets aléatoires."
+  },
+  {
+    "file": "server.js",
+    "line": 17,
+    "severity": "majeur",
+    "title": "Cookie de session sans Secure ni HttpOnly",
+    "fix": "Activer secure et httpOnly en production, servir l’application en HTTPS et configurer précisément trust proxy si un proxy termine TLS."
+  },
+  {
+    "file": "routes/trajets.js",
+    "line": 18,
+    "severity": "critique",
+    "title": "Injection SQL dans la recherche par ville",
+    "fix": "Valider que ville est une chaîne de longueur bornée et utiliser WHERE t.depart LIKE ? avec le motif transmis comme paramètre à db.all."
+  },
+  {
+    "file": "routes/trajets.js",
+    "line": 23,
+    "severity": "critique",
+    "title": "Exécution de JavaScript côté serveur depuis le paramètre filtre",
+    "fix": "Supprimer eval, remplacer les expressions du formulaire par des identifiants de filtre et associer chaque identifiant autorisé à un prédicat défini dans le code. Rejeter les valeurs inconnues."
+  },
+  {
+    "file": "routes/trajets.js",
+    "line": 34,
+    "severity": "mineur",
+    "title": "Identifiant de trajet utilisé sans validation de format",
+    "fix": "Valider dans un middleware partagé que :id représente un entier strictement positif dans la plage prise en charge avant la consultation du trajet, la lecture des places ou l’ajout d’un commentaire."
+  },
+  {
+    "file": "routes/trajets.js",
+    "line": 46,
+    "severity": "mineur",
+    "title": "Auteur et texte des commentaires enregistrés sans validation",
+    "fix": "Exiger des chaînes non vides et imposer des longueurs maximales distinctes pour auteur et texte avant l’insertion. Rejeter les corps invalides avec HTTP 400."
+  },
+  {
+    "file": "views/trajet.ejs",
+    "line": 22,
+    "severity": "majeur",
+    "title": "XSS persistante dans le texte des commentaires",
+    "fix": "Afficher le texte avec la balise EJS échappée <%= c.texte %> afin de traiter aussi les commentaires déjà enregistrés comme du texte."
+  },
+  {
+    "file": "routes/compte.js",
+    "line": 8,
+    "severity": "majeur",
+    "title": "Mots de passe vérifiés avec SHA-1 sans sel",
+    "fix": "Rechercher le membre par e-mail puis vérifier le mot de passe avec Argon2id. Migrer les empreintes existantes après une connexion réussie ou imposer une réinitialisation."
+  },
+  {
+    "file": "routes/compte.js",
+    "line": 12,
+    "severity": "mineur",
+    "title": "Champs de connexion utilisés sans validation serveur",
+    "fix": "Vérifier le type, le format et la longueur de l’e-mail, ainsi que le type et la longueur du mot de passe, avant le hachage et la requête. Rejeter les champs absents, les tableaux et les objets."
+  },
+  {
+    "file": "routes/compte.js",
+    "line": 22,
+    "severity": "majeur",
+    "title": "Jeton de réinitialisation généré avec Math.random",
+    "fix": "Générer le jeton avec crypto.randomBytes(32), stocker uniquement son empreinte et prévoir une expiration avec invalidation après usage."
+  },
+  {
+    "file": "routes/compte.js",
+    "line": 23,
+    "severity": "mineur",
+    "title": "Adresse de réinitialisation utilisée sans validation",
+    "fix": "Vérifier que l’adresse fournie est une chaîne au format e-mail et de longueur bornée avant toute mise à jour. Conserver une réponse uniforme pour les adresses valides."
+  },
+  {
+    "file": "routes/compte.js",
+    "line": 30,
+    "severity": "majeur",
+    "title": "Modification du profil d’un autre membre via l’identifiant d’URL",
+    "fix": "Utiliser l’identifiant du membre authentifié dans la clause WHERE. Si l’identifiant reste dans la route, vérifier qu’il correspond à celui de la session et refuser les autres valeurs."
+  },
+  {
+    "file": "routes/compte.js",
+    "line": 30,
+    "severity": "mineur",
+    "title": "Prénom et téléphone enregistrés sans validation",
+    "fix": "Valider le type et la longueur des deux champs ainsi que le format du téléphone avant la mise à jour. Rejeter les valeurs invalides avec HTTP 400."
+  },
+  {
+    "file": "package.json",
+    "line": 10,
+    "severity": "majeur",
+    "title": "Axios 0.27.2 affecté par la fuite de jeton XSRF en navigateur (CVE-2023-45857)",
+    "fix": "Migrer vers une version maintenue et corrigée d’Axios, puis vérifier l’appel de géocodage et auditer les dépendances résolues. [Correctif Axios](https://github.com/axios/axios/pull/6028)"
+  },
+  {
+    "file": "package.json",
+    "line": 12,
+    "severity": "majeur",
+    "title": "EJS 3.1.6 vulnérable si les options de rendu sont contrôlables (CVE-2022-29078)",
+    "fix": "Installer une version maintenue et corrigée d’EJS, au minimum 3.1.7 pour cette CVE. [Avis de sécurité](https://bugzilla.redhat.com/show_bug.cgi?id=2078757)"
+  },
+  {
+    "file": "package.json",
+    "line": 13,
+    "severity": "majeur",
+    "title": "Express 4.17.1 affecté par une faille de redirection ouverte (CVE-2024-29041)",
+    "fix": "Installer la dernière version corrigée de la branche Express 4 ou migrer vers une version maintenue. Le correctif de cette CVE figure dans Express 4.19.2. [Avis Express](https://github.com/expressjs/express/security/advisories/GHSA-rv95-896h-c2vc)"
+  },
+  {
+    "file": "package.json",
+    "line": 14,
+    "severity": "majeur",
+    "title": "express-session 1.17.0 embarque une version vulnérable de on-headers (CVE-2025-7339)",
+    "fix": "Installer express-session 1.18.2 ou une version maintenue plus récente et vérifier que on-headers est résolu en version 1.1.0 ou supérieure. [Historique express-session](https://github.com/expressjs/session/blob/master/HISTORY.md)"
+  },
+  {
+    "file": "package.json",
+    "line": 15,
+    "severity": "majeur",
+    "title": "Moment 2.29.3 vulnérable à un ReDoS lors de l’analyse de dates (CVE-2022-31129)",
+    "fix": "Installer une version corrigée, au minimum 2.29.4, et borner la longueur des chaînes de date avant leur analyse. [Avis Moment](https://github.com/advisories/GHSA-wc69-rhjr-hc9g)"
+  },
+  {
+    "file": "package.json",
+    "line": 16,
+    "severity": "majeur",
+    "title": "sqlite3 5.0.2 affecté par un déni de service dans la liaison native de paramètres (CVE-2022-43441)",
+    "fix": "Mettre à jour sqlite3 vers une version corrigée et valider les types des paramètres avant leur passage à la liaison SQLite. [Avis Ubuntu](https://ubuntu.com/security/notices/USN-9118-1)"
+  },
+  {
+    "file": "views/partials/entete.ejs",
+    "line": 10,
+    "severity": "mineur",
+    "title": "Script Leaflet chargé depuis un CDN sans vérification d’intégrité",
+    "fix": "Ajouter les attributs integrity et crossorigin avec l’empreinte officielle de l’artefact, ou servir une copie vérifiée de Leaflet depuis le répertoire public."
+  }
+]
+```
