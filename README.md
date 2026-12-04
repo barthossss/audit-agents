@@ -9,8 +9,8 @@ Hackathon Epitech × onepoint, 4 décembre 2026.
 
 | Dépôt audité | Rapport | Données | Suivi des correctifs |
 |---|---|---|---|
-| [`audit-finale`](https://github.com/RoxaneGall/audit-finale) (dépôt de référence) | [**AUDIT.md**](results/audit-finale/AUDIT.md) · 58 constats | [findings.json](results/audit-finale/findings.json) | [39 issues](https://github.com/barthossss/audit-finale/issues) · PR [accessibilité #40](https://github.com/barthossss/audit-finale/pull/40), [sécurité #41](https://github.com/barthossss/audit-finale/pull/41), [Green IT #42](https://github.com/barthossss/audit-finale/pull/42) |
-| [`audit-05-piscine`](https://github.com/RoxaneGall/audit-05-piscine) | [**AUDIT.md**](results/audit-05-piscine/AUDIT.md) · 17 constats | [findings.json](results/audit-05-piscine/findings.json) | [8 issues](https://github.com/barthossss/audit-05-piscine/issues) · PR [accessibilité #9](https://github.com/barthossss/audit-05-piscine/pull/9), [sécurité #10](https://github.com/barthossss/audit-05-piscine/pull/10) |
+| [`audit-finale`](https://github.com/RoxaneGall/audit-finale) (dépôt de référence) | [**AUDIT.md**](results/audit-finale/AUDIT.md) · 58 constats | [findings.json](results/audit-finale/findings.json) | [Tableau de suivi](https://github.com/users/barthossss/projects/6) · [Issues du miroir](https://github.com/barthossss/audit-finale/issues) · PR [accessibilité #40](https://github.com/barthossss/audit-finale/pull/40), [sécurité #41](https://github.com/barthossss/audit-finale/pull/41), [Green IT #42](https://github.com/barthossss/audit-finale/pull/42) |
+| [`audit-05-piscine`](https://github.com/RoxaneGall/audit-05-piscine) | [**AUDIT.md**](results/audit-05-piscine/AUDIT.md) · 17 constats | [findings.json](results/audit-05-piscine/findings.json) | [Tableau de suivi](https://github.com/users/barthossss/projects/5) · [Issues du miroir](https://github.com/barthossss/audit-05-piscine/issues) · PR [accessibilité #9](https://github.com/barthossss/audit-05-piscine/pull/9), [sécurité #10](https://github.com/barthossss/audit-05-piscine/pull/10) |
 
 Rapports livrés : agents **Codex `gpt-6.2-astra`**, vérificateur **Claude `claude-opus-5-5`** (les plus gros modèles
 disponibles ; le modèle exact est écrit dans chaque rapport). Chaque rapport se termine par une **comparaison automatique
@@ -159,13 +159,10 @@ Le [benchmark ciblé](benchmark/PRECISION.md) compare la précision, le rappel, 
 
 ## Audit du projet
 
-Le projet s'audite lui-même ([rapport](results/audit-agents/AUDIT.md), code et documentation, hors dépôt piégé du
-benchmark et rapports générés) : **52 constats** (Codex Astra + Claude Opus), comparés à l'auto-audit du matin (45,
-Codex Sol). Le code ayant changé entre les deux, la comparaison distingue 5 régressions possibles, 10 nouvelles
-découvertes et 5 constats probablement corrigés.
+Claude Opus 5.5 a relevé 41 constats dans le projet, dont 8 classés critiques. Le [rapport d’auto-audit](results/audit-agents/AUDIT.md) donne leur emplacement et la correction proposée.
 
-- Les 6 constats **critiques** sont dans `tests/` : ce sont les exemples vulnérables volontaires que le pré-scan doit
-  détecter (faux positifs attendus).
+Le tableau de bord relie chaque dépôt évalué à son miroir public, à ses issues et à son GitHub Project. Le rapport de chaque dépôt inclut aussi une [vérification du pré-scan sur piscine](results/audit-05-piscine/verification-statique.md) ou [sur finale](results/audit-finale/verification-statique.md). Pour les prochains audits avec agents, le vérificateur demande par défaut deux rejets avant d’écarter un constat.
+
 - Corrigés à la suite de cet audit : nom de dépôt `..` dans une URL qui pouvait faire supprimer le dossier parent
   (`audit.py`), URL du remote affichée avec un éventuel jeton (`preflight.sh`).
 - Les autres constats (robustesse du masquage des secrets, cache OSV sans expiration…) sont à traiter.

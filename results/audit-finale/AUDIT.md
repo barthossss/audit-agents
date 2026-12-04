@@ -162,3 +162,7 @@ Le code audité est **identique** : aucune régression n'est possible. Les écar
 | Green IT | mineur | majeur | `package.json:15` | Librairie lourde ou superflue : moment |
 
 <sub>Rapprochement automatique (`auditor/compare.py`) : même axe et même fichier, puis même règle ou titre et ligne proches. Une reformulation importante peut apparaître à la fois en nouvelle découverte et en non retrouvé.</sub>
+
+## Vérifications complémentaires
+
+[Comparaison du passage Qwen local](relecture-locale.md) · [Deux passages du pré-scan](verification-statique.md)

@@ -88,3 +88,7 @@ Le code audité est **identique** : aucune régression n'est possible. Les écar
 | Sécurité | mineur | `package.json:19` | Express 4.21.2 embarque path-to-regexp 0.1.12, affecté par CVE-2026-4867 |
 
 <sub>Rapprochement automatique (`auditor/compare.py`) : même axe et même fichier, puis même règle ou titre et ligne proches. Une reformulation importante peut apparaître à la fois en nouvelle découverte et en non retrouvé.</sub>
+
+## Vérifications complémentaires
+
+[Comparaison du passage Qwen local](relecture-locale.md) · [Deux passages du pré-scan](verification-statique.md)

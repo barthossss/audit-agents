@@ -36,6 +36,9 @@ th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);verti
 .spark{display:flex;gap:3px;align-items:end;height:48px;margin-top:8px}.spark i{display:block;width:14px;background:var(--muted);border-radius:2px 2px 0 0}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 .empty{padding:24px;text-align:center;color:var(--muted)}
+.tracking{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0 1.25rem}
+.tracking[hidden]{display:none}.tracking a{padding:.35rem .7rem;border:1px solid var(--line);border-radius:.4rem}
+details summary{cursor:pointer;color:var(--focus)} .card details{margin-top:.75rem}
 </style>
 </head>
 <body>
@@ -71,7 +74,7 @@ function render(){
   const main = document.getElementById("main");
   if(!DATA.length){ main.innerHTML = '<p class="empty">Aucun audit dans results/.</p>'; return; }
   const r = DATA[current], F = r.findings, m = r.meta;
-  const crit = F.filter(f=>f.severity==="critique").length;
+  const sourceLinks = Object.entries(r.links || {}).length > 0;
   const hist = r.history.slice(-12);
   const hmax = Math.max(1,...hist.map(h=>h.total));
   main.innerHTML = `
@@ -84,10 +87,12 @@ function render(){
     <div class="card"><div class="muted">Historique (${r.history.length} audit${r.history.length>1?"s":""})</div>
       <div class="spark" role="img" aria-label="Nombre de constats par audit : ${hist.map(h=>h.total).join(", ")}">
       ${hist.map(h=>`<i title="${esc(h.date)} : ${h.total}" style="height:${Math.max(4,48*h.total/hmax)}px"></i>`).join("")}</div>
+      <details><summary>Consulter les passages</summary><table><thead><tr><th>Date</th><th>Constats</th></tr></thead><tbody>${hist.map(h=>`<tr><td>${esc(h.date)}</td><td>${esc(h.total)}</td></tr>`).join("")}</tbody></table></details>
       <div class="muted" style="font-size:.8rem">${esc(m.date)} · ${esc(m.model||"pré-scan")}${m.verifier?" + vérif. "+esc(m.verifier):""}</div></div>
   </section>
   <section class="card" aria-labelledby="t-list">
     <h2 id="t-list">Constats <span class="muted">· <a href="${esc(r.report)}">rapport complet</a></span></h2>
+    <nav class="tracking" aria-label="Suivi du dépôt" ${sourceLinks ? "" : "hidden"}>${[["mirror","Miroir public"],["issues","Issues"],["project","Tableau de suivi"]].filter(([key])=>r.links[key]?.startsWith("https://github.com/")).map(([key,label])=>`<a href="${esc(r.links[key])}">${label}</a>`).join("")}</nav>
     <div class="filters">
       <label>Axe<select id="f-axis"><option value="">Tous</option>${Object.entries(AX).map(([k,[l]])=>`<option value="${k}">${l}</option>`).join("")}</select></label>
       <label>Sévérité<select id="f-sev"><option value="">Toutes</option>${SEV.map(s=>`<option>${s}</option>`).join("")}</select></label>
@@ -106,7 +111,7 @@ function render(){
     document.getElementById("count").textContent = L.length+" constat(s) affiché(s)";
     document.getElementById("rows").innerHTML = L.map(f=>`<tr><td class="sev ${f.severity}">${f.severity}</td>
       <td class="axis">${AX[f.axis][0]}</td><td><code>${esc(f.file)}${f.line?":"+f.line:""}</code></td>
-      <td>${esc(f.title)}</td><td>${esc(f.fix)}</td><td class="src">${f.sources.map(s=>s==="llm"?"agent":"pré-scan").join(" + ")}</td></tr>`).join("")
+      <td>${esc(f.title)} ${Number.isInteger(f.issue) && r.links.issues?.startsWith("https://github.com/") ? `<a href="${esc(r.links.issues)}/${f.issue}">#${f.issue}</a>` : ""}</td><td>${esc(f.fix)}</td><td class="src">${f.sources.map(s=>s==="llm"?"agent":"pré-scan").join(" + ")}</td></tr>`).join("")
       || '<tr><td colspan="6" class="empty">Aucun constat pour ces filtres.</td></tr>';
   };
   [fa,fs].forEach(e=>e.addEventListener("change",draw)); fq.addEventListener("input",draw); draw();

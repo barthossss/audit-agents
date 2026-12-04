@@ -1,11 +1,19 @@
 [
   {
+    "issue": 11,
+    "axis": "accessibility",
+    "severity": "majeur",
+    "file": "views/trajet.ejs",
+    "line": 10,
+    "title": "Le nombre de places disponibles est indiqué uniquement par des pastilles colorées sans texte (RGAA 3.1)"
+  },
+  {
     "issue": 1,
     "axis": "accessibility",
     "severity": "majeur",
     "file": "public/css/style.css",
     "line": 45,
-    "title": "Contraste insuffisant des détails de trajet : #a8a8a8 sur blanc, 2,38:1 (RGAA 3.2)"
+    "title": "Les détails du trajet ont un contraste de 2,38:1 sur fond blanc (RGAA 3.2)"
   },
   {
     "issue": 2,
@@ -45,7 +53,7 @@
     "severity": "majeur",
     "file": "views/index.ejs",
     "line": 19,
-    "title": "Erreur signalée uniquement par une barre rouge (RGAA 3.1)"
+    "title": "L’erreur est signalée par une barre rouge sans message texte (RGAA 3.1)"
   },
   {
     "issue": 7,
@@ -69,23 +77,7 @@
     "severity": "majeur",
     "file": "views/partials/entete.ejs",
     "line": 16,
-    "title": "Lien de navigation vers l’accueil sans nom accessible (RGAA 6.2)"
-  },
-  {
-    "issue": 10,
-    "axis": "accessibility",
-    "severity": "majeur",
-    "file": "views/trajet.ejs",
-    "line": 4,
-    "title": "Image sans attribut alt"
-  },
-  {
-    "issue": 11,
-    "axis": "accessibility",
-    "severity": "majeur",
-    "file": "views/trajet.ejs",
-    "line": 10,
-    "title": "Disponibilité des places indiquée uniquement par la couleur (RGAA 3.1)"
+    "title": "Le lien de navigation vers l’accueil contient seulement une icône de voiture sans intitulé (RGAA 6.2)"
   },
   {
     "issue": 12,
@@ -93,7 +85,23 @@
     "severity": "majeur",
     "file": "views/trajet.ejs",
     "line": 16,
-    "title": "Cadre de la carte sans titre (RGAA 2.1)"
+    "title": "Le cadre de la carte n’a pas de titre accessible (RGAA 2.1)"
+  },
+  {
+    "issue": 43,
+    "axis": "accessibility",
+    "severity": "mineur",
+    "file": "views/index.ejs",
+    "line": 27,
+    "title": "Hiérarchie de titres : saut de h1 à h3"
+  },
+  {
+    "issue": 44,
+    "axis": "accessibility",
+    "severity": "mineur",
+    "file": "views/index.ejs",
+    "line": 29,
+    "title": "Les liens « Voir » sont indiscernables dans la liste des liens"
   },
   {
     "issue": 13,
@@ -101,7 +109,23 @@
     "severity": "majeur",
     "file": "views/partials/entete.ejs",
     "line": 6,
-    "title": "Titre de document identique sur l’accueil et la fiche trajet (RGAA 8.6)"
+    "title": "Le titre « Covoit'Campus » ne distingue pas la recherche de la fiche trajet (RGAA 8.6)"
+  },
+  {
+    "issue": 45,
+    "axis": "accessibility",
+    "severity": "mineur",
+    "file": "views/trajet.ejs",
+    "line": 14,
+    "title": "L’action « Réserver » est annoncée comme un lien alors qu’elle déclenche une commande"
+  },
+  {
+    "issue": 46,
+    "axis": "accessibility",
+    "severity": "mineur",
+    "file": "views/trajet.ejs",
+    "line": 28,
+    "title": "La finalité du champ « Votre prénom » n’est pas déclarée pour le remplissage automatique (RGAA 11.13)"
   },
   {
     "issue": 14,
@@ -112,11 +136,19 @@
     "title": "Fichier .env commité dans le dépôt"
   },
   {
+    "issue": 19,
+    "axis": "security",
+    "severity": "critique",
+    "file": "package.json",
+    "line": 12,
+    "title": "Dépendance vulnérable : ejs 3.1.6 (2 vulnérabilité(s) connue(s), gravité max critical : CVE-2022-29078, CVE-2024-33883)"
+  },
+  {
     "issue": 15,
     "axis": "security",
     "severity": "critique",
     "file": "routes/trajets.js",
-    "line": 17,
+    "line": 18,
     "title": "Injection SQL : requête construite par concaténation / f-string"
   },
   {
@@ -133,7 +165,15 @@
     "severity": "critique",
     "file": "server.js",
     "line": 12,
-    "title": "La racine statique expose le fichier SQLite avant toute authentification"
+    "title": "Le serveur statique expose le code source et la base contenant les comptes"
+  },
+  {
+    "issue": 47,
+    "axis": "security",
+    "severity": "critique",
+    "file": ".env",
+    "line": 2,
+    "title": "Secret de signature des sessions divulgué dans le dépôt"
   },
   {
     "issue": 18,
@@ -141,15 +181,7 @@
     "severity": "majeur",
     "file": "package.json",
     "line": 10,
-    "title": "Dépendance vulnérable : axios 0.27.2 (CSRF / SSRF (CVE-2023-45857))"
-  },
-  {
-    "issue": 19,
-    "axis": "security",
-    "severity": "majeur",
-    "file": "package.json",
-    "line": 12,
-    "title": "EJS 3.1.6 vulnérable si les options de rendu sont contrôlables (CVE-2022-29078)"
+    "title": "Dépendance vulnérable : axios 0.27.2 (24 vulnérabilité(s) connue(s), gravité max high : CVE-2023-45857, CVE-2025-27152, CVE-2025-62718, CVE-2026-101902)"
   },
   {
     "issue": 20,
@@ -157,7 +189,7 @@
     "severity": "majeur",
     "file": "package.json",
     "line": 13,
-    "title": "Dépendance vulnérable : express 4.17.1 (plusieurs CVE (open redirect CVE-2024-29041))"
+    "title": "Dépendance vulnérable : express 4.17.1 (2 vulnérabilité(s) connue(s), gravité max moderate : CVE-2024-29041, CVE-2024-43796)"
   },
   {
     "issue": 21,
@@ -165,7 +197,7 @@
     "severity": "majeur",
     "file": "package.json",
     "line": 15,
-    "title": "Dépendance vulnérable : moment 2.29.3 (ReDoS (CVE-2022-31129), projet en maintenance)"
+    "title": "Dépendance vulnérable : moment 2.29.3 (2 vulnérabilité(s) connue(s), gravité max high : CVE-2022-31129, CVE-2026-17495)"
   },
   {
     "issue": 22,
@@ -173,7 +205,7 @@
     "severity": "majeur",
     "file": "package.json",
     "line": 16,
-    "title": "sqlite3 5.0.2 affecté par un déni de service dans la liaison native de paramètres (CVE-2022-43441)"
+    "title": "Dépendance vulnérable : sqlite3 5.0.2 (2 vulnérabilité(s) connue(s), gravité max high : CVE-2022-21227, CVE-2022-43441)"
   },
   {
     "issue": 23,
@@ -181,23 +213,31 @@
     "severity": "critique",
     "file": "routes/compte.js",
     "line": 8,
-    "title": "Mots de passe vérifiés avec SHA-1 sans sel"
+    "title": "Mots de passe hachés avec SHA-1 sans sel"
+  },
+  {
+    "issue": 48,
+    "axis": "security",
+    "severity": "majeur",
+    "file": "routes/compte.js",
+    "line": 16,
+    "title": "L’identifiant de session est conservé après authentification"
   },
   {
     "issue": 24,
     "axis": "security",
-    "severity": "majeur",
+    "severity": "critique",
     "file": "routes/compte.js",
     "line": 22,
-    "title": "Jeton de réinitialisation généré avec Math.random"
+    "title": "Jeton de réinitialisation court généré avec Math.random"
   },
   {
     "issue": 25,
     "axis": "security",
-    "severity": "critique",
+    "severity": "majeur",
     "file": "routes/compte.js",
     "line": 30,
-    "title": "Modification du profil d’un autre membre via l’identifiant d’URL"
+    "title": "Un membre connecté peut modifier le profil d’un autre membre"
   },
   {
     "issue": 26,
@@ -205,7 +245,15 @@
     "severity": "majeur",
     "file": "server.js",
     "line": 14,
-    "title": "Secret de signature de session prévisible en cas de configuration manquante"
+    "title": "Le serveur utilise un secret de session codé en dur si la configuration manque"
+  },
+  {
+    "issue": 49,
+    "axis": "security",
+    "severity": "mineur",
+    "file": "server.js",
+    "line": 16,
+    "title": "Les visites anonymes créent des sessions dans le stockage mémoire du serveur"
   },
   {
     "issue": 27,
@@ -213,7 +261,7 @@
     "severity": "majeur",
     "file": "server.js",
     "line": 17,
-    "title": "Cookie de session sans Secure ni HttpOnly"
+    "title": "Cookie de session lisible par JavaScript et transmissible en HTTP"
   },
   {
     "issue": 28,
@@ -221,7 +269,31 @@
     "severity": "critique",
     "file": "views/trajet.ejs",
     "line": 22,
-    "title": "XSS persistante dans le texte des commentaires"
+    "title": "XSS stockée dans le texte des commentaires"
+  },
+  {
+    "issue": 50,
+    "axis": "security",
+    "severity": "mineur",
+    "file": "routes/compte.js",
+    "line": 12,
+    "title": "Les identifiants de connexion sont utilisés sans validation serveur"
+  },
+  {
+    "issue": 51,
+    "axis": "security",
+    "severity": "mineur",
+    "file": "routes/compte.js",
+    "line": 30,
+    "title": "Le prénom et le téléphone sont enregistrés sans validation"
+  },
+  {
+    "issue": 52,
+    "axis": "security",
+    "severity": "mineur",
+    "file": "routes/trajets.js",
+    "line": 46,
+    "title": "Un commentaire peut être enregistré pour un trajet inexistant avec des champs non validés"
   },
   {
     "issue": 29,
@@ -237,7 +309,15 @@
     "severity": "majeur",
     "file": "views/index.ejs",
     "line": 4,
-    "title": "Bannière d’accueil de 3 Mo servie en PNG à toutes les tailles d’écran"
+    "title": "La bannière d’accueil utilise un PNG de 3 Mo à toutes les largeurs d’écran"
+  },
+  {
+    "issue": 53,
+    "axis": "greenit",
+    "severity": "majeur",
+    "file": "package.json",
+    "line": 15,
+    "title": "Librairie lourde ou superflue : moment"
   },
   {
     "issue": 31,
@@ -269,7 +349,7 @@
     "severity": "majeur",
     "file": "public/js/carte.js",
     "line": 7,
-    "title": "Chaque fiche interroge le serveur toutes les deux secondes pour connaître les places"
+    "title": "Chaque fiche ouverte interroge le serveur et SQLite toutes les deux secondes"
   },
   {
     "issue": 35,
@@ -277,7 +357,7 @@
     "severity": "majeur",
     "file": "routes/trajets.js",
     "line": 17,
-    "title": "La recherche charge tous les trajets correspondants sans pagination côté serveur"
+    "title": "La recherche lit tous les trajets correspondants avant de filtrer en mémoire"
   },
   {
     "issue": 36,
@@ -285,7 +365,15 @@
     "severity": "majeur",
     "file": "routes/trajets.js",
     "line": 26,
-    "title": "Un géocodage externe est exécuté par trajet alors que sa réponse n’est pas affichée"
+    "title": "Chaque trajet déclenche un géocodage séquentiel dont le résultat est inutilisé"
+  },
+  {
+    "issue": 54,
+    "axis": "greenit",
+    "severity": "mineur",
+    "file": "routes/trajets.js",
+    "line": 38,
+    "title": "La fiche charge et rend tous les commentaires du trajet sans limite"
   },
   {
     "issue": 37,
@@ -293,7 +381,15 @@
     "severity": "majeur",
     "file": "views/index.ejs",
     "line": 25,
-    "title": "Avatars de 840 Ko à 1 Mo chargés dès l’ouverture pour un affichage de 48 × 48 px"
+    "title": "La liste charge des avatars de 840 Ko à 1 Mo pour un affichage de 48 × 48 px"
+  },
+  {
+    "issue": 55,
+    "axis": "greenit",
+    "severity": "majeur",
+    "file": "views/partials/entete.ejs",
+    "line": 8,
+    "title": "Font Awesome charge sa feuille complète non minifiée pour deux icônes"
   },
   {
     "issue": 38,
@@ -301,7 +397,7 @@
     "severity": "majeur",
     "file": "views/partials/entete.ejs",
     "line": 10,
-    "title": "Leaflet est chargé sur toutes les pages pour une carte masquée"
+    "title": "Toutes les pages chargent Leaflet pour initialiser une carte masquée"
   },
   {
     "issue": 39,
@@ -309,6 +405,62 @@
     "severity": "majeur",
     "file": "views/trajet.ejs",
     "line": 4,
-    "title": "La fiche charge les avatars PNG originaux de 840 Ko à 1 Mo"
+    "title": "La fiche trajet sert aussi les avatars PNG d’origine de 840 Ko à 1 Mo"
+  },
+  {
+    "issue": 56,
+    "axis": "greenit",
+    "severity": "mineur",
+    "file": "public/js/carte.js",
+    "line": 12,
+    "title": "Les quatre indicateurs de places sont réécrits même quand la disponibilité est identique"
+  },
+  {
+    "issue": 57,
+    "axis": "greenit",
+    "severity": "mineur",
+    "file": "public/js/carte.js",
+    "line": 18,
+    "title": "La réservation recharge toute la fiche, même quand le serveur répond en erreur HTTP"
+  },
+  {
+    "issue": 58,
+    "axis": "greenit",
+    "severity": "mineur",
+    "file": "routes/compte.js",
+    "line": 12,
+    "title": "La connexion lit toutes les colonnes du membre et conserve la ligne entière en session"
+  },
+  {
+    "issue": 59,
+    "axis": "greenit",
+    "severity": "mineur",
+    "file": "server.js",
+    "line": 12,
+    "title": "Les ressources statiques sont servies sans durée de fraîcheur positive"
+  },
+  {
+    "issue": 60,
+    "axis": "greenit",
+    "severity": "mineur",
+    "file": "server.js",
+    "line": 15,
+    "title": "Les sessions existantes sont réenregistrées même sans modification"
+  },
+  {
+    "issue": 61,
+    "axis": "greenit",
+    "severity": "mineur",
+    "file": "server.js",
+    "line": 16,
+    "title": "Une session est créée et stockée dès la première consultation anonyme"
+  },
+  {
+    "issue": 62,
+    "axis": "greenit",
+    "severity": "mineur",
+    "file": "views/trajet.ejs",
+    "line": 16,
+    "title": "La carte OpenStreetMap embarquée se charge immédiatement à chaque ouverture de fiche"
   }
 ]

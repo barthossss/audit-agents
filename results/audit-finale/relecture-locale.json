@@ -1,0 +1,320 @@
+{
+  "meta": {
+    "target": "https://github.com/RoxaneGall/audit-finale.git",
+    "name": "audit-finale",
+    "date": "2026-12-04 15:24",
+    "model": "ollama/qwen3.5:4b",
+    "verifier": "ollama/qwen3.5:4b",
+    "axes": [
+      "accessibility",
+      "security",
+      "greenit"
+    ],
+    "files": 20,
+    "text_files": 15,
+    "seconds": 158.7,
+    "agent_stats": {
+      "accessibility": {
+        "batches": 1,
+        "done": 1,
+        "skipped": 0,
+        "seconds": 48.737436056137085,
+        "failures": 1
+      },
+      "security": {
+        "batches": 1,
+        "done": 1,
+        "skipped": 0,
+        "seconds": 39.880438566207886,
+        "failures": 0
+      },
+      "greenit": {
+        "batches": 1,
+        "done": 1,
+        "skipped": 0,
+        "seconds": 30.864392280578613,
+        "failures": 0
+      }
+    },
+    "llm_findings": 30,
+    "static_findings": 18,
+    "dropped": 1,
+    "rejected": 13,
+    "verify_passes": 2,
+    "status": "complet",
+    "commit": "b2d17d7e7a46486c75c47cd8ca1350858c561af0",
+    "models": {
+      "agents": "ollama/qwen3.5:4b",
+      "verifier": "ollama/qwen3.5:4b"
+    }
+  },
+  "findings": [
+    {
+      "axis": "accessibility",
+      "severity": "majeur",
+      "file": "public/css/style.css",
+      "line": 65,
+      "title": "Contraste insuffisant #fff sur #8bc34a (2.10:1 < 4.5:1) pour « .bouton »",
+      "fix": "Changer la couleur du fond en #689e36 ou plus foncé pour atteindre le seuil de 4.5:1 avec le blanc (#fff)",
+      "rule": "contrast",
+      "sources": [
+        "llm",
+        "static"
+      ]
+    },
+    {
+      "axis": "accessibility",
+      "severity": "majeur",
+      "file": "public/css/style.css",
+      "line": 76,
+      "title": "Focus clavier masqué (outline: none)",
+      "fix": "Remplacer `outline: 0` par `outline: 2px solid #fff` ou définir `.bouton:focus { outline: 2px solid #fff; }`",
+      "rule": "focus",
+      "sources": [
+        "llm",
+        "static"
+      ]
+    },
+    {
+      "axis": "accessibility",
+      "severity": "majeur",
+      "file": "views/index.ejs",
+      "line": 9,
+      "title": "Champ <input> sans label associé",
+      "fix": "Ajouter `<label for=\"ville\">Ville de départ</label>` avant le champ input",
+      "rule": "label",
+      "sources": [
+        "llm",
+        "static"
+      ]
+    },
+    {
+      "axis": "accessibility",
+      "severity": "majeur",
+      "file": "views/index.ejs",
+      "line": 10,
+      "title": "Champ <select> sans label associé",
+      "fix": "Ajouter <label for=\"id\">…</label> (le placeholder ne suffit pas).",
+      "rule": "label",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "accessibility",
+      "severity": "majeur",
+      "file": "views/index.ejs",
+      "line": 25,
+      "title": "Image sans attribut alt",
+      "fix": "Ajouter un attribut `alt` décrivant l'image : `<img alt=\"Avatar de <%= t.depart %>\">`",
+      "rule": "img-alt",
+      "sources": [
+        "llm",
+        "static"
+      ]
+    },
+    {
+      "axis": "accessibility",
+      "severity": "majeur",
+      "file": "views/partials/entete.ejs",
+      "line": 2,
+      "title": "Langue de la page non déclarée (<html> sans lang)",
+      "fix": "Ajouter lang=\"fr\" (ou la langue du contenu) sur <html>.",
+      "rule": "lang",
+      "sources": [
+        "llm",
+        "static"
+      ]
+    },
+    {
+      "axis": "accessibility",
+      "severity": "mineur",
+      "file": "views/index.ejs",
+      "line": 27,
+      "title": "Hiérarchie de titres : saut de h1 à h3",
+      "fix": "Remplacer `<h3>` par `<h2>` pour respecter la hiérarchie h1→h2→h3...",
+      "rule": "headings",
+      "sources": [
+        "llm",
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "critique",
+      "file": ".env",
+      "line": 1,
+      "title": "Fichier .env commité dans le dépôt",
+      "fix": "Retirer le fichier .env du dépôt Git ou remplacer GEOCODAGE_CLE par une valeur test comme 'gk_test_xxxx'.",
+      "rule": "dotenv",
+      "sources": [
+        "llm",
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "critique",
+      "file": "routes/trajets.js",
+      "line": 18,
+      "title": "Injection SQL : requête construite par concaténation / f-string",
+      "fix": "Utiliser : `WHERE t.depart LIKE '%' || ? || '%' ORDER BY t.date` avec bind-params.",
+      "rule": "sqli",
+      "sources": [
+        "llm",
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "critique",
+      "file": "routes/trajets.js",
+      "line": 23,
+      "title": "Utilisation de eval()",
+      "fix": "Éviter eval() : vérifier le filtre par liste blanche (`trajet.prix <= 3`, `trajet.places >= 2`) ou utiliser un parseur sûr.",
+      "rule": "eval",
+      "sources": [
+        "llm",
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "package.json",
+      "line": 10,
+      "title": "Dépendance vulnérable : axios 0.27.2 (CSRF / SSRF (CVE-2023-45857))",
+      "fix": "Mettre à jour axios en >= 1.6.0 et lancer npm audit / pip-audit.",
+      "rule": "deps",
+      "sources": [
+        "llm",
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "package.json",
+      "line": 13,
+      "title": "Dépendance vulnérable : express 4.17.1 (plusieurs CVE (open redirect CVE-2024-29041))",
+      "fix": "Mettre à jour express en >= 4.19.2 et lancer npm audit / pip-audit.",
+      "rule": "deps",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "package.json",
+      "line": 15,
+      "title": "Dépendance vulnérable : moment 2.29.3 (ReDoS (CVE-2022-31129), projet en maintenance)",
+      "fix": "Mettre à jour moment en >= 2.29.4 et lancer npm audit / pip-audit.",
+      "rule": "deps",
+      "sources": [
+        "llm",
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "server.js",
+      "line": 17,
+      "title": "Cookies envoyés sans secure ni httpOnly",
+      "fix": "Changer : `cookie: { secure: true, httpOnly: true }`.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "Le code utilise explicitement `secure: false` et `httpOnly: false`, ce qui expose les cookies à des risques de interception sur HTTPS et de session hijacking."
+    },
+    {
+      "axis": "security",
+      "severity": "mineur",
+      "file": "server.js",
+      "line": 17,
+      "title": "Session saveUninitialized activé (non conforme à Express Session Best Practices)",
+      "fix": "Déactiver : `saveUninitialized: false`.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "Le code active bien `saveUninitialized: true` par défaut, ce qui crée une session vide au premier accès sans authentification, contrairement aux bonnes pratiques de sécurité."
+    },
+    {
+      "axis": "greenit",
+      "severity": "critique",
+      "file": "public/img/campus.png",
+      "line": null,
+      "title": "Fichier média lourd : 3 Mo",
+      "fix": "Compresser et redimensionner à la taille d'affichage ; convertir en WebP/AVIF (images) ou WebM/H.265 (vidéo) ; charger en lazy-loading.",
+      "rule": "heavy-asset",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "greenit",
+      "severity": "majeur",
+      "file": "package.json",
+      "line": 15,
+      "title": "Librairie lourde ou superflue : moment",
+      "fix": "Remplacer moment par date-fns ou natif JS pour former et formater les dates",
+      "rule": "heavy-lib",
+      "sources": [
+        "llm",
+        "static"
+      ]
+    },
+    {
+      "axis": "greenit",
+      "severity": "majeur",
+      "file": "public/img/avatars/membre-1.png",
+      "line": null,
+      "title": "Fichier média lourd : 1 Mo",
+      "fix": "Compresser et redimensionner à la taille d'affichage ; convertir en WebP/AVIF (images) ou WebM/H.265 (vidéo) ; charger en lazy-loading.",
+      "rule": "heavy-asset",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "greenit",
+      "severity": "majeur",
+      "file": "public/img/avatars/membre-2.png",
+      "line": null,
+      "title": "Fichier média lourd : 1 Mo",
+      "fix": "Compresser et redimensionner à la taille d'affichage ; convertir en WebP/AVIF (images) ou WebM/H.265 (vidéo) ; charger en lazy-loading.",
+      "rule": "heavy-asset",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "greenit",
+      "severity": "majeur",
+      "file": "public/img/avatars/membre-3.png",
+      "line": null,
+      "title": "Fichier média lourd : 840 Ko",
+      "fix": "Compresser et redimensionner à la taille d'affichage ; convertir en WebP/AVIF (images) ou WebM/H.265 (vidéo) ; charger en lazy-loading.",
+      "rule": "heavy-asset",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "greenit",
+      "severity": "mineur",
+      "file": "public/js/carte.js",
+      "line": 7,
+      "title": "Polling trop fréquent (2s au lieu de ≥5s)",
+      "fix": "Augmenter l'intervalle à 5000ms ou utiliser WebSockets pour les mises à jour en temps réel",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "L'intervalle de rafraîchissement est effectivement fixé à 2000ms, ce qui est inférieur au seuil recommandé de 5000ms pour réduire la consommation énergétique et la charge serveur."
+    }
+  ]
+}
