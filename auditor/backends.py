@@ -71,7 +71,8 @@ def _call(model: str, prompt: str, workdir: Path, timeout: int, tools: bool) -> 
     if kind == "claude":
         env = {k: v for k, v in os.environ.items()  # use the Claude subscription, not a local gateway
                if k not in ("ANTHROPIC_BASE_URL", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_API_KEY", "ANTHROPIC_MODEL")}
-        cmd = [CLAUDE, "-p", "--output-format", "json", "--no-session-persistence", "--strict-mcp-config"]
+        cmd = [CLAUDE, "-p", "--output-format", "json", "--no-session-persistence", "--strict-mcp-config",
+               "--setting-sources", "user", "--tools", "Read,Glob,Grep,Skill" if tools else ""]
         if name:
             cmd += ["--model", name]
         if tools:
@@ -102,7 +103,7 @@ def _call(model: str, prompt: str, workdir: Path, timeout: int, tools: bool) -> 
         # the last message holds the answer; keep the transcript for the raw logs
         return (final or out) + "\n\n----- transcript -----\n" + out[-20000:] + ("\n" + err[-3000:] if status != "exit 0" else ""), status
     RESOLVED[model] = "ollama/" + name.removeprefix("ollama/")
-    out, err, status = _run([OPENCODE, "run", "--auto", "--archived", "-m", name, prompt], workdir, timeout)
+    out, err, status = _run([OPENCODE, "run", "--archived", "-m", name, prompt], workdir, timeout)
     return out + "\n" + err, status
 
 

@@ -45,5 +45,12 @@
         }
       }
     }
+  },
+  "permission": {
+    "*": "deny",
+    "read": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "external_directory": "deny"
   }
 }

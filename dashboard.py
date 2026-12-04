@@ -25,6 +25,7 @@ def repo_url():
 
 
 def load():
+    remote = repo_url()
     repos = []
     for d in sorted(p for p in RESULTS.iterdir() if (p / "findings.json").exists()):
         data = json.loads((d / "findings.json").read_text())
@@ -38,7 +39,7 @@ def load():
             n = f.get("issue") or by_key.get((f["axis"], f["file"], f["line"], f["title"]))
             if n:
                 f["issue"] = n
-        base = f"{repo_url()}/blob/main/results/{d.name}" if repo_url() else f"../results/{d.name}"
+        base = f"{remote}/blob/main/results/{d.name}" if remote else f"../results/{d.name}"
         repos.append({"name": d.name, "meta": data["meta"], "findings": data["findings"], "history": hist,
                       "links": links, "report": f"{base}/AUDIT.md", "json": f"{base}/findings.json",
                       "sarif": f"{base}/findings.sarif"})
@@ -73,7 +74,7 @@ def main():
     import datetime as dt
     repos = load()
     results_index(repos)
-    data = json.dumps(repos, ensure_ascii=False).replace("</", "<\\/")
+    data = json.dumps(repos, ensure_ascii=False).replace("<", "\\u003c")
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(redact(PAGE.replace("__DATA__", data).replace("__DATE__", dt.datetime.now().strftime("%d/%m/%Y %H:%M"))))
     print(f"{OUT} ({len(repos)} dépôt(s), {sum(len(r['findings']) for r in repos)} constats, "
