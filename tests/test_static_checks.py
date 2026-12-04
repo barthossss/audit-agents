@@ -21,6 +21,20 @@ class Securite(unittest.TestCase):
         _, f = scan_files({"config.js": 'const k = process.env.AWS_KEY || "your-key-here";\n'})
         self.assertNotIn("secret", rules(f))
 
+    def test_injection_sql(self):
+        vulnerable = {"a.js": 'const sql = "SELECT * FROM t " +\n  "WHERE v LIKE \'%" + ville + "%\'";\n',
+                      "b.py": 'cur.execute("SELECT * FROM users WHERE id = " + uid)\n',
+                      "c.js": 'db.all("SELECT * FROM t WHERE id = " + req.params.id);\n'}
+        for rel, code in vulnerable.items():
+            _, f = scan_files({rel: code})
+            self.assertIn("sqli", rules(f), rel)
+
+    def test_concatenation_de_constantes_non_signalee(self):
+        """Faux positif vu en vérifiant la PR de correctifs : requête paramétrée coupée sur deux lignes."""
+        _, f = scan_files({"a.js": 'const sql = "SELECT * FROM t JOIN m ON m.id = t.c " +\n  "WHERE t.v LIKE ? ORDER BY t.d";\n'
+                                   'db.all(sql, ["%" + ville + "%"]);\n'})
+        self.assertNotIn("sqli", rules(f))
+
     def test_innerhtml_dynamique_signale(self):
         _, f = scan_files({"app.js": "el.innerHTML = user.comment;\n"})
         self.assertIn("xss", rules(f))

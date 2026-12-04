@@ -6,7 +6,10 @@
 1. forks the audited repository on your account (never writes to the original repository);
 2. opens one issue per finding (critique/majeur by default), labelled by axis and severity, idempotently;
 3. for each axis, lets a coding agent (Codex by default) apply the suggested fixes on a branch of the fork,
-   then opens a pull request on the fork that closes the corresponding issues.
+   then opens a pull request on the fork that closes the corresponding issues;
+4. checks each fix branch automatically (syntax of modified files, pre-scan before/after) and reports it in the PR.
+
+    python3 fix.py results/<dépôt> --check-prs    # (re)vérifie les PR existantes et commente le résultat
 """
 import argparse
 import hashlib
@@ -17,7 +20,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from auditor import backends
+from auditor import backends, checkfix
 from auditor.inventory import MEDIA
 
 AXES = {"accessibility": ("accessibilite", "3b5bdb", "Accessibilité"),
@@ -84,6 +87,7 @@ def main():
     ap.add_argument("--issues-only", action="store_true", help="créer les issues sans proposer de PR")
     ap.add_argument("--dry-run", action="store_true", help="afficher le plan sans rien créer")
     ap.add_argument("--timeout", type=int, default=1200)
+    ap.add_argument("--check-prs", action="store_true", help="vérifier les PR de correctifs existantes et commenter")
     a = ap.parse_args()
 
     res = Path(a.result_dir)
@@ -98,6 +102,8 @@ def main():
     keep = ORDER[:ORDER.index(a.min_severity) + 1]
     findings = [f for f in data["findings"] if f["severity"] in keep]
     print(f"{upstream} → fork {fork} : {len(findings)} constat(s) {'/'.join(keep)}")
+    if a.check_prs:
+        return check_prs(fork)
     if a.dry_run:
         for f in findings:
             print(f"  [{f['axis']}/{f['severity']}] {f['file']}:{f['line']} {f['title'][:90]}")
@@ -164,9 +170,11 @@ def main():
                 "-m", f"fix({AXES[ax][0]}): corrections d'audit {AXES[ax][2]}\n\nRéf. {closes}", cwd=repo)
             git("push", "--quiet", "--force", "origin", head, cwd=repo)
             report = "\n".join(l for l in text.splitlines() if re.match(r"\s*[-*]?\s*`?#\d+", l))[:3000]
+            verification = checkfix.markdown(checkfix.check(repo, branch, head, ax), ax)
             body = (f"Corrections proposées par l'agent `{a.engine}` pour les issues {AXES[ax][2]} de l'audit.\n\n"
                     + "\n".join(f"Closes #{f['issue']}" for f in fixable)
-                    + f"\n\n### Compte rendu de l'agent\n{report or '_(voir le diff)_'}\n\n### Fichiers modifiés\n```\n{stat}\n```\n"
+                    + f"\n\n### Compte rendu de l'agent\n{report or '_(voir le diff)_'}\n\n### Fichiers modifiés\n```\n{stat}\n```\n\n"
+                    + verification + "\n\n"
                     "> **Attention** : correctifs générés automatiquement : à relire et tester avant fusion.")
             existing_pr = gh("pr", "list", "--repo", fork, "--head", head, "--state", "open", "--json", "url", "--jq", ".[0].url", check=False)
             url = existing_pr or gh("pr", "create", "--repo", fork, "--base", branch, "--head", head,
@@ -176,6 +184,32 @@ def main():
             print(f"  PR : {url}")
     (res / "pull_requests.json").write_text(json.dumps(prs, indent=2))
     print(f"\n{len(findings)} issue(s), {len(prs)} PR sur https://github.com/{fork}")
+
+
+CHECK_MARK = "<!-- audit-agents:check -->"
+
+
+def check_prs(fork):
+    """Run the automatic checks on every open fix PR of the fork and post the result as a comment (once)."""
+    by_label = {v[0]: k for k, v in AXES.items()}
+    prs = json.loads(gh("pr", "list", "--repo", fork, "--state", "open", "--json", "number,headRefName,baseRefName,url"))
+    prs = [p for p in prs if p["headRefName"].startswith("audit/") and p["headRefName"][6:] in by_label]
+    with tempfile.TemporaryDirectory(prefix="check_") as tmp:
+        repo = Path(tmp) / "repo"
+        git("clone", "--quiet", f"https://github.com/{fork}.git", str(repo), cwd=tmp)
+        for p in prs:
+            ax = by_label[p["headRefName"][6:]]
+            git("fetch", "--quiet", "origin", f"{p['headRefName']}:{p['headRefName']}", cwd=repo)
+            res = checkfix.check(repo, f"origin/{p['baseRefName']}", p["headRefName"], ax)
+            body = checkfix.markdown(res, ax) + "\n" + CHECK_MARK
+            done = gh("pr", "view", str(p["number"]), "--repo", fork, "--json", "comments", "--jq",
+                      f'[.comments[].body | select(contains("{CHECK_MARK}"))] | length')
+            # one check comment per PR, updated in place on each run (it is the last comment we posted)
+            edit = [] if done == "0" else ["--edit-last"]
+            gh("pr", "comment", str(p["number"]), "--repo", fork, "--body-file", "-", *edit, input=body)
+            errors = sum(s[1] == "erreur" for s in res["syntax"])
+            print(f"PR #{p['number']} ({AXES[ax][2]}) : syntaxe {errors} erreur(s), pré-scan {res['before']} → "
+                  f"{res['remaining']}, {len(res['introduced'])} introduit(s){'' if done == '0' else ' (commentaire mis à jour)'}")
 
 
 def fix_with_agent(engine, prompt, repo, timeout):

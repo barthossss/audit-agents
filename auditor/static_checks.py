@@ -40,7 +40,7 @@ SECRET_PATTERNS = [
 ]
 
 SEC_CODE_RULES = [
-    (r"""\.execute\(\s*f["']|\.execute\([^)]*["']\s*(?:\+|%)|\.execute\([^)]*\.format\(|(?:SELECT|INSERT|UPDATE|DELETE)\b[^"'\n]*["']\s*\+""",
+    (r"""\.execute\(\s*f["']|\.execute\([^)]*["']\s*(?:\+|%)|\.execute\([^)]*\.format\(|\b(?:SELECT|INSERT|UPDATE|DELETE|WHERE|VALUES)\b[^\n]*?["']\s*\+\s*(?![\s"'`])""",
      "critique", "Injection SQL : requête construite par concaténation / f-string",
      "Utiliser des requêtes paramétrées (placeholders ? / %s) ou un ORM.", "sqli"),
     (r"\bos\.(?:system|popen)\s*\(|subprocess\.\w+\([^)]*shell\s*=\s*True|child_process\.exec\(|\bexec\(\s*req\.",

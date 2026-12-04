@@ -87,13 +87,16 @@ flowchart LR
     IS --> B2["branche audit/securite"]
     IS --> B3["branche audit/green-it"]
     B1 & B2 & B3 --> AG["Agent de correction<br/>(Codex, bac à sable limité au clone)"]
-    AG --> PR["Une PR par axe<br/>« Closes #n »<br/>compte rendu de l'agent"]
+    AG --> CK{"Vérification automatique<br/>syntaxe des fichiers modifiés<br/>pré-scan avant / après"}
+    CK --> PR["Une PR par axe<br/>« Closes #n »<br/>compte rendu de l'agent<br/>+ résultat de la vérification"]
 ```
 
 - Les issues sont **idempotentes** : un marqueur caché dans le corps évite de les recréer à chaque exécution.
 - Les PR visent **explicitement le fork** (`gh pr create --repo <fork>`). Par défaut, `gh` viserait le dépôt d'origine.
 - Les fichiers binaires (images) ne sont jamais modifiés par l'agent : seul le code qui les charge peut l'être.
-- Chaque PR porte l'avertissement « à relire et tester avant fusion ».
+- Chaque PR porte l'avertissement « à relire et tester avant fusion », et le résultat de la vérification automatique :
+  constats résolus, restants et introduits ([ADR 0015](adr/0015-verification-automatique-des-correctifs.md)).
+  `python3 fix.py results/<dépôt> --check-prs` la relance sur les PR existantes.
 
 ## 5. Le pré-scan déterministe
 
