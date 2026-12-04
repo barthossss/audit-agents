@@ -12,6 +12,8 @@ Lis intégralement chaque fichier du lot ci-dessous, puis vérifie UNE PAR UNE c
 9. Entrées utilisateur validées (type, longueur, format) avant usage.
 10. Dépendances obsolètes ou vulnérables (package.json, requirements.txt, scripts CDN à version figée ancienne).
 
+Pour chaque signal, distingue le code exécuté des exemples de tests, motifs de détection et textes du rapport. Vérifie la provenance de la donnée et les protections visibles. Décris la cause et la correction sans recopier de secret.
+
 Barème de sévérité :
 - critique : exploitable directement (secret de production exposé, injection SQL ou de commande, RCE)
 - majeur : exploitable sous conditions (XSS, hash faible, debug actif, CORS permissif, dépendance vulnérable)

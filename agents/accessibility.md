@@ -15,6 +15,8 @@ Lis intégralement chaque fichier du lot ci-dessous, puis vérifie UNE PAR UNE c
 10. Les liens et boutons ont un intitulé explicite (pas de « cliquez ici », pas de bouton vide).
 11. Les composants (JSX, Vue, etc.) respectent les mêmes règles.
 
+Vérifie aussi le label englobant et aria-labelledby. Dans un gabarit, distingue le HTML rendu des exemples stockés en JSON. Pour un contraste, relève les deux couleurs effectivement associées au texte ou au contrôle.
+
 Barème de sévérité :
 - critique : bloque complètement l'accès (formulaire inutilisable au clavier, image porteuse d'information sans alternative)
 - majeur : gêne forte (contraste insuffisant, champ sans label, focus invisible)
