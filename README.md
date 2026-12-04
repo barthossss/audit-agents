@@ -9,10 +9,25 @@ Hackathon Epitech × onepoint, 4 décembre 2026.
 
 | Dépôt audité | Rapport | Données | Suivi des correctifs |
 |---|---|---|---|
-| [`audit-finale`](https://github.com/RoxaneGall/audit-finale) (dépôt de référence) | [**AUDIT.md**](results/audit-finale/AUDIT.md) · 54 constats | [findings.json](results/audit-finale/findings.json) | [39 issues](https://github.com/barthossss/audit-finale/issues) · PR [accessibilité #40](https://github.com/barthossss/audit-finale/pull/40), [sécurité #41](https://github.com/barthossss/audit-finale/pull/41), [Green IT #42](https://github.com/barthossss/audit-finale/pull/42) |
-| [`audit-05-piscine`](https://github.com/RoxaneGall/audit-05-piscine) | [**AUDIT.md**](results/audit-05-piscine/AUDIT.md) · 12 constats | [findings.json](results/audit-05-piscine/findings.json) | [8 issues](https://github.com/barthossss/audit-05-piscine/issues) · PR [accessibilité #9](https://github.com/barthossss/audit-05-piscine/pull/9), [sécurité #10](https://github.com/barthossss/audit-05-piscine/pull/10) |
+| [`audit-finale`](https://github.com/RoxaneGall/audit-finale) (dépôt de référence) | [**AUDIT.md**](results/audit-finale/AUDIT.md) · 58 constats | [findings.json](results/audit-finale/findings.json) | [39 issues](https://github.com/barthossss/audit-finale/issues) · PR [accessibilité #40](https://github.com/barthossss/audit-finale/pull/40), [sécurité #41](https://github.com/barthossss/audit-finale/pull/41), [Green IT #42](https://github.com/barthossss/audit-finale/pull/42) |
+| [`audit-05-piscine`](https://github.com/RoxaneGall/audit-05-piscine) | [**AUDIT.md**](results/audit-05-piscine/AUDIT.md) · 17 constats | [findings.json](results/audit-05-piscine/findings.json) | [8 issues](https://github.com/barthossss/audit-05-piscine/issues) · PR [accessibilité #9](https://github.com/barthossss/audit-05-piscine/pull/9), [sécurité #10](https://github.com/barthossss/audit-05-piscine/pull/10) |
 
-Les rapports incluent une comparaison avec le passage précédent par axe.
+Rapports livrés : agents **Codex `gpt-6.2-astra`**, vérificateur **Claude `claude-opus-5-5`** (les plus gros modèles
+disponibles ; le modèle exact est écrit dans chaque rapport). Chaque rapport se termine par une **comparaison automatique
+avec l'audit précédent** (agents `gpt-6.2-sol`, même code), [ADR 0016](docs/adr/0016-comparaison-des-audits-et-modeles-traces.md) :
+
+| Dépôt | Précédent (Sol) | Actuel (Astra) | Retrouvés | Nouvelles découvertes | Non retrouvés | Sévérité réévaluée | Régressions |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `audit-finale` | 54 | 58 | 45 | 13 | 9 | 4 | 0 (code identique) |
+| `audit-05-piscine` | 12 | 17 | 11 | 6 | 1 | 0 | 0 (code identique) |
+
+Le code des deux dépôts n'a pas changé depuis le 22 novembre : les écarts viennent du modèle, pas d'une régression.
+Astra apporte surtout des constats Green IT et accessibilité plus fins (sessions créées pour les visiteurs anonymes,
+interrogation continue d'un onglet masqué, autocomplétion RGAA 11.13), et réévalue 3 failles de sécurité en critique
+(XSS stockée, jeton de réinitialisation prévisible, secret de session versionné). Les 9 constats non retrouvés
+sur `audit-finale` (CSRF, limitation des tentatives de connexion, SRI…) restent valides : deux passages se complètent.
+Un contrôle ciblé a révélé un faux positif du pré-scan (`<img src="<%= … %>" alt="">` : le `%>` du gabarit coupait
+la balise) : la règle ignore désormais les expressions de gabarit, avec un test.
 
 Chaque constat indique : **axe**, **sévérité** (critique / majeur / mineur), **fichier:ligne**, **correction proposée**
 et **source** (agent LLM contre-vérifié et/ou règle déterministe). Tous les rapports : [`results/`](results/README.md).
@@ -58,10 +73,10 @@ Détails et diagrammes : [**docs/architecture.md**](docs/architecture.md). Chaqu
 ```bash
 ./preflight.sh                                              # vérifie toute la chaîne (Ollama, modèles, GitHub…)
 python3 audit.py https://github.com/org/repo.git            # audit local (Ollama, hors ligne, gratuit)
-python3 audit.py ../repo --model codex --verifier claude    # configuration des rapports livrés
+python3 audit.py ../repo --model codex/gpt-6.2-astra --verifier claude/claude-opus-5-5   # rapports livrés
 python3 dashboard.py                                        # régénère docs/index.html
 python3 fix.py results/repo                                 # fork + issues + PR de correctifs
-python3 -m unittest discover -s tests -t .                  # 35 tests unitaires, < 1 s
+python3 -m unittest discover -s tests -t .                  # 41 tests unitaires, < 1 s
 ```
 
 Python 3.10+, **aucune dépendance Python** (bibliothèque standard, voir `requirements.txt`) ; `--static-only` marche avec Python seul. Moteurs : [Ollama](https://ollama.com) +
@@ -144,7 +159,16 @@ Le [benchmark ciblé](benchmark/PRECISION.md) compare la précision, le rappel, 
 
 ## Audit du projet
 
-L’auto-audit du 4 décembre a retenu 45 constats après vérification par Claude. Le périmètre couvre le code et la documentation du projet, en excluant les rapports générés, le dépôt de test du benchmark et ses résultats. Ces constats restent à examiner.
+Le projet s'audite lui-même ([rapport](results/audit-agents/AUDIT.md), code et documentation, hors dépôt piégé du
+benchmark et rapports générés) : **52 constats** (Codex Astra + Claude Opus), comparés à l'auto-audit du matin (45,
+Codex Sol). Le code ayant changé entre les deux, la comparaison distingue 5 régressions possibles, 10 nouvelles
+découvertes et 5 constats probablement corrigés.
+
+- Les 6 constats **critiques** sont dans `tests/` : ce sont les exemples vulnérables volontaires que le pré-scan doit
+  détecter (faux positifs attendus).
+- Corrigés à la suite de cet audit : nom de dépôt `..` dans une URL qui pouvait faire supprimer le dossier parent
+  (`audit.py`), URL du remote affichée avec un éventuel jeton (`preflight.sh`).
+- Les autres constats (robustesse du masquage des secrets, cache OSV sans expiration…) sont à traiter.
 
 ## Limites connues
 

@@ -89,6 +89,12 @@ class Accessibilite(unittest.TestCase):
         _, f = scan_files({"index.html": self.PAGE.format('<img src="a.png" alt="">')})
         self.assertNotIn("img-alt", rules(f))
 
+    def test_img_alt_apres_expression_de_gabarit(self):  # faux positif réel sur audit-finale (views/trajet.ejs:4)
+        _, f = scan_files({"v.ejs": '<img src="/img/<%= t.avatar %>" alt="" class="a">'})
+        self.assertNotIn("img-alt", rules(f))
+        _, f = scan_files({"v.ejs": '<img src="/img/<%= t.avatar %>" class="a">'})
+        self.assertIn("img-alt", rules(f))
+
     def test_html_sans_lang(self):
         _, f = scan_files({"index.html": "<html><head><title>T</title></head><body></body></html>\n"})
         self.assertIn("lang", rules(f))

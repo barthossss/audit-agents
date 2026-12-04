@@ -1,4 +1,4 @@
-# exit 0, 52s
+# exit 0, 36s
 
 Tu es un agent auditeur SÉCURITÉ applicative (OWASP Top 10, OWASP Cheat Sheets).
 
@@ -35,6 +35,7 @@ Barème de sévérité :
 - tests/creneaux.test.js (397 o)
 
 ## Indices du pré-scan automatique (à confirmer ; cherche AUSSI les problèmes qu'il a ratés)
+- package.json:18 Dépendance vulnérable : compression 1.7.5 (1 vulnérabilité(s) connue(s), gravité max high : CVE-2026-87776)
 - scripts/initialiser.js:1 Mot de passe (compte de démo / par défaut) écrit dans un commentaire
 - src/routes/auth.js:20 Jeton d'authentification à durée de vie longue
 
@@ -55,81 +56,60 @@ s'agit pas d'un fichier d'exemple (.env.example, tests) avec des valeurs factice
 ```json
 [
   {
-    "file": "scripts/initialiser.js",
-    "line": 13,
+    "file": "package.json",
+    "line": 18,
     "severity": "majeur",
-    "title": "Compte de démonstration installé par défaut",
-    "fix": "Réserver la création du compte de démonstration à une commande de développement distincte, générer un mot de passe unique à chaque création et supprimer le compte des bases déployées."
+    "title": "compression 1.7.5 peut épuiser la mémoire du serveur lors de déconnexions prématurées (CVE-2026-87776)",
+    "fix": "Mettre compression à jour vers la version 1.8.2 ou ultérieure. [Avis de sécurité Express](https://expressjs.com/en/blog/2026-09-30-security-releases/)"
+  },
+  {
+    "file": "scripts/initialiser.js",
+    "line": 1,
+    "severity": "mineur",
+    "title": "Le commentaire publie un mot de passe présenté comme celui du compte de démonstration",
+    "fix": "Retirer le mot de passe du commentaire, réserver la création du compte au développement et générer un mot de passe propre à chaque initialisation."
   },
   {
     "file": "src/server.js",
     "line": 9,
     "severity": "majeur",
-    "title": "La configuration accepte un secret JWT faible ou la valeur d’exemple",
-    "fix": "Exiger une clé HS256 générée aléatoirement d’au moins 32 octets, fournie par le gestionnaire de secrets. Contrôler sa longueur après décodage et rejeter explicitement la valeur d’exemple."
+    "title": "Le serveur accepte la valeur publique de JWT_SECRET fournie dans le modèle .env.example",
+    "fix": "Refuser le démarrage si JWT_SECRET correspond à la valeur d’exemple. Provisionner une clé HS256 générée à partir d’au moins 32 octets aléatoires."
+  },
+  {
+    "file": "src/routes/auth.js",
+    "line": 18,
+    "severity": "majeur",
+    "title": "Le temps de réponse de la connexion permet de distinguer les adresses inscrites",
+    "fix": "Exécuter bcrypt.compare à chaque tentative avec le hash du compte ou, si le compte est absent, un hash factice précalculé de même coût. Exiger ensuite à la fois un compte existant et une comparaison réussie."
   },
   {
     "file": "src/routes/auth.js",
     "line": 20,
     "severity": "majeur",
-    "title": "Jeton d’accès valable 30 jours sans révocation individuelle",
-    "fix": "Limiter les jetons d’accès à 15 minutes. Si une session longue est nécessaire, utiliser des jetons de renouvellement rotatifs et révocables côté serveur."
-  },
-  {
-    "file": "src/server.js",
-    "line": 34,
-    "severity": "majeur",
-    "title": "Le corps d’une requête de connexion malformée peut être journalisé",
-    "fix": "Journaliser uniquement des champs sélectionnés comme le type d’erreur et l’identifiant de requête. Exclure le corps, les en-têtes d’authentification et les messages du parseur susceptibles de reproduire la saisie."
-  },
-  {
-    "file": "src/routes/auth.js",
-    "line": 14,
-    "severity": "mineur",
-    "title": "Format et longueur des identifiants insuffisamment validés",
-    "fix": "Valider le format et la longueur de l’e-mail normalisé. Refuser les mots de passe vides ou dépassant 72 octets UTF-8 tant que bcrypt est utilisé, y compris lors de la création ou du changement de mot de passe. [Documentation bcrypt](https://github.com/kelektiv/node.bcrypt.js/blob/master/README.md)"
+    "title": "Un jeton d’accès dérobé reste utilisable jusqu’à 30 jours",
+    "fix": "Réduire expiresIn à 15 minutes. Si une session longue est nécessaire, utiliser un jeton de renouvellement révocable avec rotation."
   },
   {
     "file": "src/routes/creneaux.js",
     "line": 10,
     "severity": "mineur",
-    "title": "La liste des tris accepte des propriétés héritées",
-    "fix": "Exiger une chaîne et vérifier la clé avec Object.hasOwn(TRI, tri) avant de lire la colonne interpolée. Utiliser debut par défaut en l’absence de paramètre et renvoyer 400 pour une valeur invalide."
+    "title": "Le tri accepte des propriétés héritées qui rendent la requête SQL invalide",
+    "fix": "Vérifier que tri est une chaîne et que Object.hasOwn(TRI, tri) est vrai avant de lire TRI[tri]. Utiliser la colonne debut par défaut."
   },
   {
     "file": "src/routes/creneaux.js",
     "line": 11,
     "severity": "mineur",
-    "title": "La pagination accepte des valeurs partielles et des offsets hors limites",
-    "fix": "Valider page comme un entier décimal dans une plage définie avant de calculer l’offset, puis renvoyer 400 pour les valeurs mal formées ou hors limites."
+    "title": "La pagination accepte des valeurs partielles ou trop grandes pour produire un OFFSET valide",
+    "fix": "Utiliser zéro si page est absente. Sinon, exiger une chaîne de chiffres décimaux et rejeter par HTTP 400 toute valeur dépassant le plafond de pagination avant de calculer OFFSET."
   },
   {
     "file": "src/routes/creneaux.js",
     "line": 27,
     "severity": "majeur",
-    "title": "Un compte peut épuiser les places en réservant plusieurs fois le même créneau",
-    "fix": "Imposer une contrainte UNIQUE sur le couple creneau_id et nageur_id après traitement des doublons existants. Renvoyer 409 pour une réservation répétée et préserver l’annulation du décrément en cas d’échec."
-  },
-  {
-    "file": "src/routes/creneaux.js",
-    "line": 27,
-    "severity": "mineur",
-    "title": "La réservation accepte les créneaux déjà commencés",
-    "fix": "Ajouter à la mise à jour transactionnelle la condition de date utilisée par la liste publique pour refuser les réservations après le début du créneau."
-  },
-  {
-    "file": "package.json",
-    "line": 19,
-    "severity": "majeur",
-    "title": "Express 4.21.2 embarque un parseur de corps vulnérable au déni de service",
-    "fix": "Mettre à jour Express et vérifier que la version résolue de body-parser est au moins 1.20.9 sur la branche 1.x ou 2.4.0 sur la branche 2.x. Désactiver inflate sur express.json si les corps compressés sont inutiles. [Avis CVE-2026-111181](https://github.com/expressjs/body-parser/security/advisories/GHSA-27r3-jxmh-p828)"
-  },
-  {
-    "file": "package.json",
-    "line": 19,
-    "severity": "majeur",
-    "title": "Express 4.21.2 fixe qs à une version vulnérable au déni de service",
-    "fix": "Mettre à jour Express et vérifier que l’arbre résolu utilise une version maintenue de qs qui corrige le contournement de la limite des tableaux, corrigé dès la version 6.14.1. [Avis CVE-2025-15284](https://github.com/advisories/GHSA-6rw7-vpxm-498p)"
+    "title": "Un seul nageur peut épuiser les places en réservant plusieurs fois le même créneau",
+    "fix": "Ajouter une contrainte UNIQUE sur (creneau_id, nageur_id) après traitement des doublons existants. En cas de doublon, annuler toute la transaction pour préserver le compteur et renvoyer HTTP 409."
   }
 ]
 ```
@@ -138,81 +118,60 @@ s'agit pas d'un fichier d'exemple (.env.example, tests) avec des valeurs factice
 ```json
 [
   {
-    "file": "scripts/initialiser.js",
-    "line": 13,
+    "file": "package.json",
+    "line": 18,
     "severity": "majeur",
-    "title": "Compte de démonstration installé par défaut",
-    "fix": "Réserver la création du compte de démonstration à une commande de développement distincte, générer un mot de passe unique à chaque création et supprimer le compte des bases déployées."
+    "title": "compression 1.7.5 peut épuiser la mémoire du serveur lors de déconnexions prématurées (CVE-2026-87776)",
+    "fix": "Mettre compression à jour vers la version 1.8.2 ou ultérieure. [Avis de sécurité Express](https://expressjs.com/en/blog/2026-09-30-security-releases/)"
+  },
+  {
+    "file": "scripts/initialiser.js",
+    "line": 1,
+    "severity": "mineur",
+    "title": "Le commentaire publie un mot de passe présenté comme celui du compte de démonstration",
+    "fix": "Retirer le mot de passe du commentaire, réserver la création du compte au développement et générer un mot de passe propre à chaque initialisation."
   },
   {
     "file": "src/server.js",
     "line": 9,
     "severity": "majeur",
-    "title": "La configuration accepte un secret JWT faible ou la valeur d’exemple",
-    "fix": "Exiger une clé HS256 générée aléatoirement d’au moins 32 octets, fournie par le gestionnaire de secrets. Contrôler sa longueur après décodage et rejeter explicitement la valeur d’exemple."
+    "title": "Le serveur accepte la valeur publique de JWT_SECRET fournie dans le modèle .env.example",
+    "fix": "Refuser le démarrage si JWT_SECRET correspond à la valeur d’exemple. Provisionner une clé HS256 générée à partir d’au moins 32 octets aléatoires."
+  },
+  {
+    "file": "src/routes/auth.js",
+    "line": 18,
+    "severity": "majeur",
+    "title": "Le temps de réponse de la connexion permet de distinguer les adresses inscrites",
+    "fix": "Exécuter bcrypt.compare à chaque tentative avec le hash du compte ou, si le compte est absent, un hash factice précalculé de même coût. Exiger ensuite à la fois un compte existant et une comparaison réussie."
   },
   {
     "file": "src/routes/auth.js",
     "line": 20,
     "severity": "majeur",
-    "title": "Jeton d’accès valable 30 jours sans révocation individuelle",
-    "fix": "Limiter les jetons d’accès à 15 minutes. Si une session longue est nécessaire, utiliser des jetons de renouvellement rotatifs et révocables côté serveur."
-  },
-  {
-    "file": "src/server.js",
-    "line": 34,
-    "severity": "majeur",
-    "title": "Le corps d’une requête de connexion malformée peut être journalisé",
-    "fix": "Journaliser uniquement des champs sélectionnés comme le type d’erreur et l’identifiant de requête. Exclure le corps, les en-têtes d’authentification et les messages du parseur susceptibles de reproduire la saisie."
-  },
-  {
-    "file": "src/routes/auth.js",
-    "line": 14,
-    "severity": "mineur",
-    "title": "Format et longueur des identifiants insuffisamment validés",
-    "fix": "Valider le format et la longueur de l’e-mail normalisé. Refuser les mots de passe vides ou dépassant 72 octets UTF-8 tant que bcrypt est utilisé, y compris lors de la création ou du changement de mot de passe. [Documentation bcrypt](https://github.com/kelektiv/node.bcrypt.js/blob/master/README.md)"
+    "title": "Un jeton d’accès dérobé reste utilisable jusqu’à 30 jours",
+    "fix": "Réduire expiresIn à 15 minutes. Si une session longue est nécessaire, utiliser un jeton de renouvellement révocable avec rotation."
   },
   {
     "file": "src/routes/creneaux.js",
     "line": 10,
     "severity": "mineur",
-    "title": "La liste des tris accepte des propriétés héritées",
-    "fix": "Exiger une chaîne et vérifier la clé avec Object.hasOwn(TRI, tri) avant de lire la colonne interpolée. Utiliser debut par défaut en l’absence de paramètre et renvoyer 400 pour une valeur invalide."
+    "title": "Le tri accepte des propriétés héritées qui rendent la requête SQL invalide",
+    "fix": "Vérifier que tri est une chaîne et que Object.hasOwn(TRI, tri) est vrai avant de lire TRI[tri]. Utiliser la colonne debut par défaut."
   },
   {
     "file": "src/routes/creneaux.js",
     "line": 11,
     "severity": "mineur",
-    "title": "La pagination accepte des valeurs partielles et des offsets hors limites",
-    "fix": "Valider page comme un entier décimal dans une plage définie avant de calculer l’offset, puis renvoyer 400 pour les valeurs mal formées ou hors limites."
+    "title": "La pagination accepte des valeurs partielles ou trop grandes pour produire un OFFSET valide",
+    "fix": "Utiliser zéro si page est absente. Sinon, exiger une chaîne de chiffres décimaux et rejeter par HTTP 400 toute valeur dépassant le plafond de pagination avant de calculer OFFSET."
   },
   {
     "file": "src/routes/creneaux.js",
     "line": 27,
     "severity": "majeur",
-    "title": "Un compte peut épuiser les places en réservant plusieurs fois le même créneau",
-    "fix": "Imposer une contrainte UNIQUE sur le couple creneau_id et nageur_id après traitement des doublons existants. Renvoyer 409 pour une réservation répétée et préserver l’annulation du décrément en cas d’échec."
-  },
-  {
-    "file": "src/routes/creneaux.js",
-    "line": 27,
-    "severity": "mineur",
-    "title": "La réservation accepte les créneaux déjà commencés",
-    "fix": "Ajouter à la mise à jour transactionnelle la condition de date utilisée par la liste publique pour refuser les réservations après le début du créneau."
-  },
-  {
-    "file": "package.json",
-    "line": 19,
-    "severity": "majeur",
-    "title": "Express 4.21.2 embarque un parseur de corps vulnérable au déni de service",
-    "fix": "Mettre à jour Express et vérifier que la version résolue de body-parser est au moins 1.20.9 sur la branche 1.x ou 2.4.0 sur la branche 2.x. Désactiver inflate sur express.json si les corps compressés sont inutiles. [Avis CVE-2026-111181](https://github.com/expressjs/body-parser/security/advisories/GHSA-27r3-jxmh-p828)"
-  },
-  {
-    "file": "package.json",
-    "line": 19,
-    "severity": "majeur",
-    "title": "Express 4.21.2 fixe qs à une version vulnérable au déni de service",
-    "fix": "Mettre à jour Express et vérifier que l’arbre résolu utilise une version maintenue de qs qui corrige le contournement de la limite des tableaux, corrigé dès la version 6.14.1. [Avis CVE-2025-15284](https://github.com/advisories/GHSA-6rw7-vpxm-498p)"
+    "title": "Un seul nageur peut épuiser les places en réservant plusieurs fois le même créneau",
+    "fix": "Ajouter une contrainte UNIQUE sur (creneau_id, nageur_id) après traitement des doublons existants. En cas de doublon, annuler toute la transaction pour préserver le compteur et renvoyer HTTP 409."
   }
 ]
 ```

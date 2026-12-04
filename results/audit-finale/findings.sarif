@@ -9,13 +9,32 @@
      "informationUri": "https://github.com/barthossss/audit-agents",
      "rules": [
       {
-       "id": "accessibility/agent/contraste-insuffisant-des-d-tails-de-trajet-sur-fo",
-       "name": "accessibility_agent_contraste-insuffisant-des-d-tails-de-trajet-sur-fo",
+       "id": "accessibility/agent/le-nombre-de-places-disponibles-est-indiqu-uniquem",
+       "name": "accessibility_agent_le-nombre-de-places-disponibles-est-indiqu-uniquem",
        "shortDescription": {
-        "text": "Contraste insuffisant des détails de trajet sur fond blanc (2,38:1, RGAA 3.2)"
+        "text": "Le nombre de places disponibles est indiqué uniquement par des pastilles colorées sans texte (RGAA 3.1)"
        },
        "help": {
-        "text": "Remplacer #a8a8a8 par #595959 pour obtenir 7,00:1 sur fond blanc."
+        "text": "Afficher « Places disponibles : <%= trajet.places %> sur 4 » à la place du libellé « Places : » et ajouter aria-hidden=\"true\" aux pastilles devenues décoratives."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "accessibilite",
+         "majeur"
+        ]
+       }
+      },
+      {
+       "id": "accessibility/agent/les-d-tails-du-trajet-ont-un-contraste-de-2-38-1-s",
+       "name": "accessibility_agent_les-d-tails-du-trajet-ont-un-contraste-de-2-38-1-s",
+       "shortDescription": {
+        "text": "Les détails du trajet ont un contraste de 2,38:1 sur fond blanc (RGAA 3.2)"
+       },
+       "help": {
+        "text": "Remplacer #a8a8a8 par #666 pour obtenir un contraste de 5,74:1."
        },
        "defaultConfiguration": {
         "level": "warning"
@@ -34,7 +53,7 @@
         "text": "Contraste insuffisant #fff sur #8bc34a (2.10:1 < 4.5:1) pour « .bouton »"
        },
        "help": {
-        "text": "Remplacer le blanc par #222 pour obtenir 7,58:1 sur le fond #8bc34a."
+        "text": "Conserver le texte blanc et remplacer le fond par #2e7d32 pour obtenir un contraste de 5,13:1."
        },
        "defaultConfiguration": {
         "level": "warning"
@@ -72,7 +91,7 @@
         "text": "Champ <input> sans label associé"
        },
        "help": {
-        "text": "Ajouter id=\"ville\" au champ et insérer <label for=\"ville\">Ville de départ</label>."
+        "text": "Ajouter id=\"ville\" au champ et placer <label for=\"ville\">Ville de départ</label> avant celui-ci."
        },
        "defaultConfiguration": {
         "level": "warning"
@@ -85,13 +104,13 @@
        }
       },
       {
-       "id": "accessibility/agent/erreur-signal-e-uniquement-par-une-barre-rouge-rga",
-       "name": "accessibility_agent_erreur-signal-e-uniquement-par-une-barre-rouge-rga",
+       "id": "accessibility/agent/l-erreur-est-signal-e-par-une-barre-rouge-sans-mes",
+       "name": "accessibility_agent_l-erreur-est-signal-e-par-une-barre-rouge-sans-mes",
        "shortDescription": {
-        "text": "Erreur signalée uniquement par une barre rouge (RGAA 3.1)"
+        "text": "L’erreur est signalée par une barre rouge sans message texte (RGAA 3.1)"
        },
        "help": {
-        "text": "Afficher dans le paragraphe un message textuel qui explique l’erreur et retirer la hauteur fixe de 4 px définie pour .message-erreur."
+        "text": "Indiquer la cause de l’erreur en texte dans le paragraphe .message-erreur et retirer sa hauteur fixe de 4px pour laisser le message s’afficher sur plusieurs lignes."
        },
        "defaultConfiguration": {
         "level": "warning"
@@ -110,7 +129,7 @@
         "text": "Image sans attribut alt"
        },
        "help": {
-        "text": "Ajouter alt=\"\" à l’avatar, puisque le prénom du conducteur figure dans le texte adjacent."
+        "text": "Ajouter alt=\"\" à l’avatar décoratif, le prénom du conducteur étant déjà affiché dans la même fiche."
        },
        "defaultConfiguration": {
         "level": "warning"
@@ -142,13 +161,13 @@
        }
       },
       {
-       "id": "accessibility/agent/lien-d-accueil-ic-ne-seule-sans-nom-accessible-rga",
-       "name": "accessibility_agent_lien-d-accueil-ic-ne-seule-sans-nom-accessible-rga",
+       "id": "accessibility/agent/le-lien-de-navigation-vers-l-accueil-contient-seul",
+       "name": "accessibility_agent_le-lien-de-navigation-vers-l-accueil-contient-seul",
        "shortDescription": {
-        "text": "Lien d’accueil à icône seule sans nom accessible (RGAA 6.2)"
+        "text": "Le lien de navigation vers l’accueil contient seulement une icône de voiture sans intitulé (RGAA 6.2)"
        },
        "help": {
-        "text": "Ajouter aria-label=\"Mon compte\" au lien et aria-hidden=\"true\" à l’icône."
+        "text": "Ajouter aria-label=\"Mon compte\" au lien et aria-hidden=\"true\" à son icône."
        },
        "defaultConfiguration": {
         "level": "warning"
@@ -161,29 +180,10 @@
        }
       },
       {
-       "id": "accessibility/agent/disponibilit-des-places-indiqu-e-uniquement-par-la",
-       "name": "accessibility_agent_disponibilit-des-places-indiqu-e-uniquement-par-la",
+       "id": "accessibility/agent/le-cadre-de-la-carte-n-a-pas-de-titre-accessible-r",
+       "name": "accessibility_agent_le-cadre-de-la-carte-n-a-pas-de-titre-accessible-r",
        "shortDescription": {
-        "text": "Disponibilité des places indiquée uniquement par la couleur (RGAA 3.1)"
-       },
-       "help": {
-        "text": "Afficher le nombre de places libres en texte et ajouter un symbole distinct à chaque état, accompagné d’une légende visible."
-       },
-       "defaultConfiguration": {
-        "level": "warning"
-       },
-       "properties": {
-        "tags": [
-         "accessibilite",
-         "majeur"
-        ]
-       }
-      },
-      {
-       "id": "accessibility/agent/cadre-de-la-carte-sans-titre-rgaa-2-1",
-       "name": "accessibility_agent_cadre-de-la-carte-sans-titre-rgaa-2-1",
-       "shortDescription": {
-        "text": "Cadre de la carte sans titre (RGAA 2.1)"
+        "text": "Le cadre de la carte n’a pas de titre accessible (RGAA 2.1)"
        },
        "help": {
         "text": "Ajouter title=\"Carte du secteur du trajet\" à l’iframe."
@@ -205,7 +205,7 @@
         "text": "Hiérarchie de titres : saut de h1 à h3"
        },
        "help": {
-        "text": "Utiliser un h2 pour chaque intitulé de trajet."
+        "text": "Ajouter un h2 « Trajets proposés » avant la liste pour regrouper les titres h3 des trajets."
        },
        "defaultConfiguration": {
         "level": "note"
@@ -218,13 +218,32 @@
        }
       },
       {
-       "id": "accessibility/agent/titre-de-page-identique-pour-l-accueil-et-la-fiche",
-       "name": "accessibility_agent_titre-de-page-identique-pour-l-accueil-et-la-fiche",
+       "id": "accessibility/agent/les-liens-voir-sont-indiscernables-dans-la-liste-d",
+       "name": "accessibility_agent_les-liens-voir-sont-indiscernables-dans-la-liste-d",
        "shortDescription": {
-        "text": "Titre de page identique pour l’accueil et la fiche trajet (RGAA 8.6)"
+        "text": "Les liens « Voir » sont indiscernables dans la liste des liens"
        },
        "help": {
-        "text": "Passer un titre au partial depuis chaque vue et l’afficher avec <%= titrePage %>, en incluant le départ et l’arrivée dans le titre de la fiche trajet."
+        "text": "Donner à chaque lien un intitulé qui précise le trajet, par exemple « Voir le trajet de <%= t.depart %> à <%= t.arrivee %> »."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "accessibilite",
+         "mineur"
+        ]
+       }
+      },
+      {
+       "id": "accessibility/agent/le-titre-covoit-campus-ne-distingue-pas-la-recherc",
+       "name": "accessibility_agent_le-titre-covoit-campus-ne-distingue-pas-la-recherc",
+       "shortDescription": {
+        "text": "Le titre « Covoit'Campus » ne distingue pas la recherche de la fiche trajet (RGAA 8.6)"
+       },
+       "help": {
+        "text": "Passer un titre au partial depuis chaque vue et l’afficher dans <title>, par exemple « Recherche de trajets – Covoit'Campus » pour l’accueil et « Départ → Arrivée – Covoit'Campus » avec les villes du trajet pour la fiche."
        },
        "defaultConfiguration": {
         "level": "warning"
@@ -237,13 +256,51 @@
        }
       },
       {
+       "id": "accessibility/agent/l-action-r-server-est-annonc-e-comme-un-lien-alors",
+       "name": "accessibility_agent_l-action-r-server-est-annonc-e-comme-un-lien-alors",
+       "shortDescription": {
+        "text": "L’action « Réserver » est annoncée comme un lien alors qu’elle déclenche une commande"
+       },
+       "help": {
+        "text": "Remplacer le lien par <button type=\"button\" class=\"bouton\" onclick=\"reserver(<%= trajet.id %>)\">Réserver</button>."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "accessibilite",
+         "mineur"
+        ]
+       }
+      },
+      {
+       "id": "accessibility/agent/la-finalit-du-champ-votre-pr-nom-n-est-pas-d-clar",
+       "name": "accessibility_agent_la-finalit-du-champ-votre-pr-nom-n-est-pas-d-clar",
+       "shortDescription": {
+        "text": "La finalité du champ « Votre prénom » n’est pas déclarée pour le remplissage automatique (RGAA 11.13)"
+       },
+       "help": {
+        "text": "Ajouter autocomplete=\"given-name\" au champ auteur."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "accessibilite",
+         "mineur"
+        ]
+       }
+      },
+      {
        "id": "security/dotenv",
        "name": "security_dotenv",
        "shortDescription": {
         "text": "Fichier .env commité dans le dépôt"
        },
        "help": {
-        "text": "Retirer le fichier du dépôt (git rm --cached), l'ajouter au .gitignore et faire tourner les secrets."
+        "text": "Révoquer la clé auprès du fournisseur, injecter sa remplaçante au déploiement, retirer .env du suivi Git et l’ajouter à .gitignore."
        },
        "defaultConfiguration": {
         "level": "error"
@@ -263,7 +320,7 @@
         "text": "Dépendance vulnérable : ejs 3.1.6 (2 vulnérabilité(s) connue(s), gravité max critical : CVE-2022-29078, CVE-2024-33883)"
        },
        "help": {
-        "text": "Installer une version maintenue qui inclut les correctifs de la 3.1.10 et vérifier que les options de rendu restent contrôlées par le serveur. [Correctifs EJS jusqu’à la 3.1.10](https://github.com/mde/ejs/compare/v3.1.6...v3.1.10)"
+        "text": "Mettre EJS à niveau vers une version maintenue intégrant les correctifs de la branche 3.1.10 ou ultérieure et vérifier le rendu des deux vues."
        },
        "defaultConfiguration": {
         "level": "error"
@@ -283,7 +340,7 @@
         "text": "Injection SQL : requête construite par concaténation / f-string"
        },
        "help": {
-        "text": "Valider que ville est une chaîne de longueur bornée, utiliser WHERE t.depart LIKE ? et lier le motif %ville% comme paramètre SQLite."
+        "text": "Valider que ville est une chaîne de longueur bornée, écrire WHERE t.depart LIKE ? et transmettre ['%' + ville + '%'] comme paramètres de db.all."
        },
        "defaultConfiguration": {
         "level": "error"
@@ -303,7 +360,7 @@
         "text": "Utilisation de eval()"
        },
        "help": {
-        "text": "Supprimer eval, remplacer les expressions du formulaire par des identifiants de filtre et associer chaque identifiant autorisé à un prédicat défini côté serveur. Rejeter les identifiants inconnus."
+        "text": "Supprimer eval. Faire envoyer au formulaire des identifiants de filtre, les associer côté serveur à des prédicats prédéfinis et rejeter tout identifiant inconnu."
        },
        "defaultConfiguration": {
         "level": "error"
@@ -317,13 +374,13 @@
        }
       },
       {
-       "id": "security/agent/la-publication-statique-de-la-racine-expose-la-bas",
-       "name": "security_agent_la-publication-statique-de-la-racine-expose-la-bas",
+       "id": "security/agent/le-serveur-statique-expose-le-code-source-et-la-ba",
+       "name": "security_agent_le-serveur-statique-expose-le-code-source-et-la-ba",
        "shortDescription": {
-        "text": "La publication statique de la racine expose la base SQLite après sa création"
+        "text": "Le serveur statique expose le code source et la base contenant les comptes"
        },
        "help": {
-        "text": "Monter express.static sur le seul dossier public sous /public et stocker la base SQLite hors de tout répertoire servi."
+        "text": "Remplacer express.static(__dirname) par un montage de /public limité au répertoire public. Stocker covoit.db hors de toute racine servie par HTTP."
        },
        "defaultConfiguration": {
         "level": "error"
@@ -337,13 +394,53 @@
        }
       },
       {
-       "id": "security/agent/secret-de-session-et-cl-de-g-ocodage-versionn-s-da",
-       "name": "security_agent_secret-de-session-et-cl-de-g-ocodage-versionn-s-da",
+       "id": "security/agent/secret-de-signature-des-sessions-divulgu-dans-le-d",
+       "name": "security_agent_secret-de-signature-des-sessions-divulgu-dans-le-d",
        "shortDescription": {
-        "text": "Secret de session et clé de géocodage versionnés dans .env"
+        "text": "Secret de signature des sessions divulgué dans le dépôt"
        },
        "help": {
-        "text": "Renouveler les deux valeurs, invalider les sessions existantes, retirer .env du suivi Git, l’ajouter à .gitignore et injecter les nouvelles valeurs depuis un gestionnaire de secrets."
+        "text": "Remplacer le secret par une valeur issue d’au moins 32 octets aléatoires, la fournir hors du dépôt et invalider les sessions existantes."
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "critique"
+        ],
+        "security-severity": "9.0"
+       }
+      },
+      {
+       "id": "security/agent/mots-de-passe-hach-s-avec-sha-1-sans-sel",
+       "name": "security_agent_mots-de-passe-hach-s-avec-sha-1-sans-sel",
+       "shortDescription": {
+        "text": "Mots de passe hachés avec SHA-1 sans sel"
+       },
+       "help": {
+        "text": "Utiliser Argon2id avec un sel individuel. Charger le compte par courriel, vérifier le mot de passe avec la bibliothèque de hachage et migrer les anciennes empreintes à la connexion ou à la réinitialisation."
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "critique"
+        ],
+        "security-severity": "9.0"
+       }
+      },
+      {
+       "id": "security/agent/l-identifiant-de-session-est-conserv-apr-s-authent",
+       "name": "security_agent_l-identifiant-de-session-est-conserv-apr-s-authent",
+       "shortDescription": {
+        "text": "L’identifiant de session est conservé après authentification"
+       },
+       "help": {
+        "text": "Après vérification du mot de passe, appeler req.session.regenerate puis enregistrer l’identifiant du membre dans la nouvelle session avant la redirection."
        },
        "defaultConfiguration": {
         "level": "warning"
@@ -357,13 +454,73 @@
        }
       },
       {
-       "id": "security/agent/express-session-1-17-0-impose-une-version-vuln-rab",
-       "name": "security_agent_express-session-1-17-0-impose-une-version-vuln-rab",
+       "id": "security/agent/jeton-de-r-initialisation-court-g-n-r-avec-math-ra",
+       "name": "security_agent_jeton-de-r-initialisation-court-g-n-r-avec-math-ra",
        "shortDescription": {
-        "text": "Express-session 1.17.0 impose une version vulnérable de cookie"
+        "text": "Jeton de réinitialisation court généré avec Math.random"
        },
        "help": {
-        "text": "Mettre à jour express-session vers une version maintenue et vérifier que cookie est résolu en version 0.7.2 ou ultérieure. [Historique express-session](https://github.com/expressjs/session/blob/master/HISTORY.md)"
+        "text": "Générer le jeton avec crypto.randomBytes(32), en conserver uniquement une empreinte et lui imposer une échéance et un usage unique."
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "critique"
+        ],
+        "security-severity": "9.0"
+       }
+      },
+      {
+       "id": "security/agent/un-membre-connect-peut-modifier-le-profil-d-un-aut",
+       "name": "security_agent_un-membre-connect-peut-modifier-le-profil-d-un-aut",
+       "shortDescription": {
+        "text": "Un membre connecté peut modifier le profil d’un autre membre"
+       },
+       "help": {
+        "text": "Utiliser req.session.membre.id comme cible de la mise à jour. Si la route conserve le paramètre :id, refuser toute discordance avec l’identité authentifiée."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "majeur"
+        ],
+        "security-severity": "6.0"
+       }
+      },
+      {
+       "id": "security/agent/le-serveur-utilise-un-secret-de-session-cod-en-dur",
+       "name": "security_agent_le-serveur-utilise-un-secret-de-session-cod-en-dur",
+       "shortDescription": {
+        "text": "Le serveur utilise un secret de session codé en dur si la configuration manque"
+       },
+       "help": {
+        "text": "Supprimer la valeur de repli et interrompre le démarrage si SESSION_SECRET est absent ou vide."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "majeur"
+        ],
+        "security-severity": "6.0"
+       }
+      },
+      {
+       "id": "security/agent/les-visites-anonymes-cr-ent-des-sessions-dans-le-s",
+       "name": "security_agent_les-visites-anonymes-cr-ent-des-sessions-dans-le-s",
+       "shortDescription": {
+        "text": "Les visites anonymes créent des sessions dans le stockage mémoire du serveur"
+       },
+       "help": {
+        "text": "Configurer saveUninitialized à false et utiliser en production un stockage de sessions avec expiration et capacité bornée."
        },
        "defaultConfiguration": {
         "level": "note"
@@ -377,133 +534,13 @@
        }
       },
       {
-       "id": "security/agent/mots-de-passe-hach-s-avec-sha-1-sans-sel",
-       "name": "security_agent_mots-de-passe-hach-s-avec-sha-1-sans-sel",
+       "id": "security/agent/cookie-de-session-lisible-par-javascript-et-transm",
+       "name": "security_agent_cookie-de-session-lisible-par-javascript-et-transm",
        "shortDescription": {
-        "text": "Mots de passe hachés avec SHA-1 sans sel"
+        "text": "Cookie de session lisible par JavaScript et transmissible en HTTP"
        },
        "help": {
-        "text": "Rechercher le membre par e-mail, vérifier le mot de passe avec Argon2id et remplacer chaque ancien hash SHA-1 après une connexion réussie. Utiliser Argon2id pour tous les nouveaux mots de passe."
-       },
-       "defaultConfiguration": {
-        "level": "error"
-       },
-       "properties": {
-        "tags": [
-         "security",
-         "critique"
-        ],
-        "security-severity": "9.0"
-       }
-      },
-      {
-       "id": "security/agent/tentatives-de-connexion-sans-limitation-dans-l-app",
-       "name": "security_agent_tentatives-de-connexion-sans-limitation-dans-l-app",
-       "shortDescription": {
-        "text": "Tentatives de connexion sans limitation dans l’application"
-       },
-       "help": {
-        "text": "Limiter les tentatives par compte et par adresse IP avant le calcul du hachage, avec des délais progressifs et une expiration des compteurs."
-       },
-       "defaultConfiguration": {
-        "level": "warning"
-       },
-       "properties": {
-        "tags": [
-         "security",
-         "majeur"
-        ],
-        "security-severity": "6.0"
-       }
-      },
-      {
-       "id": "security/agent/jeton-de-r-initialisation-g-n-r-avec-math-random-e",
-       "name": "security_agent_jeton-de-r-initialisation-g-n-r-avec-math-random-e",
-       "shortDescription": {
-        "text": "Jeton de réinitialisation généré avec Math.random et stocké en clair"
-       },
-       "help": {
-        "text": "Générer le jeton avec crypto.randomBytes(32), stocker uniquement son empreinte cryptographique avec une expiration courte et le rendre à usage unique."
-       },
-       "defaultConfiguration": {
-        "level": "warning"
-       },
-       "properties": {
-        "tags": [
-         "security",
-         "majeur"
-        ],
-        "security-severity": "6.0"
-       }
-      },
-      {
-       "id": "security/agent/modification-de-profil-par-post-sans-protection-cs",
-       "name": "security_agent_modification-de-profil-par-post-sans-protection-cs",
-       "shortDescription": {
-        "text": "Modification de profil par POST sans protection CSRF explicite"
-       },
-       "help": {
-        "text": "Exiger un jeton CSRF lié à la session pour cette route et le vérifier avant toute modification. Définir aussi un attribut SameSite adapté sur le cookie."
-       },
-       "defaultConfiguration": {
-        "level": "warning"
-       },
-       "properties": {
-        "tags": [
-         "security",
-         "majeur"
-        ],
-        "security-severity": "6.0"
-       }
-      },
-      {
-       "id": "security/agent/idor-permettant-un-membre-connect-de-modifier-le-p",
-       "name": "security_agent_idor-permettant-un-membre-connect-de-modifier-le-p",
-       "shortDescription": {
-        "text": "IDOR permettant à un membre connecté de modifier le profil d’un autre membre"
-       },
-       "help": {
-        "text": "Utiliser l’identifiant du membre issu de la session pour la mise à jour et supprimer l’identifiant de la route, ou rejeter toute discordance avant la requête SQL."
-       },
-       "defaultConfiguration": {
-        "level": "warning"
-       },
-       "properties": {
-        "tags": [
-         "security",
-         "majeur"
-        ],
-        "security-severity": "6.0"
-       }
-      },
-      {
-       "id": "security/agent/secret-de-signature-de-session-pr-visible-cod-en-d",
-       "name": "security_agent_secret-de-signature-de-session-pr-visible-cod-en-d",
-       "shortDescription": {
-        "text": "Secret de signature de session prévisible codé en dur comme valeur de secours"
-       },
-       "help": {
-        "text": "Supprimer la valeur de secours, exiger un secret généré avec au moins 32 octets aléatoires et interrompre le démarrage si le secret est absent."
-       },
-       "defaultConfiguration": {
-        "level": "warning"
-       },
-       "properties": {
-        "tags": [
-         "security",
-         "majeur"
-        ],
-        "security-severity": "6.0"
-       }
-      },
-      {
-       "id": "security/agent/cookie-de-session-accessible-javascript-et-transmi",
-       "name": "security_agent_cookie-de-session-accessible-javascript-et-transmi",
-       "shortDescription": {
-        "text": "Cookie de session accessible à JavaScript et transmissible sur HTTP"
-       },
-       "help": {
-        "text": "En production, imposer HTTPS et définir secure: true et httpOnly: true. En cas de terminaison TLS par un proxy, configurer trust proxy pour ce proxy de confiance."
+        "text": "Activer httpOnly et secure en production et servir l’application en HTTPS. Si un proxy termine TLS, configurer Express pour reconnaître ce proxy."
        },
        "defaultConfiguration": {
         "level": "warning"
@@ -523,47 +560,27 @@
         "text": "XSS stockée dans le texte des commentaires"
        },
        "help": {
-        "text": "Remplacer le rendu brut <%- c.texte %> par le rendu échappé <%= c.texte %>, ce qui protège aussi l’affichage des commentaires déjà enregistrés."
+        "text": "Remplacer <%- c.texte %> par <%= c.texte %> pour échapper aussi les commentaires déjà enregistrés."
        },
        "defaultConfiguration": {
-        "level": "warning"
+        "level": "error"
        },
        "properties": {
         "tags": [
          "security",
-         "majeur"
+         "critique"
         ],
-        "security-severity": "6.0"
+        "security-severity": "9.0"
        }
       },
       {
-       "id": "security/agent/e-mail-et-mot-de-passe-utilis-s-sans-validation-c",
-       "name": "security_agent_e-mail-et-mot-de-passe-utilis-s-sans-validation-c",
+       "id": "security/agent/les-identifiants-de-connexion-sont-utilis-s-sans-v",
+       "name": "security_agent_les-identifiants-de-connexion-sont-utilis-s-sans-v",
        "shortDescription": {
-        "text": "E-mail et mot de passe utilisés sans validation côté serveur"
+        "text": "Les identifiants de connexion sont utilisés sans validation serveur"
        },
        "help": {
-        "text": "Exiger des chaînes de longueur bornée, valider le format de l’e-mail et rejeter par une réponse 400 les valeurs absentes, les tableaux et les objets avant le hachage et la requête."
-       },
-       "defaultConfiguration": {
-        "level": "note"
-       },
-       "properties": {
-        "tags": [
-         "security",
-         "mineur"
-        ],
-        "security-severity": "3.0"
-       }
-      },
-      {
-       "id": "security/agent/publication-de-commentaires-sans-validation-de-l-i",
-       "name": "security_agent_publication-de-commentaires-sans-validation-de-l-i",
-       "shortDescription": {
-        "text": "Publication de commentaires sans validation de l’identifiant, de l’auteur ni du texte"
-       },
-       "help": {
-        "text": "Exiger un identifiant décimal entier positif, confirmer l’existence du trajet et valider que l’auteur et le texte sont des chaînes non vides de longueur bornée avant l’insertion."
+        "text": "Avant le hachage, exiger un courriel de format et de longueur valides ainsi qu’un mot de passe de type chaîne et de longueur bornée. Renvoyer 400 pour une entrée mal formée."
        },
        "defaultConfiguration": {
         "level": "note"
@@ -577,13 +594,13 @@
        }
       },
       {
-       "id": "security/agent/identifiant-du-trajet-non-valid-sur-l-api-de-dispo",
-       "name": "security_agent_identifiant-du-trajet-non-valid-sur-l-api-de-dispo",
+       "id": "security/agent/le-pr-nom-et-le-t-l-phone-sont-enregistr-s-sans-va",
+       "name": "security_agent_le-pr-nom-et-le-t-l-phone-sont-enregistr-s-sans-va",
        "shortDescription": {
-        "text": "Identifiant du trajet non validé sur l’API de disponibilité"
+        "text": "Le prénom et le téléphone sont enregistrés sans validation"
        },
        "help": {
-        "text": "Réutiliser la validation d’identifiant du trajet avant la requête et renvoyer une réponse 400 pour tout identifiant invalide."
+        "text": "Avant l’UPDATE, vérifier que les deux champs sont des chaînes de longueur bornée et que le téléphone respecte le format accepté."
        },
        "defaultConfiguration": {
         "level": "note"
@@ -597,13 +614,13 @@
        }
       },
       {
-       "id": "security/agent/script-leaflet-charg-depuis-un-cdn-sans-v-rificati",
-       "name": "security_agent_script-leaflet-charg-depuis-un-cdn-sans-v-rificati",
+       "id": "security/agent/un-commentaire-peut-tre-enregistr-pour-un-trajet-i",
+       "name": "security_agent_un-commentaire-peut-tre-enregistr-pour-un-trajet-i",
        "shortDescription": {
-        "text": "Script Leaflet chargé depuis un CDN sans vérification d’intégrité"
+        "text": "Un commentaire peut être enregistré pour un trajet inexistant avec des champs non validés"
        },
        "help": {
-        "text": "Ajouter une empreinte SRI correspondant exactement au fichier Leaflet épinglé et définir crossorigin=\"anonymous\", ou servir le fichier vérifié localement."
+        "text": "Exiger un identifiant entier positif et un trajet existant, puis vérifier que l’auteur et le texte sont des chaînes non vides de longueur bornée avant l’insertion."
        },
        "defaultConfiguration": {
         "level": "note"
@@ -636,127 +653,13 @@
        }
       },
       {
-       "id": "greenit/agent/image-d-accueil-de-3-mo-charg-e-chaque-ouverture-s",
-       "name": "greenit_agent_image-d-accueil-de-3-mo-charg-e-chaque-ouverture-s",
+       "id": "greenit/agent/la-banni-re-d-accueil-utilise-un-png-de-3-mo-toute",
+       "name": "greenit_agent_la-banni-re-d-accueil-utilise-un-png-de-3-mo-toute",
        "shortDescription": {
-        "text": "Image d’accueil de 3 Mo chargée à chaque ouverture sans variante adaptée"
+        "text": "La bannière d’accueil utilise un PNG de 3 Mo à toutes les largeurs d’écran"
        },
        "help": {
-        "text": "Encoder la photo en WebP ou AVIF sous 200 Ko et fournir plusieurs largeurs avec srcset et sizes pour adapter le téléchargement à l’écran."
-       },
-       "defaultConfiguration": {
-        "level": "warning"
-       },
-       "properties": {
-        "tags": [
-         "green-it",
-         "majeur"
-        ]
-       }
-      },
-      {
-       "id": "greenit/agent/leaflet-et-sa-couche-de-tuiles-sont-initialis-s-po",
-       "name": "greenit_agent_leaflet-et-sa-couche-de-tuiles-sont-initialis-s-po",
-       "shortDescription": {
-        "text": "Leaflet et sa couche de tuiles sont initialisés pour une carte masquée"
-       },
-       "help": {
-        "text": "Retirer la carte de fond masquée, l’initialisation Leaflet et les imports Leaflet de l’en-tête partagé. Conserver la carte intégrée à la fiche trajet."
-       },
-       "defaultConfiguration": {
-        "level": "warning"
-       },
-       "properties": {
-        "tags": [
-         "green-it",
-         "majeur"
-        ]
-       }
-      },
-      {
-       "id": "greenit/agent/le-nombre-de-places-est-redemand-toutes-les-deux-s",
-       "name": "greenit_agent_le-nombre-de-places-est-redemand-toutes-les-deux-s",
-       "shortDescription": {
-        "text": "Le nombre de places est redemandé toutes les deux secondes"
-       },
-       "help": {
-        "text": "Publier les changements de disponibilité via SSE après les modifications en base et mettre à jour l’affichage à réception d’un événement."
-       },
-       "defaultConfiguration": {
-        "level": "warning"
-       },
-       "properties": {
-        "tags": [
-         "green-it",
-         "majeur"
-        ]
-       }
-      },
-      {
-       "id": "greenit/agent/la-recherche-charge-tous-les-trajets-et-filtre-les",
-       "name": "greenit_agent_la-recherche-charge-tous-les-trajets-et-filtre-les",
-       "shortDescription": {
-        "text": "La recherche charge tous les trajets et filtre les résultats en mémoire"
-       },
-       "help": {
-        "text": "Projeter uniquement les colonnes utilisées, appliquer les filtres en SQL et paginer avec une taille maximale et un ordre stable, par date puis par identifiant."
-       },
-       "defaultConfiguration": {
-        "level": "warning"
-       },
-       "properties": {
-        "tags": [
-         "green-it",
-         "majeur"
-        ]
-       }
-      },
-      {
-       "id": "greenit/agent/un-g-ocodage-externe-s-quentiel-par-trajet-produit",
-       "name": "greenit_agent_un-g-ocodage-externe-s-quentiel-par-trajet-produit",
-       "shortDescription": {
-        "text": "Un géocodage externe séquentiel par trajet produit une position inutilisée"
-       },
-       "help": {
-        "text": "Supprimer l’appel et la fonction de géocodage puisque le rendu ne lit jamais position. Retirer également l’import et la dépendance axios, utilisés uniquement pour cet appel."
-       },
-       "defaultConfiguration": {
-        "level": "warning"
-       },
-       "properties": {
-        "tags": [
-         "green-it",
-         "majeur"
-        ]
-       }
-      },
-      {
-       "id": "greenit/agent/avatars-png-de-840-ko-1-mo-pour-un-affichage-de-48",
-       "name": "greenit_agent_avatars-png-de-840-ko-1-mo-pour-un-affichage-de-48",
-       "shortDescription": {
-        "text": "Avatars PNG de 840 Ko à 1 Mo pour un affichage de 48 pixels"
-       },
-       "help": {
-        "text": "Servir des miniatures WebP ou AVIF de 48 et 96 pixels via srcset, renseigner width et height et ajouter loading=\"lazy\" aux avatars hors écran."
-       },
-       "defaultConfiguration": {
-        "level": "warning"
-       },
-       "properties": {
-        "tags": [
-         "green-it",
-         "majeur"
-        ]
-       }
-      },
-      {
-       "id": "greenit/agent/la-fiche-charge-les-avatars-png-originaux-de-840-k",
-       "name": "greenit_agent_la-fiche-charge-les-avatars-png-originaux-de-840-k",
-       "shortDescription": {
-        "text": "La fiche charge les avatars PNG originaux de 840 Ko à 1 Mo"
-       },
-       "help": {
-        "text": "Définir la taille d’affichage de l’avatar et servir une version WebP ou AVIF redimensionnée, avec une variante haute densité."
+        "text": "Encoder la photo du campus en WebP ou AVIF à plusieurs largeurs et renseigner srcset et sizes pour que le navigateur télécharge la variante adaptée."
        },
        "defaultConfiguration": {
         "level": "warning"
@@ -775,83 +678,7 @@
         "text": "Librairie lourde ou superflue : moment"
        },
        "help": {
-        "text": "Réutiliser une instance d’Intl.DateTimeFormat avec formatToParts pour conserver le rendu existant, puis supprimer l’import et la dépendance Moment."
-       },
-       "defaultConfiguration": {
-        "level": "note"
-       },
-       "properties": {
-        "tags": [
-         "green-it",
-         "mineur"
-        ]
-       }
-      },
-      {
-       "id": "greenit/agent/la-fiche-r-cup-re-toutes-les-colonnes-de-tous-les",
-       "name": "greenit_agent_la-fiche-r-cup-re-toutes-les-colonnes-de-tous-les",
-       "shortDescription": {
-        "text": "La fiche récupère toutes les colonnes de tous les commentaires"
-       },
-       "help": {
-        "text": "Sélectionner uniquement auteur et texte, limiter la première page et charger les commentaires suivants par lots dans un ordre stable."
-       },
-       "defaultConfiguration": {
-        "level": "note"
-       },
-       "properties": {
-        "tags": [
-         "green-it",
-         "mineur"
-        ]
-       }
-      },
-      {
-       "id": "greenit/agent/express-ne-configure-aucune-compression-des-r-pons",
-       "name": "greenit_agent_express-ne-configure-aucune-compression-des-r-pons",
-       "shortDescription": {
-        "text": "Express ne configure aucune compression des réponses textuelles"
-       },
-       "help": {
-        "text": "Activer la compression des réponses HTML, CSS, JavaScript et JSON au serveur HTTP, en amont du service des fichiers statiques et des routes."
-       },
-       "defaultConfiguration": {
-        "level": "note"
-       },
-       "properties": {
-        "tags": [
-         "green-it",
-         "mineur"
-        ]
-       }
-      },
-      {
-       "id": "greenit/agent/les-sessions-sont-enregistr-es-m-me-en-l-absence-d",
-       "name": "greenit_agent_les-sessions-sont-enregistr-es-m-me-en-l-absence-d",
-       "shortDescription": {
-        "text": "Les sessions sont enregistrées même en l’absence de modification"
-       },
-       "help": {
-        "text": "Passer resave et saveUninitialized à false pour éviter de réenregistrer les sessions inchangées et de créer une session lors d’une consultation anonyme."
-       },
-       "defaultConfiguration": {
-        "level": "note"
-       },
-       "properties": {
-        "tags": [
-         "green-it",
-         "mineur"
-        ]
-       }
-      },
-      {
-       "id": "greenit/agent/feuille-font-awesome-compl-te-et-non-minifi-e-pour",
-       "name": "greenit_agent_feuille-font-awesome-compl-te-et-non-minifi-e-pour",
-       "shortDescription": {
-        "text": "Feuille Font Awesome complète et non minifiée pour deux icônes"
-       },
-       "help": {
-        "text": "Remplacer les deux icônes par des SVG locaux et supprimer la feuille Font Awesome externe."
+        "text": "Créer un formateur Intl.DateTimeFormat réutilisable hors de la boucle, reproduire le format d’affichage voulu et retirer Moment des dépendances."
        },
        "defaultConfiguration": {
         "level": "warning"
@@ -864,13 +691,279 @@
        }
       },
       {
-       "id": "greenit/agent/carte-openstreetmap-int-gr-e-charg-e-d-s-l-ouvertu",
-       "name": "greenit_agent_carte-openstreetmap-int-gr-e-charg-e-d-s-l-ouvertu",
+       "id": "greenit/agent/chaque-fiche-ouverte-interroge-le-serveur-et-sqlit",
+       "name": "greenit_agent_chaque-fiche-ouverte-interroge-le-serveur-et-sqlit",
        "shortDescription": {
-        "text": "Carte OpenStreetMap intégrée chargée dès l’ouverture de la fiche"
+        "text": "Chaque fiche ouverte interroge le serveur et SQLite toutes les deux secondes"
        },
        "help": {
-        "text": "Ajouter loading=\"lazy\" à l’iframe pour différer son chargement lorsqu’elle est hors écran, ou charger la carte à l’activation d’un bouton."
+        "text": "Conserver le nombre de places déjà rendu dans le HTML et transmettre les changements aux fiches ouvertes par événements serveur (SSE) lorsqu’une réservation modifie la disponibilité."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "majeur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/la-recherche-lit-tous-les-trajets-correspondants-a",
+       "name": "greenit_agent_la-recherche-lit-tous-les-trajets-correspondants-a",
+       "shortDescription": {
+        "text": "La recherche lit tous les trajets correspondants avant de filtrer en mémoire"
+       },
+       "help": {
+        "text": "Traduire les deux filtres du formulaire en prédicats SQL, sélectionner les colonnes affichées et paginer côté serveur avec un ordre stable sur la date et l’identifiant."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "majeur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/chaque-trajet-d-clenche-un-g-ocodage-s-quentiel-do",
+       "name": "greenit_agent_chaque-trajet-d-clenche-un-g-ocodage-s-quentiel-do",
+       "shortDescription": {
+        "text": "Chaque trajet déclenche un géocodage séquentiel dont le résultat est inutilisé"
+       },
+       "help": {
+        "text": "Supprimer le calcul de trajet.position et la fonction coordonnees. La vue index n’utilise pas cette valeur. Retirer également Axios de package.json une fois cet unique appel supprimé."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "majeur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/la-fiche-charge-et-rend-tous-les-commentaires-du-t",
+       "name": "greenit_agent_la-fiche-charge-et-rend-tous-les-commentaires-du-t",
+       "shortDescription": {
+        "text": "La fiche charge et rend tous les commentaires du trajet sans limite"
+       },
+       "help": {
+        "text": "Sélectionner uniquement les champs nécessaires et servir les commentaires par pages de taille bornée, avec l’identifiant comme curseur."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "mineur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/la-liste-charge-des-avatars-de-840-ko-1-mo-pour-un",
+       "name": "greenit_agent_la-liste-charge-des-avatars-de-840-ko-1-mo-pour-un",
+       "shortDescription": {
+        "text": "La liste charge des avatars de 840 Ko à 1 Mo pour un affichage de 48 × 48 px"
+       },
+       "help": {
+        "text": "Générer des vignettes WebP de 48 et 96 px, les proposer via srcset pour les densités 1x et 2x, et ajouter loading=\"lazy\" aux avatars hors écran."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "majeur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/font-awesome-charge-sa-feuille-compl-te-non-minifi",
+       "name": "greenit_agent_font-awesome-charge-sa-feuille-compl-te-non-minifi",
+       "shortDescription": {
+        "text": "Font Awesome charge sa feuille complète non minifiée pour deux icônes"
+       },
+       "help": {
+        "text": "Remplacer les pictogrammes voiture et utilisateur par deux SVG intégrés aux liens, puis supprimer la feuille all.css et le chargement de la police associée."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "majeur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/toutes-les-pages-chargent-leaflet-pour-initialiser",
+       "name": "greenit_agent_toutes-les-pages-chargent-leaflet-pour-initialiser",
+       "shortDescription": {
+        "text": "Toutes les pages chargent Leaflet pour initialiser une carte masquée"
+       },
+       "help": {
+        "text": "Retirer le script et la feuille de style Leaflet de l’en-tête, le conteneur carte-fond et son initialisation dans carte.js. La carte visible sur la fiche utilise une iframe indépendante."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "majeur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/la-fiche-trajet-sert-aussi-les-avatars-png-d-origi",
+       "name": "greenit_agent_la-fiche-trajet-sert-aussi-les-avatars-png-d-origi",
+       "shortDescription": {
+        "text": "La fiche trajet sert aussi les avatars PNG d’origine de 840 Ko à 1 Mo"
+       },
+       "help": {
+        "text": "Définir la taille d’affichage de l’avatar sur la fiche et servir des variantes WebP ou AVIF dimensionnées pour cet emplacement."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "majeur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/les-quatre-indicateurs-de-places-sont-r-crits-m-me",
+       "name": "greenit_agent_les-quatre-indicateurs-de-places-sont-r-crits-m-me",
+       "shortDescription": {
+        "text": "Les quatre indicateurs de places sont réécrits même quand la disponibilité est identique"
+       },
+       "help": {
+        "text": "Mémoriser les éléments et la disponibilité affichée, puis modifier uniquement les indicateurs qui changent d’état."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "mineur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/la-r-servation-recharge-toute-la-fiche-m-me-quand",
+       "name": "greenit_agent_la-r-servation-recharge-toute-la-fiche-m-me-quand",
+       "shortDescription": {
+        "text": "La réservation recharge toute la fiche, même quand le serveur répond en erreur HTTP"
+       },
+       "help": {
+        "text": "Vérifier le statut de la réponse, afficher l’erreur en cas d’échec et mettre à jour uniquement la disponibilité après une réservation réussie."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "mineur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/la-connexion-lit-toutes-les-colonnes-du-membre-et",
+       "name": "greenit_agent_la-connexion-lit-toutes-les-colonnes-du-membre-et",
+       "shortDescription": {
+        "text": "La connexion lit toutes les colonnes du membre et conserve la ligne entière en session"
+       },
+       "help": {
+        "text": "Sélectionner uniquement l’identifiant du membre et conserver cet identifiant en session pour les contrôles de connexion du lot."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "mineur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/les-ressources-statiques-sont-servies-sans-dur-e-d",
+       "name": "greenit_agent_les-ressources-statiques-sont-servies-sans-dur-e-d",
+       "shortDescription": {
+        "text": "Les ressources statiques sont servies sans durée de fraîcheur positive"
+       },
+       "help": {
+        "text": "Versionner les URL des images, du CSS et du JavaScript, puis définir un maxAge long pour ces fichiers afin d’éviter leur revalidation à chaque nouvelle consultation."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "mineur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/les-sessions-existantes-sont-r-enregistr-es-m-me-s",
+       "name": "greenit_agent_les-sessions-existantes-sont-r-enregistr-es-m-me-s",
+       "shortDescription": {
+        "text": "Les sessions existantes sont réenregistrées même sans modification"
+       },
+       "help": {
+        "text": "Configurer resave à false pour éviter les écritures de session lors des simples consultations."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "mineur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/une-session-est-cr-e-et-stock-e-d-s-la-premi-re-co",
+       "name": "greenit_agent_une-session-est-cr-e-et-stock-e-d-s-la-premi-re-co",
+       "shortDescription": {
+        "text": "Une session est créée et stockée dès la première consultation anonyme"
+       },
+       "help": {
+        "text": "Configurer saveUninitialized à false pour différer le stockage de la session et l’envoi du cookie jusqu’à la première écriture, ici lors de la connexion."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "mineur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/la-carte-openstreetmap-embarqu-e-se-charge-imm-dia",
+       "name": "greenit_agent_la-carte-openstreetmap-embarqu-e-se-charge-imm-dia",
+       "shortDescription": {
+        "text": "La carte OpenStreetMap embarquée se charge immédiatement à chaque ouverture de fiche"
+       },
+       "help": {
+        "text": "Afficher un bouton « Afficher la carte » et créer l’iframe lors de son activation pour réserver le chargement du document tiers et des tuiles aux visiteurs qui consultent la carte."
        },
        "defaultConfiguration": {
         "level": "note"
@@ -887,10 +980,36 @@
    },
    "results": [
     {
-     "ruleId": "accessibility/agent/contraste-insuffisant-des-d-tails-de-trajet-sur-fo",
+     "ruleId": "accessibility/agent/le-nombre-de-places-disponibles-est-indiqu-uniquem",
      "level": "warning",
      "message": {
-      "text": "Contraste insuffisant des détails de trajet sur fond blanc (2,38:1, RGAA 3.2)\nCorrection : Remplacer #a8a8a8 par #595959 pour obtenir 7,00:1 sur fond blanc."
+      "text": "Le nombre de places disponibles est indiqué uniquement par des pastilles colorées sans texte (RGAA 3.1)\nCorrection : Afficher « Places disponibles : <%= trajet.places %> sur 4 » à la place du libellé « Places : » et ajouter aria-hidden=\"true\" aux pastilles devenues décoratives."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "views/trajet.ejs"
+        },
+        "region": {
+         "startLine": 10
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "accessibility",
+      "severite": "majeur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "accessibility/agent/les-d-tails-du-trajet-ont-un-contraste-de-2-38-1-s",
+     "level": "warning",
+     "message": {
+      "text": "Les détails du trajet ont un contraste de 2,38:1 sur fond blanc (RGAA 3.2)\nCorrection : Remplacer #a8a8a8 par #666 pour obtenir un contraste de 5,74:1."
      },
      "locations": [
       {
@@ -916,7 +1035,7 @@
      "ruleId": "accessibility/contrast",
      "level": "warning",
      "message": {
-      "text": "Contraste insuffisant #fff sur #8bc34a (2.10:1 < 4.5:1) pour « .bouton »\nCorrection : Remplacer le blanc par #222 pour obtenir 7,58:1 sur le fond #8bc34a."
+      "text": "Contraste insuffisant #fff sur #8bc34a (2.10:1 < 4.5:1) pour « .bouton »\nCorrection : Conserver le texte blanc et remplacer le fond par #2e7d32 pour obtenir un contraste de 5,13:1."
      },
      "locations": [
       {
@@ -970,7 +1089,7 @@
      "ruleId": "accessibility/label",
      "level": "warning",
      "message": {
-      "text": "Champ <input> sans label associé\nCorrection : Ajouter id=\"ville\" au champ et insérer <label for=\"ville\">Ville de départ</label>."
+      "text": "Champ <input> sans label associé\nCorrection : Ajouter id=\"ville\" au champ et placer <label for=\"ville\">Ville de départ</label> avant celui-ci."
      },
      "locations": [
       {
@@ -997,7 +1116,7 @@
      "ruleId": "accessibility/label",
      "level": "warning",
      "message": {
-      "text": "Champ <select> sans label associé\nCorrection : Ajouter id=\"filtre\" au select et insérer <label for=\"filtre\">Filtrer les trajets</label>."
+      "text": "Champ <select> sans label associé\nCorrection : Ajouter id=\"filtre\" au select et le précéder de <label for=\"filtre\">Filtrer les trajets</label>."
      },
      "locations": [
       {
@@ -1021,10 +1140,10 @@
      }
     },
     {
-     "ruleId": "accessibility/agent/erreur-signal-e-uniquement-par-une-barre-rouge-rga",
+     "ruleId": "accessibility/agent/l-erreur-est-signal-e-par-une-barre-rouge-sans-mes",
      "level": "warning",
      "message": {
-      "text": "Erreur signalée uniquement par une barre rouge (RGAA 3.1)\nCorrection : Afficher dans le paragraphe un message textuel qui explique l’erreur et retirer la hauteur fixe de 4 px définie pour .message-erreur."
+      "text": "L’erreur est signalée par une barre rouge sans message texte (RGAA 3.1)\nCorrection : Indiquer la cause de l’erreur en texte dans le paragraphe .message-erreur et retirer sa hauteur fixe de 4px pour laisser le message s’afficher sur plusieurs lignes."
      },
      "locations": [
       {
@@ -1050,7 +1169,7 @@
      "ruleId": "accessibility/img-alt",
      "level": "warning",
      "message": {
-      "text": "Image sans attribut alt\nCorrection : Ajouter alt=\"\" à l’avatar, puisque le prénom du conducteur figure dans le texte adjacent."
+      "text": "Image sans attribut alt\nCorrection : Ajouter alt=\"\" à l’avatar décoratif, le prénom du conducteur étant déjà affiché dans la même fiche."
      },
      "locations": [
       {
@@ -1101,10 +1220,10 @@
      }
     },
     {
-     "ruleId": "accessibility/agent/lien-d-accueil-ic-ne-seule-sans-nom-accessible-rga",
+     "ruleId": "accessibility/agent/le-lien-de-navigation-vers-l-accueil-contient-seul",
      "level": "warning",
      "message": {
-      "text": "Lien d’accueil à icône seule sans nom accessible (RGAA 6.2)\nCorrection : Ajouter aria-label=\"Mon compte\" au lien et aria-hidden=\"true\" à l’icône."
+      "text": "Le lien de navigation vers l’accueil contient seulement une icône de voiture sans intitulé (RGAA 6.2)\nCorrection : Ajouter aria-label=\"Mon compte\" au lien et aria-hidden=\"true\" à son icône."
      },
      "locations": [
       {
@@ -1127,62 +1246,10 @@
      }
     },
     {
-     "ruleId": "accessibility/img-alt",
+     "ruleId": "accessibility/agent/le-cadre-de-la-carte-n-a-pas-de-titre-accessible-r",
      "level": "warning",
      "message": {
-      "text": "Image sans attribut alt\nCorrection : Ajouter un alt descriptif (alt=\"\" si purement décorative)."
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "views/trajet.ejs"
-        },
-        "region": {
-         "startLine": 4
-        }
-       }
-      }
-     ],
-     "properties": {
-      "axe": "accessibility",
-      "severite": "majeur",
-      "sources": [
-       "static"
-      ]
-     }
-    },
-    {
-     "ruleId": "accessibility/agent/disponibilit-des-places-indiqu-e-uniquement-par-la",
-     "level": "warning",
-     "message": {
-      "text": "Disponibilité des places indiquée uniquement par la couleur (RGAA 3.1)\nCorrection : Afficher le nombre de places libres en texte et ajouter un symbole distinct à chaque état, accompagné d’une légende visible."
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "views/trajet.ejs"
-        },
-        "region": {
-         "startLine": 10
-        }
-       }
-      }
-     ],
-     "properties": {
-      "axe": "accessibility",
-      "severite": "majeur",
-      "sources": [
-       "llm"
-      ]
-     }
-    },
-    {
-     "ruleId": "accessibility/agent/cadre-de-la-carte-sans-titre-rgaa-2-1",
-     "level": "warning",
-     "message": {
-      "text": "Cadre de la carte sans titre (RGAA 2.1)\nCorrection : Ajouter title=\"Carte du secteur du trajet\" à l’iframe."
+      "text": "Le cadre de la carte n’a pas de titre accessible (RGAA 2.1)\nCorrection : Ajouter title=\"Carte du secteur du trajet\" à l’iframe."
      },
      "locations": [
       {
@@ -1208,7 +1275,7 @@
      "ruleId": "accessibility/headings",
      "level": "note",
      "message": {
-      "text": "Hiérarchie de titres : saut de h1 à h3\nCorrection : Utiliser un h2 pour chaque intitulé de trajet."
+      "text": "Hiérarchie de titres : saut de h1 à h3\nCorrection : Ajouter un h2 « Trajets proposés » avant la liste pour regrouper les titres h3 des trajets."
      },
      "locations": [
       {
@@ -1232,10 +1299,36 @@
      }
     },
     {
-     "ruleId": "accessibility/agent/titre-de-page-identique-pour-l-accueil-et-la-fiche",
+     "ruleId": "accessibility/agent/les-liens-voir-sont-indiscernables-dans-la-liste-d",
+     "level": "note",
+     "message": {
+      "text": "Les liens « Voir » sont indiscernables dans la liste des liens\nCorrection : Donner à chaque lien un intitulé qui précise le trajet, par exemple « Voir le trajet de <%= t.depart %> à <%= t.arrivee %> »."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "views/index.ejs"
+        },
+        "region": {
+         "startLine": 29
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "accessibility",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "accessibility/agent/le-titre-covoit-campus-ne-distingue-pas-la-recherc",
      "level": "warning",
      "message": {
-      "text": "Titre de page identique pour l’accueil et la fiche trajet (RGAA 8.6)\nCorrection : Passer un titre au partial depuis chaque vue et l’afficher avec <%= titrePage %>, en incluant le départ et l’arrivée dans le titre de la fiche trajet."
+      "text": "Le titre « Covoit'Campus » ne distingue pas la recherche de la fiche trajet (RGAA 8.6)\nCorrection : Passer un titre au partial depuis chaque vue et l’afficher dans <title>, par exemple « Recherche de trajets – Covoit'Campus » pour l’accueil et « Départ → Arrivée – Covoit'Campus » avec les villes du trajet pour la fiche."
      },
      "locations": [
       {
@@ -1258,10 +1351,62 @@
      }
     },
     {
+     "ruleId": "accessibility/agent/l-action-r-server-est-annonc-e-comme-un-lien-alors",
+     "level": "note",
+     "message": {
+      "text": "L’action « Réserver » est annoncée comme un lien alors qu’elle déclenche une commande\nCorrection : Remplacer le lien par <button type=\"button\" class=\"bouton\" onclick=\"reserver(<%= trajet.id %>)\">Réserver</button>."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "views/trajet.ejs"
+        },
+        "region": {
+         "startLine": 14
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "accessibility",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "accessibility/agent/la-finalit-du-champ-votre-pr-nom-n-est-pas-d-clar",
+     "level": "note",
+     "message": {
+      "text": "La finalité du champ « Votre prénom » n’est pas déclarée pour le remplissage automatique (RGAA 11.13)\nCorrection : Ajouter autocomplete=\"given-name\" au champ auteur."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "views/trajet.ejs"
+        },
+        "region": {
+         "startLine": 28
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "accessibility",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
      "ruleId": "security/dotenv",
      "level": "error",
      "message": {
-      "text": "Fichier .env commité dans le dépôt\nCorrection : Retirer le fichier du dépôt (git rm --cached), l'ajouter au .gitignore et faire tourner les secrets."
+      "text": "Fichier .env commité dans le dépôt\nCorrection : Révoquer la clé auprès du fournisseur, injecter sa remplaçante au déploiement, retirer .env du suivi Git et l’ajouter à .gitignore."
      },
      "locations": [
       {
@@ -1279,6 +1424,7 @@
       "axe": "security",
       "severite": "critique",
       "sources": [
+       "llm",
        "static"
       ]
      }
@@ -1287,7 +1433,7 @@
      "ruleId": "security/deps",
      "level": "error",
      "message": {
-      "text": "Dépendance vulnérable : ejs 3.1.6 (2 vulnérabilité(s) connue(s), gravité max critical : CVE-2022-29078, CVE-2024-33883)\nCorrection : Installer une version maintenue qui inclut les correctifs de la 3.1.10 et vérifier que les options de rendu restent contrôlées par le serveur. [Correctifs EJS jusqu’à la 3.1.10](https://github.com/mde/ejs/compare/v3.1.6...v3.1.10)"
+      "text": "Dépendance vulnérable : ejs 3.1.6 (2 vulnérabilité(s) connue(s), gravité max critical : CVE-2022-29078, CVE-2024-33883)\nCorrection : Mettre EJS à niveau vers une version maintenue intégrant les correctifs de la branche 3.1.10 ou ultérieure et vérifier le rendu des deux vues."
      },
      "locations": [
       {
@@ -1314,7 +1460,7 @@
      "ruleId": "security/sqli",
      "level": "error",
      "message": {
-      "text": "Injection SQL : requête construite par concaténation / f-string\nCorrection : Valider que ville est une chaîne de longueur bornée, utiliser WHERE t.depart LIKE ? et lier le motif %ville% comme paramètre SQLite."
+      "text": "Injection SQL : requête construite par concaténation / f-string\nCorrection : Valider que ville est une chaîne de longueur bornée, écrire WHERE t.depart LIKE ? et transmettre ['%' + ville + '%'] comme paramètres de db.all."
      },
      "locations": [
       {
@@ -1341,7 +1487,7 @@
      "ruleId": "security/eval",
      "level": "error",
      "message": {
-      "text": "Utilisation de eval()\nCorrection : Supprimer eval, remplacer les expressions du formulaire par des identifiants de filtre et associer chaque identifiant autorisé à un prédicat défini côté serveur. Rejeter les identifiants inconnus."
+      "text": "Utilisation de eval()\nCorrection : Supprimer eval. Faire envoyer au formulaire des identifiants de filtre, les associer côté serveur à des prédicats prédéfinis et rejeter tout identifiant inconnu."
      },
      "locations": [
       {
@@ -1365,10 +1511,10 @@
      }
     },
     {
-     "ruleId": "security/agent/la-publication-statique-de-la-racine-expose-la-bas",
+     "ruleId": "security/agent/le-serveur-statique-expose-le-code-source-et-la-ba",
      "level": "error",
      "message": {
-      "text": "La publication statique de la racine expose la base SQLite après sa création\nCorrection : Monter express.static sur le seul dossier public sous /public et stocker la base SQLite hors de tout répertoire servi."
+      "text": "Le serveur statique expose le code source et la base contenant les comptes\nCorrection : Remplacer express.static(__dirname) par un montage de /public limité au répertoire public. Stocker covoit.db hors de toute racine servie par HTTP."
      },
      "locations": [
       {
@@ -1391,10 +1537,10 @@
      }
     },
     {
-     "ruleId": "security/agent/secret-de-session-et-cl-de-g-ocodage-versionn-s-da",
-     "level": "warning",
+     "ruleId": "security/agent/secret-de-signature-des-sessions-divulgu-dans-le-d",
+     "level": "error",
      "message": {
-      "text": "Secret de session et clé de géocodage versionnés dans .env\nCorrection : Renouveler les deux valeurs, invalider les sessions existantes, retirer .env du suivi Git, l’ajouter à .gitignore et injecter les nouvelles valeurs depuis un gestionnaire de secrets."
+      "text": "Secret de signature des sessions divulgué dans le dépôt\nCorrection : Remplacer le secret par une valeur issue d’au moins 32 octets aléatoires, la fournir hors du dépôt et invalider les sessions existantes."
      },
      "locations": [
       {
@@ -1410,7 +1556,7 @@
      ],
      "properties": {
       "axe": "security",
-      "severite": "majeur",
+      "severite": "critique",
       "sources": [
        "llm"
       ]
@@ -1420,7 +1566,7 @@
      "ruleId": "security/deps",
      "level": "warning",
      "message": {
-      "text": "Dépendance vulnérable : axios 0.27.2 (24 vulnérabilité(s) connue(s), gravité max high : CVE-2023-45857, CVE-2025-27152, CVE-2025-62718, CVE-2026-101902)\nCorrection : Migrer vers une version maintenue et corrigée d’Axios, puis vérifier les dépendances résolues. [Avis Axios](https://github.com/axios/axios/security/advisories/GHSA-jr5f-v2jv-69x6)"
+      "text": "Dépendance vulnérable : axios 0.27.2 (24 vulnérabilité(s) connue(s), gravité max high : CVE-2023-45857, CVE-2025-27152, CVE-2025-62718, CVE-2026-101902)\nCorrection : Mettre Axios à niveau vers une version maintenue intégrant le correctif des URL absolues et vérifier l’appel au service de géocodage."
      },
      "locations": [
       {
@@ -1447,7 +1593,7 @@
      "ruleId": "security/deps",
      "level": "warning",
      "message": {
-      "text": "Dépendance vulnérable : express 4.17.1 (2 vulnérabilité(s) connue(s), gravité max moderate : CVE-2024-29041, CVE-2024-43796)\nCorrection : Mettre à jour vers une version maintenue d’Express intégrant les correctifs de sécurité et tester les redirections. [Avis Express](https://github.com/expressjs/express/security/advisories/GHSA-rv95-896h-c2vc)"
+      "text": "Dépendance vulnérable : express 4.17.1 (2 vulnérabilité(s) connue(s), gravité max moderate : CVE-2024-29041, CVE-2024-43796)\nCorrection : Mettre Express à niveau vers une version maintenue intégrant les correctifs de la branche 4.20.0 ou ultérieure et vérifier les redirections."
      },
      "locations": [
       {
@@ -1471,36 +1617,10 @@
      }
     },
     {
-     "ruleId": "security/agent/express-session-1-17-0-impose-une-version-vuln-rab",
-     "level": "note",
-     "message": {
-      "text": "Express-session 1.17.0 impose une version vulnérable de cookie\nCorrection : Mettre à jour express-session vers une version maintenue et vérifier que cookie est résolu en version 0.7.2 ou ultérieure. [Historique express-session](https://github.com/expressjs/session/blob/master/HISTORY.md)"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "package.json"
-        },
-        "region": {
-         "startLine": 14
-        }
-       }
-      }
-     ],
-     "properties": {
-      "axe": "security",
-      "severite": "mineur",
-      "sources": [
-       "llm"
-      ]
-     }
-    },
-    {
      "ruleId": "security/deps",
      "level": "warning",
      "message": {
-      "text": "Dépendance vulnérable : moment 2.29.3 (2 vulnérabilité(s) connue(s), gravité max high : CVE-2022-31129, CVE-2026-17495)\nCorrection : Installer une version intégrant le correctif de la 2.29.4 et borner la longueur des dates textuelles avant leur analyse. [Avis Moment](https://github.com/advisories/GHSA-wc69-rhjr-hc9g)"
+      "text": "Dépendance vulnérable : moment 2.29.3 (2 vulnérabilité(s) connue(s), gravité max high : CVE-2022-31129, CVE-2026-17495)\nCorrection : Mettre Moment à niveau vers une version intégrant le correctif publié en 2.29.4 et vérifier le formatage des dates de trajet."
      },
      "locations": [
       {
@@ -1527,7 +1647,7 @@
      "ruleId": "security/deps",
      "level": "warning",
      "message": {
-      "text": "Dépendance vulnérable : sqlite3 5.0.2 (2 vulnérabilité(s) connue(s), gravité max high : CVE-2022-21227, CVE-2022-43441)\nCorrection : Installer une version corrigée de sqlite3 et vérifier le type des entrées avant leur liaison aux requêtes. [Avis CVE-2022-21227](https://github.com/advisories/GHSA-9qrh-qjmc-5w2p)"
+      "text": "Dépendance vulnérable : sqlite3 5.0.2 (2 vulnérabilité(s) connue(s), gravité max high : CVE-2022-21227, CVE-2022-43441)\nCorrection : Mettre à niveau le paquet Node.js sqlite3 vers une version corrigée pour les deux avis, puis vérifier l’ouverture de la base existante et les requêtes paramétrées."
      },
      "locations": [
       {
@@ -1554,7 +1674,7 @@
      "ruleId": "security/agent/mots-de-passe-hach-s-avec-sha-1-sans-sel",
      "level": "error",
      "message": {
-      "text": "Mots de passe hachés avec SHA-1 sans sel\nCorrection : Rechercher le membre par e-mail, vérifier le mot de passe avec Argon2id et remplacer chaque ancien hash SHA-1 après une connexion réussie. Utiliser Argon2id pour tous les nouveaux mots de passe."
+      "text": "Mots de passe hachés avec SHA-1 sans sel\nCorrection : Utiliser Argon2id avec un sel individuel. Charger le compte par courriel, vérifier le mot de passe avec la bibliothèque de hachage et migrer les anciennes empreintes à la connexion ou à la réinitialisation."
      },
      "locations": [
       {
@@ -1577,10 +1697,10 @@
      }
     },
     {
-     "ruleId": "security/agent/tentatives-de-connexion-sans-limitation-dans-l-app",
+     "ruleId": "security/agent/l-identifiant-de-session-est-conserv-apr-s-authent",
      "level": "warning",
      "message": {
-      "text": "Tentatives de connexion sans limitation dans l’application\nCorrection : Limiter les tentatives par compte et par adresse IP avant le calcul du hachage, avec des délais progressifs et une expiration des compteurs."
+      "text": "L’identifiant de session est conservé après authentification\nCorrection : Après vérification du mot de passe, appeler req.session.regenerate puis enregistrer l’identifiant du membre dans la nouvelle session avant la redirection."
      },
      "locations": [
       {
@@ -1589,7 +1709,7 @@
          "uri": "routes/compte.js"
         },
         "region": {
-         "startLine": 11
+         "startLine": 16
         }
        }
       }
@@ -1603,10 +1723,10 @@
      }
     },
     {
-     "ruleId": "security/agent/jeton-de-r-initialisation-g-n-r-avec-math-random-e",
-     "level": "warning",
+     "ruleId": "security/agent/jeton-de-r-initialisation-court-g-n-r-avec-math-ra",
+     "level": "error",
      "message": {
-      "text": "Jeton de réinitialisation généré avec Math.random et stocké en clair\nCorrection : Générer le jeton avec crypto.randomBytes(32), stocker uniquement son empreinte cryptographique avec une expiration courte et le rendre à usage unique."
+      "text": "Jeton de réinitialisation court généré avec Math.random\nCorrection : Générer le jeton avec crypto.randomBytes(32), en conserver uniquement une empreinte et lui imposer une échéance et un usage unique."
      },
      "locations": [
       {
@@ -1622,43 +1742,17 @@
      ],
      "properties": {
       "axe": "security",
-      "severite": "majeur",
+      "severite": "critique",
       "sources": [
        "llm"
       ]
      }
     },
     {
-     "ruleId": "security/agent/modification-de-profil-par-post-sans-protection-cs",
+     "ruleId": "security/agent/un-membre-connect-peut-modifier-le-profil-d-un-aut",
      "level": "warning",
      "message": {
-      "text": "Modification de profil par POST sans protection CSRF explicite\nCorrection : Exiger un jeton CSRF lié à la session pour cette route et le vérifier avant toute modification. Définir aussi un attribut SameSite adapté sur le cookie."
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "routes/compte.js"
-        },
-        "region": {
-         "startLine": 27
-        }
-       }
-      }
-     ],
-     "properties": {
-      "axe": "security",
-      "severite": "majeur",
-      "sources": [
-       "llm"
-      ]
-     }
-    },
-    {
-     "ruleId": "security/agent/idor-permettant-un-membre-connect-de-modifier-le-p",
-     "level": "warning",
-     "message": {
-      "text": "IDOR permettant à un membre connecté de modifier le profil d’un autre membre\nCorrection : Utiliser l’identifiant du membre issu de la session pour la mise à jour et supprimer l’identifiant de la route, ou rejeter toute discordance avant la requête SQL."
+      "text": "Un membre connecté peut modifier le profil d’un autre membre\nCorrection : Utiliser req.session.membre.id comme cible de la mise à jour. Si la route conserve le paramètre :id, refuser toute discordance avec l’identité authentifiée."
      },
      "locations": [
       {
@@ -1681,10 +1775,10 @@
      }
     },
     {
-     "ruleId": "security/agent/secret-de-signature-de-session-pr-visible-cod-en-d",
+     "ruleId": "security/agent/le-serveur-utilise-un-secret-de-session-cod-en-dur",
      "level": "warning",
      "message": {
-      "text": "Secret de signature de session prévisible codé en dur comme valeur de secours\nCorrection : Supprimer la valeur de secours, exiger un secret généré avec au moins 32 octets aléatoires et interrompre le démarrage si le secret est absent."
+      "text": "Le serveur utilise un secret de session codé en dur si la configuration manque\nCorrection : Supprimer la valeur de repli et interrompre le démarrage si SESSION_SECRET est absent ou vide."
      },
      "locations": [
       {
@@ -1707,10 +1801,36 @@
      }
     },
     {
-     "ruleId": "security/agent/cookie-de-session-accessible-javascript-et-transmi",
+     "ruleId": "security/agent/les-visites-anonymes-cr-ent-des-sessions-dans-le-s",
+     "level": "note",
+     "message": {
+      "text": "Les visites anonymes créent des sessions dans le stockage mémoire du serveur\nCorrection : Configurer saveUninitialized à false et utiliser en production un stockage de sessions avec expiration et capacité bornée."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server.js"
+        },
+        "region": {
+         "startLine": 16
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/agent/cookie-de-session-lisible-par-javascript-et-transm",
      "level": "warning",
      "message": {
-      "text": "Cookie de session accessible à JavaScript et transmissible sur HTTP\nCorrection : En production, imposer HTTPS et définir secure: true et httpOnly: true. En cas de terminaison TLS par un proxy, configurer trust proxy pour ce proxy de confiance."
+      "text": "Cookie de session lisible par JavaScript et transmissible en HTTP\nCorrection : Activer httpOnly et secure en production et servir l’application en HTTPS. Si un proxy termine TLS, configurer Express pour reconnaître ce proxy."
      },
      "locations": [
       {
@@ -1734,9 +1854,9 @@
     },
     {
      "ruleId": "security/agent/xss-stock-e-dans-le-texte-des-commentaires",
-     "level": "warning",
+     "level": "error",
      "message": {
-      "text": "XSS stockée dans le texte des commentaires\nCorrection : Remplacer le rendu brut <%- c.texte %> par le rendu échappé <%= c.texte %>, ce qui protège aussi l’affichage des commentaires déjà enregistrés."
+      "text": "XSS stockée dans le texte des commentaires\nCorrection : Remplacer <%- c.texte %> par <%= c.texte %> pour échapper aussi les commentaires déjà enregistrés."
      },
      "locations": [
       {
@@ -1752,17 +1872,17 @@
      ],
      "properties": {
       "axe": "security",
-      "severite": "majeur",
+      "severite": "critique",
       "sources": [
        "llm"
       ]
      }
     },
     {
-     "ruleId": "security/agent/e-mail-et-mot-de-passe-utilis-s-sans-validation-c",
+     "ruleId": "security/agent/les-identifiants-de-connexion-sont-utilis-s-sans-v",
      "level": "note",
      "message": {
-      "text": "E-mail et mot de passe utilisés sans validation côté serveur\nCorrection : Exiger des chaînes de longueur bornée, valider le format de l’e-mail et rejeter par une réponse 400 les valeurs absentes, les tableaux et les objets avant le hachage et la requête."
+      "text": "Les identifiants de connexion sont utilisés sans validation serveur\nCorrection : Avant le hachage, exiger un courriel de format et de longueur valides ainsi qu’un mot de passe de type chaîne et de longueur bornée. Renvoyer 400 pour une entrée mal formée."
      },
      "locations": [
       {
@@ -1785,10 +1905,36 @@
      }
     },
     {
-     "ruleId": "security/agent/publication-de-commentaires-sans-validation-de-l-i",
+     "ruleId": "security/agent/le-pr-nom-et-le-t-l-phone-sont-enregistr-s-sans-va",
      "level": "note",
      "message": {
-      "text": "Publication de commentaires sans validation de l’identifiant, de l’auteur ni du texte\nCorrection : Exiger un identifiant décimal entier positif, confirmer l’existence du trajet et valider que l’auteur et le texte sont des chaînes non vides de longueur bornée avant l’insertion."
+      "text": "Le prénom et le téléphone sont enregistrés sans validation\nCorrection : Avant l’UPDATE, vérifier que les deux champs sont des chaînes de longueur bornée et que le téléphone respecte le format accepté."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "routes/compte.js"
+        },
+        "region": {
+         "startLine": 30
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/agent/un-commentaire-peut-tre-enregistr-pour-un-trajet-i",
+     "level": "note",
+     "message": {
+      "text": "Un commentaire peut être enregistré pour un trajet inexistant avec des champs non validés\nCorrection : Exiger un identifiant entier positif et un trajet existant, puis vérifier que l’auteur et le texte sont des chaînes non vides de longueur bornée avant l’insertion."
      },
      "locations": [
       {
@@ -1798,58 +1944,6 @@
         },
         "region": {
          "startLine": 46
-        }
-       }
-      }
-     ],
-     "properties": {
-      "axe": "security",
-      "severite": "mineur",
-      "sources": [
-       "llm"
-      ]
-     }
-    },
-    {
-     "ruleId": "security/agent/identifiant-du-trajet-non-valid-sur-l-api-de-dispo",
-     "level": "note",
-     "message": {
-      "text": "Identifiant du trajet non validé sur l’API de disponibilité\nCorrection : Réutiliser la validation d’identifiant du trajet avant la requête et renvoyer une réponse 400 pour tout identifiant invalide."
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "routes/trajets.js"
-        },
-        "region": {
-         "startLine": 52
-        }
-       }
-      }
-     ],
-     "properties": {
-      "axe": "security",
-      "severite": "mineur",
-      "sources": [
-       "llm"
-      ]
-     }
-    },
-    {
-     "ruleId": "security/agent/script-leaflet-charg-depuis-un-cdn-sans-v-rificati",
-     "level": "note",
-     "message": {
-      "text": "Script Leaflet chargé depuis un CDN sans vérification d’intégrité\nCorrection : Ajouter une empreinte SRI correspondant exactement au fichier Leaflet épinglé et définir crossorigin=\"anonymous\", ou servir le fichier vérifié localement."
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "views/partials/entete.ejs"
-        },
-        "region": {
-         "startLine": 10
         }
        }
       }
@@ -1886,10 +1980,10 @@
      }
     },
     {
-     "ruleId": "greenit/agent/image-d-accueil-de-3-mo-charg-e-chaque-ouverture-s",
+     "ruleId": "greenit/agent/la-banni-re-d-accueil-utilise-un-png-de-3-mo-toute",
      "level": "warning",
      "message": {
-      "text": "Image d’accueil de 3 Mo chargée à chaque ouverture sans variante adaptée\nCorrection : Encoder la photo en WebP ou AVIF sous 200 Ko et fournir plusieurs largeurs avec srcset et sizes pour adapter le téléchargement à l’écran."
+      "text": "La bannière d’accueil utilise un PNG de 3 Mo à toutes les largeurs d’écran\nCorrection : Encoder la photo du campus en WebP ou AVIF à plusieurs largeurs et renseigner srcset et sizes pour que le navigateur télécharge la variante adaptée."
      },
      "locations": [
       {
@@ -1908,6 +2002,33 @@
       "severite": "majeur",
       "sources": [
        "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/heavy-lib",
+     "level": "warning",
+     "message": {
+      "text": "Librairie lourde ou superflue : moment\nCorrection : Créer un formateur Intl.DateTimeFormat réutilisable hors de la boucle, reproduire le format d’affichage voulu et retirer Moment des dépendances."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "package.json"
+        },
+        "region": {
+         "startLine": 15
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "majeur",
+      "sources": [
+       "llm",
+       "static"
       ]
      }
     },
@@ -1981,36 +2102,10 @@
      }
     },
     {
-     "ruleId": "greenit/agent/leaflet-et-sa-couche-de-tuiles-sont-initialis-s-po",
+     "ruleId": "greenit/agent/chaque-fiche-ouverte-interroge-le-serveur-et-sqlit",
      "level": "warning",
      "message": {
-      "text": "Leaflet et sa couche de tuiles sont initialisés pour une carte masquée\nCorrection : Retirer la carte de fond masquée, l’initialisation Leaflet et les imports Leaflet de l’en-tête partagé. Conserver la carte intégrée à la fiche trajet."
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "public/js/carte.js"
-        },
-        "region": {
-         "startLine": 2
-        }
-       }
-      }
-     ],
-     "properties": {
-      "axe": "greenit",
-      "severite": "majeur",
-      "sources": [
-       "llm"
-      ]
-     }
-    },
-    {
-     "ruleId": "greenit/agent/le-nombre-de-places-est-redemand-toutes-les-deux-s",
-     "level": "warning",
-     "message": {
-      "text": "Le nombre de places est redemandé toutes les deux secondes\nCorrection : Publier les changements de disponibilité via SSE après les modifications en base et mettre à jour l’affichage à réception d’un événement."
+      "text": "Chaque fiche ouverte interroge le serveur et SQLite toutes les deux secondes\nCorrection : Conserver le nombre de places déjà rendu dans le HTML et transmettre les changements aux fiches ouvertes par événements serveur (SSE) lorsqu’une réservation modifie la disponibilité."
      },
      "locations": [
       {
@@ -2033,10 +2128,10 @@
      }
     },
     {
-     "ruleId": "greenit/agent/la-recherche-charge-tous-les-trajets-et-filtre-les",
+     "ruleId": "greenit/agent/la-recherche-lit-tous-les-trajets-correspondants-a",
      "level": "warning",
      "message": {
-      "text": "La recherche charge tous les trajets et filtre les résultats en mémoire\nCorrection : Projeter uniquement les colonnes utilisées, appliquer les filtres en SQL et paginer avec une taille maximale et un ordre stable, par date puis par identifiant."
+      "text": "La recherche lit tous les trajets correspondants avant de filtrer en mémoire\nCorrection : Traduire les deux filtres du formulaire en prédicats SQL, sélectionner les colonnes affichées et paginer côté serveur avec un ordre stable sur la date et l’identifiant."
      },
      "locations": [
       {
@@ -2059,10 +2154,10 @@
      }
     },
     {
-     "ruleId": "greenit/agent/un-g-ocodage-externe-s-quentiel-par-trajet-produit",
+     "ruleId": "greenit/agent/chaque-trajet-d-clenche-un-g-ocodage-s-quentiel-do",
      "level": "warning",
      "message": {
-      "text": "Un géocodage externe séquentiel par trajet produit une position inutilisée\nCorrection : Supprimer l’appel et la fonction de géocodage puisque le rendu ne lit jamais position. Retirer également l’import et la dépendance axios, utilisés uniquement pour cet appel."
+      "text": "Chaque trajet déclenche un géocodage séquentiel dont le résultat est inutilisé\nCorrection : Supprimer le calcul de trajet.position et la fonction coordonnees. La vue index n’utilise pas cette valeur. Retirer également Axios de package.json une fois cet unique appel supprimé."
      },
      "locations": [
       {
@@ -2085,89 +2180,10 @@
      }
     },
     {
-     "ruleId": "greenit/agent/avatars-png-de-840-ko-1-mo-pour-un-affichage-de-48",
-     "level": "warning",
-     "message": {
-      "text": "Avatars PNG de 840 Ko à 1 Mo pour un affichage de 48 pixels\nCorrection : Servir des miniatures WebP ou AVIF de 48 et 96 pixels via srcset, renseigner width et height et ajouter loading=\"lazy\" aux avatars hors écran."
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "views/index.ejs"
-        },
-        "region": {
-         "startLine": 25
-        }
-       }
-      }
-     ],
-     "properties": {
-      "axe": "greenit",
-      "severite": "majeur",
-      "sources": [
-       "llm"
-      ]
-     }
-    },
-    {
-     "ruleId": "greenit/agent/la-fiche-charge-les-avatars-png-originaux-de-840-k",
-     "level": "warning",
-     "message": {
-      "text": "La fiche charge les avatars PNG originaux de 840 Ko à 1 Mo\nCorrection : Définir la taille d’affichage de l’avatar et servir une version WebP ou AVIF redimensionnée, avec une variante haute densité."
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "views/trajet.ejs"
-        },
-        "region": {
-         "startLine": 4
-        }
-       }
-      }
-     ],
-     "properties": {
-      "axe": "greenit",
-      "severite": "majeur",
-      "sources": [
-       "llm"
-      ]
-     }
-    },
-    {
-     "ruleId": "greenit/heavy-lib",
+     "ruleId": "greenit/agent/la-fiche-charge-et-rend-tous-les-commentaires-du-t",
      "level": "note",
      "message": {
-      "text": "Librairie lourde ou superflue : moment\nCorrection : Réutiliser une instance d’Intl.DateTimeFormat avec formatToParts pour conserver le rendu existant, puis supprimer l’import et la dépendance Moment."
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "package.json"
-        },
-        "region": {
-         "startLine": 15
-        }
-       }
-      }
-     ],
-     "properties": {
-      "axe": "greenit",
-      "severite": "mineur",
-      "sources": [
-       "llm",
-       "static"
-      ]
-     }
-    },
-    {
-     "ruleId": "greenit/agent/la-fiche-r-cup-re-toutes-les-colonnes-de-tous-les",
-     "level": "note",
-     "message": {
-      "text": "La fiche récupère toutes les colonnes de tous les commentaires\nCorrection : Sélectionner uniquement auteur et texte, limiter la première page et charger les commentaires suivants par lots dans un ordre stable."
+      "text": "La fiche charge et rend tous les commentaires du trajet sans limite\nCorrection : Sélectionner uniquement les champs nécessaires et servir les commentaires par pages de taille bornée, avec l’identifiant comme curseur."
      },
      "locations": [
       {
@@ -2190,62 +2206,36 @@
      }
     },
     {
-     "ruleId": "greenit/agent/express-ne-configure-aucune-compression-des-r-pons",
-     "level": "note",
-     "message": {
-      "text": "Express ne configure aucune compression des réponses textuelles\nCorrection : Activer la compression des réponses HTML, CSS, JavaScript et JSON au serveur HTTP, en amont du service des fichiers statiques et des routes."
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "server.js"
-        },
-        "region": {
-         "startLine": 12
-        }
-       }
-      }
-     ],
-     "properties": {
-      "axe": "greenit",
-      "severite": "mineur",
-      "sources": [
-       "llm"
-      ]
-     }
-    },
-    {
-     "ruleId": "greenit/agent/les-sessions-sont-enregistr-es-m-me-en-l-absence-d",
-     "level": "note",
-     "message": {
-      "text": "Les sessions sont enregistrées même en l’absence de modification\nCorrection : Passer resave et saveUninitialized à false pour éviter de réenregistrer les sessions inchangées et de créer une session lors d’une consultation anonyme."
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "server.js"
-        },
-        "region": {
-         "startLine": 15
-        }
-       }
-      }
-     ],
-     "properties": {
-      "axe": "greenit",
-      "severite": "mineur",
-      "sources": [
-       "llm"
-      ]
-     }
-    },
-    {
-     "ruleId": "greenit/agent/feuille-font-awesome-compl-te-et-non-minifi-e-pour",
+     "ruleId": "greenit/agent/la-liste-charge-des-avatars-de-840-ko-1-mo-pour-un",
      "level": "warning",
      "message": {
-      "text": "Feuille Font Awesome complète et non minifiée pour deux icônes\nCorrection : Remplacer les deux icônes par des SVG locaux et supprimer la feuille Font Awesome externe."
+      "text": "La liste charge des avatars de 840 Ko à 1 Mo pour un affichage de 48 × 48 px\nCorrection : Générer des vignettes WebP de 48 et 96 px, les proposer via srcset pour les densités 1x et 2x, et ajouter loading=\"lazy\" aux avatars hors écran."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "views/index.ejs"
+        },
+        "region": {
+         "startLine": 25
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "majeur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/font-awesome-charge-sa-feuille-compl-te-non-minifi",
+     "level": "warning",
+     "message": {
+      "text": "Font Awesome charge sa feuille complète non minifiée pour deux icônes\nCorrection : Remplacer les pictogrammes voiture et utilisateur par deux SVG intégrés aux liens, puis supprimer la feuille all.css et le chargement de la police associée."
      },
      "locations": [
       {
@@ -2268,10 +2258,218 @@
      }
     },
     {
-     "ruleId": "greenit/agent/carte-openstreetmap-int-gr-e-charg-e-d-s-l-ouvertu",
+     "ruleId": "greenit/agent/toutes-les-pages-chargent-leaflet-pour-initialiser",
+     "level": "warning",
+     "message": {
+      "text": "Toutes les pages chargent Leaflet pour initialiser une carte masquée\nCorrection : Retirer le script et la feuille de style Leaflet de l’en-tête, le conteneur carte-fond et son initialisation dans carte.js. La carte visible sur la fiche utilise une iframe indépendante."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "views/partials/entete.ejs"
+        },
+        "region": {
+         "startLine": 10
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "majeur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/la-fiche-trajet-sert-aussi-les-avatars-png-d-origi",
+     "level": "warning",
+     "message": {
+      "text": "La fiche trajet sert aussi les avatars PNG d’origine de 840 Ko à 1 Mo\nCorrection : Définir la taille d’affichage de l’avatar sur la fiche et servir des variantes WebP ou AVIF dimensionnées pour cet emplacement."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "views/trajet.ejs"
+        },
+        "region": {
+         "startLine": 4
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "majeur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/les-quatre-indicateurs-de-places-sont-r-crits-m-me",
      "level": "note",
      "message": {
-      "text": "Carte OpenStreetMap intégrée chargée dès l’ouverture de la fiche\nCorrection : Ajouter loading=\"lazy\" à l’iframe pour différer son chargement lorsqu’elle est hors écran, ou charger la carte à l’activation d’un bouton."
+      "text": "Les quatre indicateurs de places sont réécrits même quand la disponibilité est identique\nCorrection : Mémoriser les éléments et la disponibilité affichée, puis modifier uniquement les indicateurs qui changent d’état."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "public/js/carte.js"
+        },
+        "region": {
+         "startLine": 12
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/la-r-servation-recharge-toute-la-fiche-m-me-quand",
+     "level": "note",
+     "message": {
+      "text": "La réservation recharge toute la fiche, même quand le serveur répond en erreur HTTP\nCorrection : Vérifier le statut de la réponse, afficher l’erreur en cas d’échec et mettre à jour uniquement la disponibilité après une réservation réussie."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "public/js/carte.js"
+        },
+        "region": {
+         "startLine": 18
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/la-connexion-lit-toutes-les-colonnes-du-membre-et",
+     "level": "note",
+     "message": {
+      "text": "La connexion lit toutes les colonnes du membre et conserve la ligne entière en session\nCorrection : Sélectionner uniquement l’identifiant du membre et conserver cet identifiant en session pour les contrôles de connexion du lot."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "routes/compte.js"
+        },
+        "region": {
+         "startLine": 12
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/les-ressources-statiques-sont-servies-sans-dur-e-d",
+     "level": "note",
+     "message": {
+      "text": "Les ressources statiques sont servies sans durée de fraîcheur positive\nCorrection : Versionner les URL des images, du CSS et du JavaScript, puis définir un maxAge long pour ces fichiers afin d’éviter leur revalidation à chaque nouvelle consultation."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server.js"
+        },
+        "region": {
+         "startLine": 12
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/les-sessions-existantes-sont-r-enregistr-es-m-me-s",
+     "level": "note",
+     "message": {
+      "text": "Les sessions existantes sont réenregistrées même sans modification\nCorrection : Configurer resave à false pour éviter les écritures de session lors des simples consultations."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server.js"
+        },
+        "region": {
+         "startLine": 15
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/une-session-est-cr-e-et-stock-e-d-s-la-premi-re-co",
+     "level": "note",
+     "message": {
+      "text": "Une session est créée et stockée dès la première consultation anonyme\nCorrection : Configurer saveUninitialized à false pour différer le stockage de la session et l’envoi du cookie jusqu’à la première écriture, ici lors de la connexion."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "server.js"
+        },
+        "region": {
+         "startLine": 16
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/la-carte-openstreetmap-embarqu-e-se-charge-imm-dia",
+     "level": "note",
+     "message": {
+      "text": "La carte OpenStreetMap embarquée se charge immédiatement à chaque ouverture de fiche\nCorrection : Afficher un bouton « Afficher la carte » et créer l’iframe lors de son activation pour réserver le chargement du document tiers et des tuiles aux visiteurs qui consultent la carte."
      },
      "locations": [
       {
@@ -2296,8 +2494,8 @@
    ],
    "properties": {
     "cible": "https://github.com/RoxaneGall/audit-finale.git",
-    "date": "2026-12-04 13:09",
-    "moteur": "codex + claude"
+    "date": "2026-12-04 14:39",
+    "moteur": "codex/gpt-6.2-astra + claude/claude-opus-5-5"
    }
   }
  ]

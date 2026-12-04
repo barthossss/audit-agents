@@ -44,7 +44,7 @@ MEM=$(awk '/MemAvailable/{print int($2/1024/1024)}' /proc/meminfo)
 
 echo "== Git / GitHub (le livrable)"
 gh auth status >/dev/null 2>&1 && ok "gh connecté" || ko "gh non connecté → gh auth login"
-git remote get-url origin >/dev/null 2>&1 && ok "remote : $(git remote get-url origin)" || ko "pas de remote origin"
+git remote get-url origin >/dev/null 2>&1 && ok "remote : $(git remote get-url origin | sed -E 's#://[^/@]*@#://***@#')" || ko "pas de remote origin"
 if git ls-remote --exit-code origin HEAD >/dev/null 2>&1; then ok "GitHub joignable (push possible)"
 else ko "GitHub injoignable depuis ce réseau → partage de connexion du téléphone"; fi
 { [ "$(git config core.hooksPath)" = hooks ] || [ -x .git/hooks/pre-commit ]; } && ok "hook pre-commit actif (secrets / gros fichiers)" || warn "hook pre-commit absent → ./hooks/install.sh"

@@ -19,5 +19,6 @@ Chaque choix structurant du projet, avec son contexte, les alternatives écarté
 | [0013](0013-skills-accessibilite.md) | L'expertise accessibilité en skills | acceptée |
 | [0014](0014-vulnerabilites-via-osv.md) | Vulnérabilités des dépendances via OSV.dev | acceptée, complète 0003 |
 | [0015](0015-verification-automatique-des-correctifs.md) | Vérification automatique des correctifs avant relecture | acceptée, complète 0011 |
+| [0016](0016-comparaison-des-audits-et-modeles-traces.md) | Comparer chaque audit au précédent et tracer le modèle exact | acceptée, complète 0012 |
 
 Nouvel ADR : copier le format d'un ADR existant, numéro suivant, et l'ajouter à ce tableau.

@@ -7,6 +7,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -15,7 +16,7 @@ import time
 from pathlib import Path
 
 from auditor import redact
-from auditor import agents, inventory, merge, report, static_checks, verify
+from auditor import agents, backends, compare, inventory, merge, report, static_checks, verify
 
 AXES = ["accessibility", "security", "greenit"]
 HERE = Path(__file__).resolve().parent
@@ -35,6 +36,38 @@ def keep_awake():
                                       "--why=Audit en cours", sys.executable, *sys.argv])
     except OSError:
         pass  # no permission: carry on without it
+
+
+def safe_name(name):
+    """Repository name used in temporary and output paths: never empty, '.', '..' or containing a separator
+    (an URL ending in '/..' would otherwise make the cleanup delete a parent directory)."""
+    name = re.sub(r"[^A-Za-z0-9._-]", "_", name).strip(".") or "depot"
+    return name
+
+
+def git_head(path):
+    """Commit (sha, ISO date) of the audited repository, None outside git."""
+    r = subprocess.run(["git", "-C", str(path), "log", "-1", "--format=%H %cI"], capture_output=True, text=True)
+    return dict(zip(("sha", "date"), r.stdout.split())) if r.returncode == 0 and r.stdout.strip() else None
+
+
+def changed_since(work, prev_meta, commit):
+    """Files modified between the previously audited commit and this one; empty when the code is identical.
+    Older reports did not record the commit: if the current commit predates the previous audit, it is the same."""
+    if not commit:
+        return None
+    prev_sha = prev_meta.get("commit")
+    if not prev_sha:
+        if commit["date"][:16].replace("T", " ") <= prev_meta.get("date", ""):
+            prev_meta["commit"] = commit["sha"]  # inferred: the code has not moved since the previous audit
+            return set()
+        return None
+    if prev_sha == commit["sha"]:
+        return set()
+    subprocess.run(["git", "-C", str(work), "fetch", "-q", "--deepen=200"], capture_output=True)
+    r = subprocess.run(["git", "-C", str(work), "diff", "--name-only", prev_sha, commit["sha"]],
+                       capture_output=True, text=True)
+    return set(r.stdout.split()) if r.returncode == 0 else None
 
 
 def main():
@@ -69,7 +102,7 @@ def main():
     deadline = t0 + a.budget * 60 if a.budget else None
     tmp = Path(tempfile.mkdtemp(prefix="audit_"))
     if a.target.startswith(("http://", "https://", "git@")):
-        name = a.target.rstrip("/").rsplit("/", 1)[-1].removesuffix(".git")
+        name = safe_name(a.target.rstrip("/").rsplit("/", 1)[-1].removesuffix(".git"))
         log(f"Clonage de {a.target} ...")
         for attempt in range(1, 4):  # event Wi-Fi: retry before giving up
             shutil.rmtree(tmp / name, ignore_errors=True)
@@ -83,11 +116,13 @@ def main():
         src = Path(a.target).resolve()
         if not src.is_dir():
             ap.error(f"{src} n'est pas un dossier")
-        name = src.name
+        name = safe_name(src.name)
         # the agents run with --auto: they work on a copy so the audited repo is never modified
         shutil.copytree(src, tmp / name, symlinks=True,
                         ignore=shutil.ignore_patterns(".git", "node_modules", ".venv", "venv", "__pycache__"))
     work = tmp / name
+    repo_git = work if (work / ".git").exists() else Path(a.target).resolve()  # local copies skip .git
+    commit = git_head(repo_git)
     (work / "opencode.json").unlink(missing_ok=True)
     shutil.copy(HERE / "opencode.json", work / "opencode.json")
     # expertise skills (RGAA checklist, false-positive guide, contrast calculator) for the agents
@@ -96,6 +131,13 @@ def main():
 
     out = Path(a.out) if a.out else HERE / "results" / name
     raw = out / "raw"
+    previous = None  # last finished audit of this repository, to report what changed
+    try:
+        previous = json.loads((out / "findings.json").read_text())
+        if previous["meta"].get("status") == "en cours":
+            previous = None
+    except (OSError, ValueError, KeyError):
+        pass
     if raw.exists():
         shutil.rmtree(raw)
     # history.jsonl is kept across runs (tracking over time); everything else is regenerated
@@ -115,6 +157,8 @@ def main():
 
     rejected = []
 
+    meta_verifier = None if a.static_only or a.no_verify else (a.verifier or a.model)
+
     def write_report(final=False):
         llm_ok, dropped = merge.normalize(llm_findings, work, line_counts)
         static_ok, _ = merge.normalize(static, work, line_counts)
@@ -131,8 +175,16 @@ def main():
                 "verifier": None if a.static_only or a.no_verify else (a.verifier or a.model), "axes": axes, "files": len(files),
                 "text_files": len(text_files), "seconds": round(time.time() - t0, 1), "agent_stats": stats,
                 "llm_findings": len(llm_ok), "static_findings": len(static_ok), "dropped": len(dropped),
-                "rejected": len(rejected), "status": state["status"] if final else "en cours"}
-        report.write(out, meta, findings)
+                "rejected": len(rejected), "status": state["status"] if final else "en cours",
+                "commit": commit and commit["sha"],
+                "models": {"agents": backends.resolved(None if a.static_only else a.model),
+                           "verifier": backends.resolved(meta_verifier)}}
+        comparison = None
+        if final and previous:
+            comparison = compare.compare(previous, {"meta": meta, "findings": findings},
+                                         changed_since(repo_git, previous["meta"], commit))
+            meta["comparison"] = compare.summary(comparison)
+        report.write(out, meta, findings, compare.markdown(comparison, meta) if comparison else None)
         return findings, llm_ok, static_ok, dropped, meta
 
     write_report()  # a report exists from the very first second (pre-scan only)

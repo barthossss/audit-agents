@@ -1,4 +1,4 @@
-# exit 0, 27s
+# exit 0, 24s
 
 Tu es un agent auditeur ACCESSIBILITÉ (référentiels RGAA 4 / WCAG 2.2).
 Si le skill `audit-accessibilite` est disponible, charge-le et suis sa méthode, sa checklist RGAA et sa liste de
@@ -51,15 +51,22 @@ s'agit pas d'un fichier d'exemple (.env.example, tests) avec des valeurs factice
     "file": "public/index.html",
     "line": 68,
     "severity": "critique",
-    "title": "Plan d’accès sans alternative textuelle (RGAA 1.1 et 1.6)",
-    "fix": "Ajouter alt=\"Plan d’accès à la piscine des Tilleuls\" et décrire à proximité la position de l’arrêt et de la piscine par rapport au carrefour représenté sur le plan."
+    "title": "Plan d’accès sans alternative textuelle (RGAA 1.1)",
+    "fix": "Ajouter alt=\"Plan d’accès à la piscine des Tilleuls\" et compléter le paragraphe précédent avec les indications de trajet visibles uniquement sur le plan."
   },
   {
     "file": "public/css/style.css",
     "line": 20,
     "severity": "majeur",
-    "title": "Contraste insuffisant de l’indicateur de focus sur fond blanc (RGAA 3.3)",
-    "fix": "Utiliser #946000 pour le contour sur fond blanc afin de passer de 2,01:1 à 5,34:1. Définir .entete :focus-visible { outline-color: #f2a900; } pour conserver un contraste de 4,31:1 sur le fond bleu de l’en-tête."
+    "title": "Contraste du contour de focus de 2,01:1 sur fond blanc, inférieur au minimum de 3:1 (RGAA 3.3)",
+    "fix": "Utiliser outline: 3px solid var(--bleu) sur fond blanc et ajouter .entete a:focus-visible { outline-color: #fff; } pour les liens sur fond bleu. Le contraste atteint 8,66:1 dans les deux cas."
+  },
+  {
+    "file": "public/index.html",
+    "line": 68,
+    "severity": "majeur",
+    "title": "Le plan de 480 px impose un défilement horizontal à 320 px de large (RGAA 10.11)",
+    "fix": "Ajouter #acces img { max-width: 100%; height: auto; } dans public/css/style.css pour adapter le plan à la largeur disponible tout en conservant ses proportions."
   }
 ]
 ```
@@ -71,15 +78,22 @@ s'agit pas d'un fichier d'exemple (.env.example, tests) avec des valeurs factice
     "file": "public/index.html",
     "line": 68,
     "severity": "critique",
-    "title": "Plan d’accès sans alternative textuelle (RGAA 1.1 et 1.6)",
-    "fix": "Ajouter alt=\"Plan d’accès à la piscine des Tilleuls\" et décrire à proximité la position de l’arrêt et de la piscine par rapport au carrefour représenté sur le plan."
+    "title": "Plan d’accès sans alternative textuelle (RGAA 1.1)",
+    "fix": "Ajouter alt=\"Plan d’accès à la piscine des Tilleuls\" et compléter le paragraphe précédent avec les indications de trajet visibles uniquement sur le plan."
   },
   {
     "file": "public/css/style.css",
     "line": 20,
     "severity": "majeur",
-    "title": "Contraste insuffisant de l’indicateur de focus sur fond blanc (RGAA 3.3)",
-    "fix": "Utiliser #946000 pour le contour sur fond blanc afin de passer de 2,01:1 à 5,34:1. Définir .entete :focus-visible { outline-color: #f2a900; } pour conserver un contraste de 4,31:1 sur le fond bleu de l’en-tête."
+    "title": "Contraste du contour de focus de 2,01:1 sur fond blanc, inférieur au minimum de 3:1 (RGAA 3.3)",
+    "fix": "Utiliser outline: 3px solid var(--bleu) sur fond blanc et ajouter .entete a:focus-visible { outline-color: #fff; } pour les liens sur fond bleu. Le contraste atteint 8,66:1 dans les deux cas."
+  },
+  {
+    "file": "public/index.html",
+    "line": 68,
+    "severity": "majeur",
+    "title": "Le plan de 480 px impose un défilement horizontal à 320 px de large (RGAA 10.11)",
+    "fix": "Ajouter #acces img { max-width: 100%; height: auto; } dans public/css/style.css pour adapter le plan à la largeur disponible tout en conservant ses proportions."
   }
 ]
 ```
