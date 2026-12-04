@@ -77,6 +77,7 @@ python3 audit.py <dossier|url> [--model M] [--verifier M] [--axes accessibility,
 #   --static-only : pré-scan seul, < 1 s, sans LLM (secours)
 
 python3 fix.py results/<dépôt> [--min-severity majeur] [--engine codex|claude] [--issues-only] [--dry-run]
+python3 fix.py results/<dépôt> --check-prs   # vérifie les PR de correctifs existantes et commente le résultat
 ```
 
 Installation de la stack locale (guide du hackathon) :

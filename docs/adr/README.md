@@ -18,5 +18,6 @@ Chaque choix structurant du projet, avec son contexte, les alternatives écarté
 | [0012](0012-tableau-de-bord-statique-et-historique.md) | Un tableau de bord statique et un historique des audits | acceptée |
 | [0013](0013-skills-accessibilite.md) | L'expertise accessibilité en skills | acceptée |
 | [0014](0014-vulnerabilites-via-osv.md) | Vulnérabilités des dépendances via OSV.dev | acceptée, complète 0003 |
+| [0015](0015-verification-automatique-des-correctifs.md) | Vérification automatique des correctifs avant relecture | acceptée, complète 0011 |
 
 Nouvel ADR : copier le format d'un ADR existant, numéro suivant, et l'ajouter à ce tableau.

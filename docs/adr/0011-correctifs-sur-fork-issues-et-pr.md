@@ -1,6 +1,6 @@
 # ADR 0011 : Des constats aux correctifs, sur un fork : issues et pull requests
 
-- **Statut** : acceptée
+- **Statut** : acceptée, complétée par l'[ADR 0015](0015-verification-automatique-des-correctifs.md)
 - **Date** : 2026-12-04
 
 ## Contexte
