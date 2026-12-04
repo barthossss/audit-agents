@@ -17,8 +17,8 @@ WCAG, taille des médias, table de CVE) en moins d'une seconde. Ses constats :
 3. ne passent pas par l'agent vérificateur (ADR 0005), puisqu'ils sont exacts par construction.
 
 ## Alternatives écartées
-- **Tout confier au LLM** : `qwen3.5:4b` seul trouve 86 % du benchmark ; avec le pré-scan, la couverture des motifs
-  connus atteint 31/31.
+- **Tout confier au LLM** : `qwen3.5:4b` seul trouve 86 % du benchmark ; le pré-scan seul en trouve 29 sur 30 ; le
+  seul raté (boucle imbriquée quadratique) demande du raisonnement, d'où les agents.
 - **Outils externes (Semgrep, axe-core, Lighthouse)** : plus complets, mais dépendances lourdes (navigateur, Node) et
   installation risquée le jour J (ADR 0008).
 
