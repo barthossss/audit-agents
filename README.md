@@ -1,16 +1,15 @@
-# audit-agents
+# Audit Agents
 
-**Un workflow multi-agents qui audite un dépôt de code sur trois axes (accessibilité, sécurité et Green IT)
-puis transforme ses constats en issues GitHub et en pull requests de correction.**
+**Workflow multi-agents pour évaluer l’accessibilité, la sécurité et l’écoconception d’un dépôt, produire des constats vérifiables et suivre leur correction.**
 
-Hackathon Epitech × onepoint, 4 décembre 2026.
+Né du hackathon Epitech × onepoint, le projet continue comme outil réutilisable de revue et de suivi de qualité logicielle. Il combine règles déterministes et agents LLM, conserve les rapports en Markdown, JSON et SARIF, et peut relier les constats aux issues et pull requests d’un fork.
 
-## Livrables du hackathon
+## Audits de référence
 
-| Dépôt audité | Rapport | Données | Suivi des correctifs |
+| Projet évalué | Rapport archivé | Résultat structuré | Accès au miroir privé |
 |---|---|---|---|
-| [`audit-finale`](https://github.com/RoxaneGall/audit-finale) (dépôt de référence) | [**AUDIT.md**](results/audit-finale/AUDIT.md) · 58 constats | [findings.json](results/audit-finale/findings.json) | [Tableau de suivi](https://github.com/users/barthossss/projects/6) · [Issues du miroir](https://github.com/barthossss/audit-finale/issues) · PR [accessibilité #40](https://github.com/barthossss/audit-finale/pull/40), [sécurité #41](https://github.com/barthossss/audit-finale/pull/41), [Green IT #42](https://github.com/barthossss/audit-finale/pull/42) |
-| [`audit-05-piscine`](https://github.com/RoxaneGall/audit-05-piscine) | [**AUDIT.md**](results/audit-05-piscine/AUDIT.md) · 17 constats | [findings.json](results/audit-05-piscine/findings.json) | [Tableau de suivi](https://github.com/users/barthossss/projects/5) · [Issues du miroir](https://github.com/barthossss/audit-05-piscine/issues) · PR [accessibilité #9](https://github.com/barthossss/audit-05-piscine/pull/9), [sécurité #10](https://github.com/barthossss/audit-05-piscine/pull/10) |
+| [`audit-finale`](https://github.com/RoxaneGall/audit-finale) (dépôt de référence) | [**AUDIT.md**](results/audit-finale/AUDIT.md) · 58 constats | [findings.json](results/audit-finale/findings.json) | [Issues et PR](https://github.com/barthossss/audit-finale) (connexion requise) |
+| [`audit-05-piscine`](https://github.com/RoxaneGall/audit-05-piscine) | [**AUDIT.md**](results/audit-05-piscine/AUDIT.md) · 17 constats | [findings.json](results/audit-05-piscine/findings.json) | [Issues et PR](https://github.com/barthossss/audit-05-piscine) (connexion requise) |
 
 La relecture locale avec les nouveaux prompts détaille les écarts entre passages et la consommation des agents pour [Finale](results/audit-finale/relecture-prompts.md) et [Piscine](results/audit-05-piscine/relecture-prompts.md). Le [suivi de l’auto-audit](results/audit-agents/SUIVI.md) inclut le contrôle statique après correction.
 
