@@ -19,6 +19,7 @@ fichier:ligne, correction. **Le livrable est le dernier commit poussé avant 17h
 ## Règles pour modifier le code
 - Python 3.10+, **bibliothèque standard uniquement** (aucune dépendance à installer).
 - Ne jamais écrire de secret en clair dans `results/` : passer par `redact()`. Le hook `hooks/pre-commit` bloque sinon.
+- Tests unitaires (bibliothèque standard) : `python3 -m unittest discover -s tests -t .` (à lancer avant chaque commit).
 - Tester une modification rapidement : `python3 audit.py benchmark/repo --static-only` puis avec `--model ollama/qwen3.5:4b`.
 - Modèles locaux (Ollama, contexte 64k) : `qwen3.5:4b` rapide, `ornith:9b` meilleur (98 % au benchmark, ~4× plus lent).
 - Commits fréquents et petits ; pousser après chaque étape qui marche.
