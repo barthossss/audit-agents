@@ -140,6 +140,8 @@ Détail et problèmes ratés par moteur : [benchmark/RESULTS.md](benchmark/RESUL
 | Agent qui modifie le dépôt audité | lecture seule : copie temporaire, outils Read/Glob/Grep, bac à sable `read-only` |
 | Écriture sur le dépôt d'un tiers | `fix.py` n'écrit que sur **votre fork** et refuse sinon |
 
+Le [benchmark ciblé](benchmark/PRECISION.md) compare la précision, le rappel, la durée et les jetons de deux modèles locaux et de Codex sur trois corpus.
+
 ## Audit du projet
 
 L’auto-audit du 4 décembre a retenu 45 constats après vérification par Claude. Le périmètre couvre le code et la documentation du projet, en excluant les rapports générés, le dépôt de test du benchmark et ses résultats. Ces constats restent à examiner.

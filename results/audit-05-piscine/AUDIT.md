@@ -96,3 +96,7 @@ Le dernier passage signale `compression 1.7.5` dans le manifeste. Ce constat est
 | greenit | mineur | `public/js/app.js:28` | Date formatée deux fois par créneau |
 | greenit | mineur | `public/js/app.js:35` | Insertion dans le DOM à chaque itération |
 | greenit | mineur | `src/routes/creneaux.js:14` | Filtrage et tri par date sans index |
+
+### Contrôle ciblé
+
+Les deux passages Codex retrouvent l’image sans attribut `alt` à `public/index.html:68`. Les deux modèles locaux la manquent dans les conditions du test. [Mesures ciblées](../../benchmark/PRECISION.md).

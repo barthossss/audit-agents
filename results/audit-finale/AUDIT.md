@@ -189,3 +189,7 @@ Le signalement du contrôle de dépendances pour EJS 3.1.6 apporte une évaluati
 | greenit | mineur | `server.js:15` | Les sessions sont sauvegardées à chaque requête même sans modification |
 | greenit | mineur | `views/partials/entete.ejs:8` | Font Awesome est chargé en version complète et non minifiée pour deux icônes |
 | greenit | mineur | `views/trajet.ejs:16` | La carte OpenStreetMap intégrée est chargée dès l’ouverture de la fiche |
+
+### Contrôle ciblé
+
+Le constat de pré-scan « Image sans attribut alt » à `views/trajet.ejs:4` est infirmé par le contrôle ciblé : l’attribut `alt=""` est présent. Les totaux ci-dessus enregistrent la sortie de l’audit d’origine. [Mesures ciblées](../../benchmark/PRECISION.md).
