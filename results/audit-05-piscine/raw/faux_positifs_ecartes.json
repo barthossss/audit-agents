@@ -1,0 +1,28 @@
+[
+  {
+    "axis": "security",
+    "severity": "mineur",
+    "file": "src/routes/auth.js",
+    "line": 14,
+    "title": "Format et longueur des identifiants insuffisamment validés",
+    "fix": "Valider le format et la longueur de l’e-mail normalisé. Refuser les mots de passe vides ou dépassant 72 octets UTF-8 tant que bcrypt est utilisé, y compris lors de la création ou du changement de mot de passe. [Documentation bcrypt](https://github.com/kelektiv/node.bcrypt.js/blob/master/README.md)",
+    "rule": null,
+    "sources": [
+      "llm"
+    ],
+    "verification": "Dans cette route de connexion, l'absence de contrôle de format ou de longueur n'ouvre aucune faille exploitable : le type des deux champs est vérifié (ligne 14), la requête SQL est paramétrée, la route est limitée à 10 essais par 15 minutes, un mot de passe vide ne correspond à aucun hash, et la tro"
+  },
+  {
+    "axis": "security",
+    "severity": "mineur",
+    "file": "src/routes/creneaux.js",
+    "line": 11,
+    "title": "La pagination accepte des valeurs partielles et des offsets hors limites",
+    "fix": "Valider page comme un entier décimal dans une plage définie avant de calculer l’offset, puis renvoyer 400 pour les valeurs mal formées ou hors limites.",
+    "rule": null,
+    "sources": [
+      "llm"
+    ],
+    "verification": "La route est publique et en lecture seule, et la valeur de page est déjà bornée par Math.max(0, …), remplacée par 0 si elle vaut NaN, puis passée en paramètre lié à LIMIT/OFFSET. Une valeur partielle comme « 5abc » ou un offset très grand renvoie au pire une liste vide ou une erreur 500, sans inject"
+  }
+]

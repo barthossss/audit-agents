@@ -1,0 +1,67 @@
+[
+  {
+    "axis": "accessibility",
+    "severity": "mineur",
+    "file": "views/index.ejs",
+    "line": 29,
+    "title": "Intitulé « Voir » identique pour des trajets différents (RGAA 6.1)",
+    "fix": "Inclure le départ et l’arrivée dans le texte de chaque lien, par exemple « Voir le trajet Rennes → Beaulieu ».",
+    "rule": null,
+    "sources": [
+      "llm"
+    ],
+    "verification": "Le RGAA 6.1 prend en compte le contexte du lien : ici, le « Voir » se trouve dans le même <li> que le <h3> « départ → arrivée », donc chaque lien est explicite par son contexte. Ajouter le trajet dans le texte du lien améliorerait l'usage, mais le critère 6.1 n'est pas en échec."
+  },
+  {
+    "axis": "security",
+    "severity": "mineur",
+    "file": "routes/compte.js",
+    "line": 12,
+    "title": "Champs de connexion utilisés sans validation serveur",
+    "fix": "Vérifier le type, le format et la longueur de l’e-mail, ainsi que le type et la longueur du mot de passe, avant le hachage et la requête. Rejeter les champs absents, les tableaux et les objets.",
+    "rule": null,
+    "sources": [
+      "llm"
+    ],
+    "verification": "La requête est paramétrée, donc pas d'injection SQL. Un champ absent, un tableau ou un objet fait échouer `hacher()` ou la liaison SQLite : Express intercepte l'exception et répond par une erreur 500 générique, sans contournement d'authentification. L'absence de validation relève donc de la robustes"
+  },
+  {
+    "axis": "security",
+    "severity": "mineur",
+    "file": "routes/compte.js",
+    "line": 23,
+    "title": "Adresse de réinitialisation utilisée sans validation",
+    "fix": "Vérifier que l’adresse fournie est une chaîne au format e-mail et de longueur bornée avant toute mise à jour. Conserver une réponse uniforme pour les adresses valides.",
+    "rule": null,
+    "sources": [
+      "llm"
+    ],
+    "verification": "L'adresse est passée en paramètre lié (`WHERE email = ?`), ce qui exclut toute injection SQL, et la réponse est déjà la même que le compte existe ou non ; l'absence de contrôle de format ne crée donc pas de faille exploitable à la ligne 23 (le vrai problème de cette route est le jeton prévisible gén"
+  },
+  {
+    "axis": "security",
+    "severity": "mineur",
+    "file": "routes/compte.js",
+    "line": 30,
+    "title": "Prénom et téléphone enregistrés sans validation",
+    "fix": "Valider le type et la longueur des deux champs ainsi que le format du téléphone avant la mise à jour. Rejeter les valeurs invalides avec HTTP 400.",
+    "rule": null,
+    "sources": [
+      "llm"
+    ],
+    "verification": "La requête est paramétrée, donc il n'y a pas d'injection SQL, et l'absence de contrôle de format ou de longueur relève de la qualité des données, pas de la sécurité ; la vraie faille de cette route est ailleurs : req.params.id n'est pas comparé à req.session.membre.id, ce qui permet à tout membre co"
+  },
+  {
+    "axis": "security",
+    "severity": "mineur",
+    "file": "routes/trajets.js",
+    "line": 34,
+    "title": "Identifiant de trajet utilisé sans validation de format",
+    "fix": "Valider dans un middleware partagé que :id représente un entier strictement positif dans la plage prise en charge avant la consultation du trajet, la lecture des places ou l’ajout d’un commentaire.",
+    "rule": null,
+    "sources": [
+      "llm"
+    ],
+    "verification": "À la ligne 34 (et aux lignes 45 et 52), req.params.id est transmis en paramètre lié (?) à la requête SQL, donc aucune injection n'est possible ; une valeur mal formée renvoie simplement « Trajet introuvable » ou places: 0, ce qui relève de la robustesse et non d'une faille de sécurité."
+  }
+]
