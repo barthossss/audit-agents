@@ -1,0 +1,166 @@
+# audit-agents
+
+**Un workflow multi-agents qui audite un dépôt de code sur trois axes (accessibilité, sécurité et Green IT)
+puis transforme ses constats en issues GitHub et en pull requests de correction.**
+
+Hackathon Epitech × onepoint, 4 décembre 2026.
+
+## Livrables du hackathon
+
+| Dépôt audité | Rapport | Données | Suivi des correctifs |
+|---|---|---|---|
+| [`audit-finale`](https://github.com/RoxaneGall/audit-finale) (dépôt de référence) | [**AUDIT.md**](results/audit-finale/AUDIT.md) · 51 constats | [findings.json](results/audit-finale/findings.json) | [39 issues](https://github.com/barthossss/audit-finale/issues) · PR [accessibilité #40](https://github.com/barthossss/audit-finale/pull/40), [sécurité #41](https://github.com/barthossss/audit-finale/pull/41), [Green IT #42](https://github.com/barthossss/audit-finale/pull/42) |
+| [`audit-05-piscine`](https://github.com/RoxaneGall/audit-05-piscine) | [**AUDIT.md**](results/audit-05-piscine/AUDIT.md) · 16 constats | [findings.json](results/audit-05-piscine/findings.json) | [8 issues](https://github.com/barthossss/audit-05-piscine/issues) · PR [accessibilité #9](https://github.com/barthossss/audit-05-piscine/pull/9), [sécurité #10](https://github.com/barthossss/audit-05-piscine/pull/10) |
+
+Chaque constat indique : **axe**, **sévérité** (critique / majeur / mineur), **fichier:ligne**, **correction proposée**
+et **source** (agent LLM contre-vérifié et/ou règle déterministe). Tous les rapports : [`results/`](results/README.md).
+Vue d'ensemble interactive : [`docs/index.html`](docs/index.html) (tableau de bord généré par `dashboard.py`).
+
+## En un schéma
+
+```mermaid
+flowchart LR
+    R[("Dépôt cible<br/>dossier ou URL git")] --> I["1 · Inventaire<br/>fichiers par axe, lots"]
+    I --> S["2 · Pré-scan déterministe<br/>~40 règles vérifiables"]
+    S -- indices --> A1["Agent<br/>accessibilité"]
+    S -- indices --> A2["Agent<br/>sécurité"]
+    S -- indices --> A3["Agent<br/>Green IT"]
+    K[["Skills RGAA / WCAG<br/>checklist, faux positifs, contraste"]] -.-> A1
+    A1 & A2 & A3 --> M["3 · Fusion<br/>anti-hallucination, dédoublonnage"]
+    S --> M
+    M --> V{"4 · Agent vérificateur<br/>relit le code cité"}
+    V -- faux positif --> X[("écarté, tracé<br/>dans raw/")]
+    V -- confirmé --> O["5 · AUDIT.md<br/>findings.json"]
+    O --> D["Tableau de bord<br/>docs/index.html"]
+    O --> F["6 · fix.py<br/>issues + PR sur un fork"]
+```
+
+**Pourquoi cette architecture**
+
+| Choix | Raison |
+|---|---|
+| **Un agent par axe**, avec une checklist courte | Un modèle suit bien une règle précise (« chaque `<img>` a un `alt` ») et mal une consigne vague (« audite l'accessibilité »). |
+| **Pré-scan déterministe** avant les agents | Il ne rate jamais un motif connu (clé AWS, `outline: none`, image de 3 Mo), donne la ligne exacte et sert d'indice aux agents, qui se concentrent sur le raisonnement (logique métier, flux de données, contexte). |
+| **Agent vérificateur** d'une autre famille de modèle | Les agents sur-signalent. Un second modèle relit le code cité et écarte les faux positifs : sur `audit-05-piscine`, un code volontairement bien écrit, c'est ce qui sépare un rapport crédible d'une liste d'alertes. |
+| **Moteurs interchangeables** avec repli automatique | Codex et Claude pour la qualité ; si un quota ou le réseau tombe, l'appel est rejoué sur un modèle local (Ollama). L'audit va toujours au bout. |
+| **Skills** d'expertise (`.claude/skills/`) | Référentiel RGAA condensé, guide des faux positifs et calculateur de contraste WCAG, chargés par l'agent accessibilité. |
+
+Détails et diagrammes : [**docs/architecture.md**](docs/architecture.md). Chaque choix est justifié dans un
+[**ADR**](docs/adr/README.md) (contexte, alternatives écartées, conséquences).
+
+## Démarrage rapide
+
+```bash
+./preflight.sh                                              # vérifie toute la chaîne (Ollama, modèles, GitHub…)
+python3 audit.py https://github.com/org/repo.git            # audit local (Ollama, hors ligne, gratuit)
+python3 audit.py ../repo --model codex --verifier claude    # configuration des rapports livrés
+python3 dashboard.py                                        # régénère docs/index.html
+python3 fix.py results/repo                                 # fork + issues + PR de correctifs
+```
+
+Python 3.10+, **aucune dépendance Python** (bibliothèque standard, voir `requirements.txt`) ; `--static-only` marche avec Python seul. Moteurs : [Ollama](https://ollama.com) +
+[OpenCode](https://opencode.ai) en local, et optionnellement les CLI [Codex](https://github.com/openai/codex) et
+[Claude Code](https://claude.com/claude-code).
+
+<details>
+<summary>Toutes les options</summary>
+
+```bash
+python3 audit.py <dossier|url> [--model M] [--verifier M] [--axes accessibility,security,greenit]
+                               [--budget MINUTES] [--batch-kb 40] [--timeout 900] [--static-only] [--no-verify]
+#   M = ollama/<modèle> | codex[/<modèle>] | claude[/<modèle>]
+#   --budget      : rapport garanti dans le temps imparti (chaque axe a au moins un lot audité par son agent)
+#   --static-only : pré-scan seul, < 1 s, sans LLM (secours)
+
+python3 fix.py results/<dépôt> [--min-severity majeur] [--engine codex|claude] [--issues-only] [--dry-run]
+```
+
+Installation de la stack locale (guide du hackathon) :
+
+```bash
+ollama pull qwen3.5:4b
+export OLLAMA_CONTEXT_LENGTH=65536 OLLAMA_KV_CACHE_TYPE=q8_0 OLLAMA_FLASH_ATTENTION=1
+export OLLAMA_KEEP_ALIVE=10m OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_NUM_PARALLEL=1
+ollama serve
+./hooks/install.sh   # hook pre-commit : bloque secrets en clair et fichiers trop gros
+```
+</details>
+
+## Choix des modèles : mesuré, pas supposé
+
+**1. Benchmark sur un dépôt piégé.** [`benchmark/`](benchmark/) contient 31 problèmes connus, avec la vérité terrain
+stockée hors du dépôt. Chaque moteur l'a audité 3 fois par axe, avec le même prompt et sans repli
+(modèles locaux sur RTX 3060 Laptop 6 Go, 16 Go RAM) :
+
+| Moteur | Type | A11y | Sécu | Green | **Rappel** | Bruit¹ | Temps / audit |
+|---|---|---|---|---|---|---|---|
+| **Claude** (Claude Code) | cloud | 100 % | 100 % | 100 % | **100 %** | 3,7 | **1,4 min** |
+| ornith:9b | local | 96 % | 97 % | 100 % | **98 %** | 3,2 | 8,3 min |
+| **Codex** (Codex CLI) | cloud | 100 % | 92 % | 100 % | **97 %** | **1,3** | 2,1 min |
+| qwen3.5:9b | local | 93 % | 92 % | 100 % | **94 %** | 2,4 | 8,6 min |
+| qwen3.5:4b | local | 78 % | 94 % | 81 % | **86 %** | 1,9 | 2,1 min |
+| qwen3.5-rana:9b (« non censuré ») | local | 83 % | 83 % | 67 % | **78 %** | 0,0 | 5,1 min |
+| mimo-v2.6:9b | local | timeout | 100 % | 100 % | **54 %** | 2,2 | 32 min |
+
+<sub>¹ constats par run qui ne correspondent à aucun problème planté (faux positifs ou problèmes réels non prévus).
+Détail et problèmes ratés par moteur : [benchmark/RESULTS.md](benchmark/RESULTS.md).</sub>
+
+**2. Comparaison sur un vrai dépôt** (`audit-05-piscine`, code volontairement soigné, avec des failles logiques subtiles) :
+
+| Moteur | Durée | Constats retenus | Observation |
+|---|---|---|---|
+| **Codex (agents) + Claude (vérificateur)** | **2,7 min** | 15 | trouve la réservation multiple d'un même créneau, la clé JWT d'exemple acceptée, le contraste du focus (2,01:1) |
+| ornith:9b local | 11,6 min | 8 | constats classés sur le mauvais axe |
+| qwen3.5:4b local | 1,0 min | 3 | justes, mais rate la logique métier |
+
+**Enseignements**
+- **Claude a le meilleur rappel, Codex le moins de bruit** : d'où la configuration livrée, *Codex audite, Claude vérifie*. Deux familles de modèles différentes se contre-vérifient.
+- Les modèles locaux suffisent pour les motifs connus (avec le pré-scan, `qwen3.5:4b` couvre 31/31 du benchmark), pas pour la logique métier.
+- Le rappel ne suffit pas : sur un code propre, **la précision devient le vrai critère**, d'où l'agent vérificateur.
+- Le modèle « non censuré » n'apporte rien : aucun modèle n'a refusé d'auditer la sécurité.
+- Un seul objet JSON mal formé faisait perdre tout un lot : extraction tolérante dans `auditor/agents.py`.
+
+## Robustesse
+
+| Risque | Parade |
+|---|---|
+| Quota cloud épuisé, réseau coupé | repli automatique sur le modèle local, signalé dans les logs |
+| Audit trop long | `--budget N` : temps réparti entre axes et vérificateur, rapport toujours écrit |
+| Plantage, Ctrl-C, coupure batterie | rapport réécrit après chaque lot ; audit protégé de la mise en veille |
+| Faux positif | agent vérificateur + guide des faux positifs dans les prompts et skills |
+| Constat halluciné | écarté si le fichier n'existe pas ; ligne ignorée si hors limites |
+| Secret recopié dans les sorties | tout est masqué (`auditor/redact.py`), le hook `pre-commit` bloque le reste |
+| Agent qui modifie le dépôt audité | lecture seule : copie temporaire, outils Read/Glob/Grep, bac à sable `read-only` |
+| Écriture sur le dépôt d'un tiers | `fix.py` n'écrit que sur **votre fork** et refuse sinon |
+
+## Gestion du projet
+
+Le développement est suivi sur le [**GitHub Project**](https://github.com/users/barthossss/projects/4) : chaque
+fonctionnalité a son issue, livrée par une pull request qui la ferme. Les issues ouvertes forment la
+[feuille de route](https://github.com/barthossss/audit-agents/issues?q=is%3Aissue+is%3Aopen+label%3Aroadmap).
+Chaque commit crédite l'équipe (`Co-authored-by`, hook `hooks/prepare-commit-msg`).
+
+## Organisation du dépôt
+
+```
+audit.py                 point d'entrée : audit d'un dépôt
+fix.py                   point d'entrée : issues + PR de correction sur un fork
+dashboard.py             point d'entrée : tableau de bord HTML
+preflight.sh             vérification de l'environnement
+agents/                  prompt de chaque agent d'axe
+auditor/                 le moteur
+  inventory.py             parcours du dépôt, fichiers par axe, découpage en lots
+  static_checks.py         pré-scan déterministe
+  agents.py                agents d'axe, extraction tolérante du JSON
+  backends.py              moteurs (Ollama/OpenCode, Codex, Claude) et repli
+  merge.py                 validation, normalisation, dédoublonnage
+  verify.py                agent vérificateur
+  report.py                AUDIT.md, findings.json, historique
+  redact.py                masquage des secrets
+.claude/skills/          skills d'accessibilité (RGAA, faux positifs, contraste WCAG)
+results/<dépôt>/         AUDIT.md, findings.json, history.jsonl, issues.json, raw/ (prompts et réponses)
+docs/                    architecture.md, adr/ (décisions), index.html (tableau de bord)
+benchmark/               dépôt piégé, vérité terrain, banc de mesure des modèles
+hooks/                   hooks git : pre-commit (secrets), prepare-commit-msg (co-auteurs de l'équipe)
+AGENTS.md                contexte pour les assistants de code (Claude Code, Codex, OpenCode)
+```
