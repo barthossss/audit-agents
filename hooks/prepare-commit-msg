@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Ajoute un trailer « Co-authored-by: » pour chaque membre de l'équipe listé dans .github/CO_AUTHORS.
+msg="$1"; source="${2:-}"
+[ "$source" = "merge" ] && exit 0
+list="$(git rev-parse --show-toplevel)/.github/CO_AUTHORS"
+[ -f "$list" ] || exit 0
+me="$(git config user.email)"; myname="$(git config user.name)"
+grep -vE '^\s*(#|$)' "$list" | while IFS= read -r who; do
+  case "$who" in *"<$me>"*|*"+$myname@users.noreply"*) continue ;; esac   # never credit the committer themself
+  grep -qiF "Co-authored-by: $who" "$msg" && continue
+  git interpret-trailers --in-place --if-exists addIfDifferent --trailer "Co-authored-by: $who" "$msg"
+done

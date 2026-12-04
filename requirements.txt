@@ -1,0 +1,7 @@
+# Aucune dépendance Python : le projet n'utilise que la bibliothèque standard (Python >= 3.10).
+# Outils externes (voir README > Démarrage rapide) :
+#   - git                         obligatoire
+#   - ollama + opencode           moteur local / secours (mode par défaut)
+#   - codex, claude (CLI)         optionnels : moteurs cloud (--model codex --verifier claude)
+#   - gh (GitHub CLI)             optionnel : fix.py (fork, issues, PR)
+# `python3 audit.py <dépôt> --static-only` fonctionne avec Python seul.

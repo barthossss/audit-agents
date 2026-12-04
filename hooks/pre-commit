@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Bloque les commits qui feraient échouer le push du livrable :
+#  - fichiers > 50 Mo (refusés par GitHub), > 5 Mo signalés
+#  - secrets en clair (GitHub push protection) hors du dépôt piégé du benchmark
+fail=0
+while IFS= read -r -d '' f; do
+  [ -f "$f" ] || continue
+  size=$(stat -c %s "$f")
+  if [ "$size" -gt 52428800 ]; then echo "✘ $f fait $((size/1048576)) Mo (> 50 Mo, refusé par GitHub)"; fail=1
+  elif [ "$size" -gt 5242880 ]; then echo "! $f fait $((size/1048576)) Mo : vraiment utile dans le livrable ?"; fi
+  case "$f" in benchmark/repo/*|hooks/*|auditor/redact.py|auditor/static_checks.py) continue ;; esac  # dépôt piégé + fichiers qui définissent les motifs
+  if git show ":$f" 2>/dev/null | grep -qE 'AKIA[0-9A-Z]{16}|(sk|rk)_live_[0-9A-Za-z]{16,}|gh[pousr]_[0-9A-Za-z]{30,}|github_pat_|xox[abpr]-[0-9A-Za-z-]{10,}|AIza[0-9A-Za-z_-]{35}|-----BEGIN [A-Z ]*PRIVATE KEY-----'; then
+    echo "✘ $f contient un secret en clair (le push serait refusé par GitHub)"
+    echo "  → si c'est un rapport : relance audit.py (il masque les secrets) ; sinon retire la valeur"
+    fail=1
+  fi
+done < <(git diff --cached --name-only -z --diff-filter=AM)
+[ "$fail" -eq 0 ] || { echo "Commit bloqué. (Forcer en dernier recours : git commit --no-verify)"; exit 1; }

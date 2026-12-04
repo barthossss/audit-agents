@@ -1,0 +1,49 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/qwen3.5:4b",
+  "small_model": "ollama/qwen3.5:4b",
+  "update": "disable",
+  "share": "disabled",
+  "websearch": false,
+  "providers": {
+    "ollama": {
+      "settings": {
+        "baseURL": "http://127.0.0.1:11434/v1",
+        "headerTimeout": false,
+        "chunkTimeout": false
+      },
+      "models": {
+        "qwen3.5:4b": {
+          "name": "qwen3.5:4b",
+          "body": {
+            "reasoning_effort": "none"
+          }
+        },
+        "qwen3.5:9b": {
+          "name": "qwen3.5:9b",
+          "body": {
+            "reasoning_effort": "none"
+          }
+        },
+        "ornith:9b": {
+          "name": "ornith:9b",
+          "body": {
+            "reasoning_effort": "none"
+          }
+        },
+        "mimo-v2.6:9b": {
+          "name": "mimo-v2.6:9b",
+          "body": {
+            "reasoning_effort": "none"
+          }
+        },
+        "abliterant/qwen3.5-rana:9b": {
+          "name": "abliterant/qwen3.5-rana:9b",
+          "body": {
+            "reasoning_effort": "none"
+          }
+        }
+      }
+    }
+  }
+}
