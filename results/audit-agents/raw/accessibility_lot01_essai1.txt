@@ -1,0 +1,63 @@
+# exit 0, 27s
+
+Tu es un agent auditeur ACCESSIBILITÉ (référentiels RGAA 4 / WCAG 2.2).
+Si le skill `audit-accessibilite` est disponible, charge-le et suis sa méthode, sa checklist RGAA et sa liste de
+faux positifs (fichiers dans `.claude/skills/audit-accessibilite/`, lisibles aussi directement).
+
+Lis intégralement chaque fichier du lot ci-dessous, puis vérifie UNE PAR UNE ces règles :
+1. Chaque balise <html> a un attribut `lang`.
+2. Chaque page a un <title> non vide.
+3. La hiérarchie des titres h1..h6 ne saute pas de niveau et commence par un h1.
+4. Chaque <img> a un attribut `alt` (vide `alt=""` seulement si décorative). Une image seule dans un lien doit avoir un alt décrivant la destination.
+5. Les éléments cliquables sont des <button> ou <a href> : pas de <div>/<span> avec onclick sans role, tabindex et gestion clavier.
+6. Chaque champ de formulaire (input, select, textarea) a un <label for> associé ou un aria-label. Un placeholder ne remplace PAS un label.
+7. Le contraste texte / fond est d'au moins 4.5:1 (3:1 pour un gros texte). Calcule-le à partir des couleurs CSS.
+8. Le focus clavier reste visible : pas de `outline: none` ou `outline: 0` sans style de remplacement.
+9. Aucun média ne se lance automatiquement (autoplay) sans moyen de l'arrêter ; les vidéos ont des sous-titres.
+10. Les liens et boutons ont un intitulé explicite (pas de « cliquez ici », pas de bouton vide).
+11. Les composants (JSX, Vue, etc.) respectent les mêmes règles.
+
+Barème de sévérité :
+- critique : bloque complètement l'accès (formulaire inutilisable au clavier, image porteuse d'information sans alternative)
+- majeur : gêne forte (contraste insuffisant, champ sans label, focus invisible)
+- mineur : gêne faible (hiérarchie de titres, title manquant)
+
+
+## Fichiers de ce lot (lis-les tous avec ton outil de lecture)
+- docs/index.html (81 Ko)
+
+## Indices du pré-scan automatique (à confirmer ; cherche AUSSI les problèmes qu'il a ratés)
+- docs/index.html:51 Champ <input> sans label associé
+- docs/index.html:51 Champ <select> sans label associé
+- docs/index.html:51 Champ <select> sans label associé
+- docs/index.html:51 Champ <input> sans label associé
+- docs/index.html:51 Champ <input> sans label associé
+- docs/index.html:51 Champ <select> sans label associé
+- docs/index.html:92 Champ <select> sans label associé
+- docs/index.html:93 Champ <select> sans label associé
+- docs/index.html:94 Champ <input> sans label associé
+- docs/index.html:51 Focus clavier masqué (outline: none)
+- docs/index.html:51 Focus clavier masqué (outline: none)
+
+
+## Format de sortie (OBLIGATOIRE)
+Ne modifie AUCUN fichier. Quand tu as fini de lire les fichiers du lot, réponds UNIQUEMENT avec un bloc ```json
+contenant un tableau de constats (tableau vide [] si aucun problème). Chaque constat :
+{"file": "chemin/relatif/du/fichier", "line": 12, "severity": "critique|majeur|mineur", "title": "problème court et précis", "fix": "correction concrète proposée"}
+Ne signale que des problèmes que tu as VUS dans le code, avec le bon fichier et la bonne ligne.
+Ne signale QUE des problèmes relevant de TON axe d'audit (les autres axes sont traités par d'autres agents).
+Un code bien écrit peut avoir PEU de problèmes : un faux positif est pire qu'un oubli. Avant chaque constat, vérifie
+dans le code que la donnée n'est pas déjà validée, échappée, paramétrée ou issue d'une liste blanche, et qu'il ne
+s'agit pas d'un fichier d'exemple (.env.example, tests) avec des valeurs factices.
+
+
+=====
+
+```json
+[
+  {"file": "docs/index.html", "line": 60, "severity": "majeur", "title": "Le focus clavier est perdu quand on change d'onglet (RGAA 7.1 / 12.8)", "fix": "Un clic sur un onglet appelle render(), qui reconstruit #tabs par innerHTML et détruit le bouton qui avait le focus. Le focus retombe alors sur <body>. Après render(), le remettre sur l'onglet actif : document.querySelector('#tabs button[data-i=\"'+current+'\"]').focus(). Autre solution : ne mettre à jour que aria-selected au lieu de régénérer la liste."},
+  {"file": "docs/index.html", "line": 47, "severity": "mineur", "title": "Le motif d'onglets ARIA est incomplet (RGAA 7.1)", "fix": "Les <li> placés entre role=\"tablist\" et role=\"tab\" cassent la structure attendue : ajouter role=\"presentation\" sur chaque <li>. Mettre role=\"tabpanel\" et aria-labelledby sur <main id=\"main\">, et aria-controls=\"main\" sur chaque onglet. Gérer les flèches gauche/droite avec un tabindex mobile (tabindex=\"-1\" sur les onglets inactifs). Si ce comportement n'est pas voulu, retirer plutôt role=\"tablist\", role=\"tab\" et aria-selected et utiliser aria-current=\"page\"."},
+  {"file": "docs/index.html", "line": 31, "severity": "majeur", "title": "La bordure des champs et des boutons d'onglet a un contraste d'environ 1,3:1, sous le minimum de 3:1 (RGAA 3.3)", "fix": "Les champs select/input (ligne 31) et les boutons .tabs (ligne 20) ont une bordure en var(--line) #e3e2dc sur fond #fff. Utiliser une couleur de bordure à au moins 3:1, par exemple border:1px solid #8a8a84 en clair (#77776f en sombre sur #1e1e1c)."},
+  {"file": "docs/index.html", "line": 42, "severity": "mineur", "title": "Pas de lien d'évitement vers le contenu principal (RGAA 12.7)", "fix": "Ajouter en tout début de <body> : <a class=\"sr-only\" href=\"#main\">Aller au contenu</a>, rendu visible au focus. Ajouter aussi tabindex=\"-1\" sur <main id=\"main\">."}
+]
+```

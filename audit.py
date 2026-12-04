@@ -85,6 +85,8 @@ def main():
     ap.add_argument("--static-only", action="store_true", help="pré-scan seul, sans LLM (secours, < 1 s)")
     ap.add_argument("--verifier", help="moteur de l'agent vérificateur (défaut : le même que --model), "
                                        "ex. claude, codex, ollama/qwen3.5:4b")
+    ap.add_argument("--verify-passes", type=int, default=2,
+                    help="passages du vérificateur nécessaires pour écarter un constat (défaut 2 : un rejet est revérifié)")
     ap.add_argument("--no-verify", action="store_true", help="ne pas lancer l'agent vérificateur des faux positifs")
     a = ap.parse_args()
     axes = [x.strip() for x in a.axes.split(",") if x.strip()]
@@ -165,7 +167,8 @@ def main():
         findings = merge.dedupe(static_ok + llm_ok)  # static first so the pre-scan's exact location wins
         if final and not a.static_only and not a.no_verify:
             try:
-                findings, rej = verify.verify(findings, work, a.verifier or a.model, log, deadline=deadline)
+                findings, rej = verify.verify(findings, work, a.verifier or a.model, log, deadline=deadline,
+                                             passes=a.verify_passes)
                 rejected.extend(rej)
             except KeyboardInterrupt:
                 log("Vérification interrompue : constats gardés sans contre-vérification")
@@ -175,7 +178,7 @@ def main():
                 "verifier": None if a.static_only or a.no_verify else (a.verifier or a.model), "axes": axes, "files": len(files),
                 "text_files": len(text_files), "seconds": round(time.time() - t0, 1), "agent_stats": stats,
                 "llm_findings": len(llm_ok), "static_findings": len(static_ok), "dropped": len(dropped),
-                "rejected": len(rejected), "status": state["status"] if final else "en cours",
+                "rejected": len(rejected), "verify_passes": a.verify_passes, "status": state["status"] if final else "en cours",
                 "commit": commit and commit["sha"],
                 "models": {"agents": backends.resolved(None if a.static_only else a.model),
                            "verifier": backends.resolved(meta_verifier)}}

@@ -61,6 +61,10 @@ def compare(prev_doc, cur_doc, changed_files=None):
     pairs, new, missing = pair(prev, cur)
     code_changed = None if changed_files is None else bool(changed_files)  # None: unknown
     ch = changed_files or set()
+    for p, c in pairs:  # tag each current finding for the dashboard
+        c["delta"] = "réévalué" if p["severity"] != c["severity"] else "retrouvé"
+    for c in new:
+        c["delta"] = "régression" if code_changed and c.get("file") in ch else "nouveau"
     res = {
         "previous": {k: prev_doc["meta"].get(k) for k in ("date", "model", "verifier", "models", "commit")},
         "code_changed": code_changed,
@@ -79,7 +83,9 @@ def compare(prev_doc, cur_doc, changed_files=None):
 def summary(res):
     """Short form stored in findings.json and history.jsonl."""
     return {"previous_date": res["previous"]["date"], "code_changed": res["code_changed"], "matched": res["matched"],
-            **{k: len(res[k]) for k in ("new", "not_found", "regressions", "fixed", "severity_changes")}}
+            **{k: len(res[k]) for k in ("new", "not_found", "regressions", "fixed", "severity_changes")},
+            "missing_items": [{k: f.get(k) for k in ("axis", "severity", "file", "line", "title")}
+                              for f in res["fixed"] + res["not_found"]]}
 
 
 def _esc(s):

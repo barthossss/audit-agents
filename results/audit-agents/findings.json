@@ -1,0 +1,565 @@
+{
+  "meta": {
+    "target": "/tmp/claude-1000/s/584211717149/scratchpad/audit-agents",
+    "name": "audit-agents",
+    "date": "2026-12-04 14:56",
+    "model": "claude/claude-opus-5-5",
+    "verifier": "claude/claude-opus-5-5",
+    "axes": [
+      "accessibility",
+      "security",
+      "greenit"
+    ],
+    "files": 66,
+    "text_files": 65,
+    "seconds": 203.5,
+    "agent_stats": {
+      "accessibility": {
+        "batches": 1,
+        "done": 1,
+        "skipped": 0,
+        "seconds": 27.403160333633423,
+        "failures": 0
+      },
+      "security": {
+        "batches": 6,
+        "done": 6,
+        "skipped": 0,
+        "seconds": 86.8594262599945,
+        "failures": 0
+      },
+      "greenit": {
+        "batches": 6,
+        "done": 6,
+        "skipped": 0,
+        "seconds": 70.8510410785675,
+        "failures": 0
+      }
+    },
+    "llm_findings": 11,
+    "static_findings": 44,
+    "dropped": 0,
+    "rejected": 0,
+    "status": "complet",
+    "commit": "fa6091e124b58d7c026b7705689b44cedb8420b9",
+    "models": {
+      "agents": "claude/claude-opus-5-5",
+      "verifier": "claude/claude-opus-5-5"
+    },
+    "comparison": {
+      "previous_date": "2026-12-04 13:19",
+      "code_changed": true,
+      "matched": 30,
+      "new": 4,
+      "not_found": 6,
+      "regressions": 7,
+      "fixed": 9,
+      "severity_changes": 0
+    }
+  },
+  "findings": [
+    {
+      "axis": "accessibility",
+      "severity": "majeur",
+      "file": "docs/index.html",
+      "line": 31,
+      "title": "La bordure des champs et des boutons d'onglet a un contraste d'environ 1,3:1, sous le minimum de 3:1 (RGAA 3.3)",
+      "fix": "Les champs select/input (ligne 31) et les boutons .tabs (ligne 20) ont une bordure en var(--line) #e3e2dc sur fond #fff. Utiliser une couleur de bordure à au moins 3:1, par exemple border:1px solid #8a8a84 en clair (#77776f en sombre sur #1e1e1c).",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "Les champs select/input (ligne 31) ont le même fond que la carte (var(--card)) : seule leur bordure var(--line) les délimite, et #e3e2dc sur #fff donne environ 1,3:1, sous le seuil de 3:1 exigé pour les composants d'interface (RGAA 3.3 / WCAG 1.4.11). Les boutons d'onglet sont moins concernés puisqu"
+    },
+    {
+      "axis": "accessibility",
+      "severity": "majeur",
+      "file": "docs/index.html",
+      "line": 51,
+      "title": "Champ <input> sans label associé",
+      "fix": "Ajouter <label for=\"id\">…</label> (le placeholder ne suffit pas).",
+      "rule": "label",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "accessibility",
+      "severity": "majeur",
+      "file": "docs/index.html",
+      "line": 51,
+      "title": "Focus clavier masqué (outline: none)",
+      "fix": "Conserver un indicateur de focus visible (:focus-visible avec outline contrasté).",
+      "rule": "focus",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "accessibility",
+      "severity": "majeur",
+      "file": "docs/index.html",
+      "line": 60,
+      "title": "Le focus clavier est perdu quand on change d'onglet (RGAA 7.1 / 12.8)",
+      "fix": "Un clic sur un onglet appelle render(), qui reconstruit #tabs par innerHTML et détruit le bouton qui avait le focus. Le focus retombe alors sur <body>. Après render(), le remettre sur l'onglet actif : document.querySelector('#tabs button[data-i=\"'+current+'\"]').focus(). Autre solution : ne mettre à jour que aria-selected au lieu de régénérer la liste.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "Le gestionnaire de clic de la ligne 60 appelle render(), qui relance tabs() (ligne 70) puis remplace tous les boutons par ul.innerHTML (ligne 59) sans jamais rendre le focus : le bouton qui l'avait est détruit et un utilisateur au clavier se retrouve ramené en début de page."
+    },
+    {
+      "axis": "accessibility",
+      "severity": "majeur",
+      "file": "docs/index.html",
+      "line": 92,
+      "title": "Champ <select> sans label associé",
+      "fix": "Ajouter <label for=\"id\">…</label> (le placeholder ne suffit pas).",
+      "rule": "label",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "accessibility",
+      "severity": "majeur",
+      "file": "docs/index.html",
+      "line": 93,
+      "title": "Champ <select> sans label associé",
+      "fix": "Ajouter <label for=\"id\">…</label> (le placeholder ne suffit pas).",
+      "rule": "label",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "accessibility",
+      "severity": "majeur",
+      "file": "docs/index.html",
+      "line": 94,
+      "title": "Champ <input> sans label associé",
+      "fix": "Ajouter <label for=\"id\">…</label> (le placeholder ne suffit pas).",
+      "rule": "label",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "accessibility",
+      "severity": "mineur",
+      "file": "docs/index.html",
+      "line": 42,
+      "title": "Pas de lien d'évitement vers le contenu principal (RGAA 12.7)",
+      "fix": "Ajouter en tout début de <body> : <a class=\"sr-only\" href=\"#main\">Aller au contenu</a>, rendu visible au focus. Ajouter aussi tabindex=\"-1\" sur <main id=\"main\">.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "Le <body> commence directement par <div class=\"wrap\">, puis viennent l'en-tête et la navigation par onglets, sans aucun lien vers #main. La classe .sr-only est définie mais rien ne l'utilise pour un lien d'évitement, et le repère <main id=\"main\"> ne suffit pas pour le critère RGAA 12.7. L'impact res"
+    },
+    {
+      "axis": "accessibility",
+      "severity": "majeur",
+      "file": "docs/index.html",
+      "line": 47,
+      "title": "Le motif d'onglets ARIA est incomplet (RGAA 7.1)",
+      "fix": "Les <li> placés entre role=\"tablist\" et role=\"tab\" cassent la structure attendue : ajouter role=\"presentation\" sur chaque <li>. Mettre role=\"tabpanel\" et aria-labelledby sur <main id=\"main\">, et aria-controls=\"main\" sur chaque onglet. Gérer les flèches gauche/droite avec un tabindex mobile (tabindex=\"-1\" sur les onglets inactifs). Si ce comportement n'est pas voulu, retirer plutôt role=\"tablist\", role=\"tab\" et aria-selected et utiliser aria-current=\"page\".",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "Ligne 47 et ligne 59, des <li> sans role=\"presentation\" séparent role=\"tablist\" des boutons role=\"tab\". Ces boutons n'ont pas d'aria-controls, et <main id=\"main\"> n'a ni role=\"tabpanel\" ni aria-labelledby, donc le motif d'onglets ARIA reste incomplet pour les technologies d'assistance (RGAA 7.1)."
+    },
+    {
+      "axis": "security",
+      "severity": "critique",
+      "file": "docs/index.html",
+      "line": 51,
+      "title": "Identifiants dans une URL de connexion",
+      "fix": "Retirer le secret du code, le révoquer/faire tourner, le lire depuis une variable d'environnement ou un coffre (Vault).",
+      "rule": "secret",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "critique",
+      "file": "docs/index.html",
+      "line": 51,
+      "title": "Injection SQL : requête construite par concaténation / f-string",
+      "fix": "Utiliser des requêtes paramétrées (placeholders ? / %s) ou un ORM.",
+      "rule": "sqli",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "critique",
+      "file": "tests/test_agents.py",
+      "line": 69,
+      "title": "Identifiants dans une URL de connexion",
+      "fix": "Retirer le secret du code, le révoquer/faire tourner, le lire depuis une variable d'environnement ou un coffre (Vault).",
+      "rule": "secret",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "critique",
+      "file": "tests/test_static_checks.py",
+      "line": 25,
+      "title": "Injection SQL : requête construite par concaténation / f-string",
+      "fix": "Utiliser des requêtes paramétrées (placeholders ? / %s) ou un ORM.",
+      "rule": "sqli",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "critique",
+      "file": "tests/test_static_checks.py",
+      "line": 26,
+      "title": "Injection SQL : requête construite par concaténation / f-string",
+      "fix": "Utiliser des requêtes paramétrées (placeholders ? / %s) ou un ORM.",
+      "rule": "sqli",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "critique",
+      "file": "tests/test_static_checks.py",
+      "line": 27,
+      "title": "Injection SQL : requête construite par concaténation / f-string",
+      "fix": "Utiliser des requêtes paramétrées (placeholders ? / %s) ou un ORM.",
+      "rule": "sqli",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "critique",
+      "file": "tests/test_static_checks.py",
+      "line": 34,
+      "title": "Injection SQL : requête construite par concaténation / f-string",
+      "fix": "Utiliser des requêtes paramétrées (placeholders ? / %s) ou un ORM.",
+      "rule": "sqli",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "critique",
+      "file": "auditor/backends.py",
+      "line": 80,
+      "title": "Claude CLI lancé (-p, mode non interactif) avec la copie du dépôt audité comme répertoire de travail : un .claude/settings.json piégé (hooks, permissions) ou un CLAUDE.md de ce dépôt est chargé et peut exécuter des commandes sur la machine",
+      "fix": "Avant l'appel, supprimer de la copie de travail .claude/settings*.json et les hooks éventuels (ne recopier que les skills de l'outil), ou passer --setting-sources user avec un fichier --settings dédié qui interdit les hooks. Lancer l'audit dans un conteneur ou un bac à sable.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "La commande `claude -p` est lancée avec la copie du dépôt audité comme répertoire de travail. Elle ne contient ni `--setting-sources` ni `--settings`, et rien dans le code montré ne nettoie la copie : les hooks d'un `.claude/settings.json` piégé seraient donc chargés et exécutés comme commandes shel"
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "auditor/backends.py",
+      "line": 105,
+      "title": "Agent OpenCode lancé avec --auto (outils approuvés automatiquement, bash compris) dans le dépôt audité non fiable : une injection de prompt peut exécuter des commandes ; le dossier .opencode/ du dépôt (plugins, agents) n'est pas supprimé",
+      "fix": "Ajouter au opencode.json copié dans le dossier de travail un bloc \"permission\" qui refuse bash, edit, write et webfetch (\"deny\"), et ne garder que read/glob/grep. Avant de lancer l'agent, supprimer le dossier .opencode/ de la copie de travail (audit.py ne remplace aujourd'hui que opencode.json).",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "La ligne 105 lance bien `opencode run --auto` dans le dossier de travail du dépôt audité, qui n'est pas fiable, et rien dans le code montré ne restreint les permissions ; une injection de prompt dans le dépôt peut donc faire exécuter des commandes bash à l'agent, et je n'ai pas pu vérifier la partie"
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "auditor/static_checks.py",
+      "line": 52,
+      "title": "Utilisation de eval()",
+      "fix": "Supprimer eval ; parser explicitement la donnée.",
+      "rule": "eval",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "auditor/static_checks.py",
+      "line": 57,
+      "title": "XSS potentielle : injection HTML non échappée",
+      "fix": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify).",
+      "rule": "xss",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "auditor/static_checks.py",
+      "line": 60,
+      "title": "Vérification TLS désactivée",
+      "fix": "Réactiver la vérification des certificats.",
+      "rule": "tls",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "dashboard.py",
+      "line": 98,
+      "title": "XSS potentielle : injection HTML non échappée",
+      "fix": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify).",
+      "rule": "xss",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "dashboard.py",
+      "line": 111,
+      "title": "XSS potentielle : injection HTML non échappée",
+      "fix": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify).",
+      "rule": "xss",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "dashboard.py",
+      "line": 116,
+      "title": "XSS potentielle : injection HTML non échappée",
+      "fix": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify).",
+      "rule": "xss",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "dashboard.py",
+      "line": 146,
+      "title": "XSS potentielle : injection HTML non échappée",
+      "fix": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify).",
+      "rule": "xss",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "docs/index.html",
+      "line": 51,
+      "title": "Utilisation de eval()",
+      "fix": "Supprimer eval ; parser explicitement la donnée.",
+      "rule": "eval",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "docs/index.html",
+      "line": 59,
+      "title": "XSS potentielle : injection HTML non échappée",
+      "fix": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify).",
+      "rule": "xss",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "docs/index.html",
+      "line": 72,
+      "title": "XSS potentielle : injection HTML non échappée",
+      "fix": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify).",
+      "rule": "xss",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "docs/index.html",
+      "line": 77,
+      "title": "XSS potentielle : injection HTML non échappée",
+      "fix": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify).",
+      "rule": "xss",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "docs/index.html",
+      "line": 107,
+      "title": "XSS potentielle : injection HTML non échappée",
+      "fix": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify).",
+      "rule": "xss",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "fix.py",
+      "line": 49,
+      "title": "Algorithme de hash faible (MD5/SHA1)",
+      "fix": "Utiliser bcrypt / argon2 / scrypt pour les mots de passe, SHA-256+ sinon.",
+      "rule": "weakhash",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "tests/test_agents.py",
+      "line": 85,
+      "title": "Utilisation de eval()",
+      "fix": "Supprimer eval ; parser explicitement la donnée.",
+      "rule": "eval",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "tests/test_static_checks.py",
+      "line": 39,
+      "title": "XSS potentielle : injection HTML non échappée",
+      "fix": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify).",
+      "rule": "xss",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "tests/test_static_checks.py",
+      "line": 44,
+      "title": "XSS potentielle : injection HTML non échappée",
+      "fix": "Utiliser textContent / createElement, ou échapper/assainir (DOMPurify).",
+      "rule": "xss",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "mineur",
+      "file": "tests/test_static_checks.py",
+      "line": 77,
+      "title": "Jeton d'authentification à durée de vie longue",
+      "fix": "Réduire la durée (ex. 15 min à 1 h) et utiliser un jeton de rafraîchissement révocable.",
+      "rule": "long-token",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "greenit",
+      "severity": "majeur",
+      "file": "tests/test_static_checks.py",
+      "line": 118,
+      "title": "Polling toutes les 2000 ms (setInterval)",
+      "fix": "Espacer fortement, ou passer à des événements / WebSocket / SSE.",
+      "rule": "polling",
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "axis": "greenit",
+      "severity": "mineur",
+      "file": "auditor/inventory.py",
+      "line": 56,
+      "title": "Chaque fichier texte est lu en entier (jusqu'à 400 Ko) pour n'en examiner que les 4 premiers Ko, et cela pour tout le dépôt",
+      "fix": "Lire seulement le début du fichier : `with p.open('rb') as fh: chunk = fh.read(4096)` au lieu de `p.read_bytes()[:4096]`",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "La ligne 56 `p.read_bytes()[:4096]` charge en mémoire le fichier entier, jusqu'à MAX_TEXT_BYTES, pour chaque fichier non média du dépôt, puis n'en garde que 4096 octets ; c'est bien des E/S et de la mémoire gaspillées, et lire seulement 4096 octets avec `fh.read(4096)` corrige le problème, mais l'im"
+    },
+    {
+      "axis": "greenit",
+      "severity": "mineur",
+      "file": "auditor/static_checks.py",
+      "line": 20,
+      "title": "line_of() recompte les sauts de ligne depuis le début du fichier à chaque correspondance (coût quadratique sur les gros fichiers)",
+      "fix": "Calculer une seule fois par fichier les positions des sauts de ligne (liste d'offsets), puis retrouver le numéro de ligne avec bisect.bisect_right(offsets, pos) + 1. Ou bien parcourir les correspondances dans l'ordre en ne comptant que les sauts de ligne depuis la correspondance précédente.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "La ligne 20 exécute text.count(\"\\n\", 0, pos) depuis le début du fichier pour chaque correspondance renvoyée par iter_matches ; le coût est donc O(taille du fichier × nombre de correspondances), soit du calcul CPU gaspillé (axe écoconception), même si l'impact reste faible pour un outil d'audit lancé"
+    },
+    {
+      "axis": "greenit",
+      "severity": "mineur",
+      "file": "dashboard.py",
+      "line": 35,
+      "title": "repo_url() est appelée deux fois par dépôt dans la boucle de load(), ce qui lance à chaque fois un sous-processus `git remote get-url origin` dont le résultat est toujours le même",
+      "fix": "Calculer l'URL une seule fois avant la boucle (`base = repo_url()`), puis écrire `\"report\": f\"{base}/blob/main/results/{d.name}/AUDIT.md\" if base else f\"../results/{d.name}/AUDIT.md\"`. On peut aussi décorer repo_url avec `functools.lru_cache`.",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "À la ligne 35, repo_url() est bien appelée deux fois pour chaque dépôt : une fois dans la condition, une fois dans la f-string. Chaque appel relance un sous-processus git dont le résultat ne change pas. Ce calcul est inutile et doit être sorti de la boucle, mais l'impact reste faible sur un script l"
+    },
+    {
+      "axis": "greenit",
+      "severity": "mineur",
+      "file": "hooks/sync-coauthors.sh",
+      "line": 10,
+      "title": "Un appel API GitHub par collaborateur dans une boucle (N+1 requêtes réseau)",
+      "fix": "Récupérer login, id et nom en une seule requête GraphQL (gh api graphql, repository.collaborators { nodes { login databaseId name } }) au lieu d'appeler users/$login pour chaque collaborateur",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "La boucle lance bien un appel `gh api users/$login` par collaborateur, en plus de l'appel qui liste les collaborateurs (N+1 requêtes réseau). Une seule requête GraphQL suffirait, mais l'impact reste faible : c'est un script de développement lancé à la main, sur un petit nombre de collaborateurs."
+    },
+    {
+      "axis": "greenit",
+      "severity": "mineur",
+      "file": "tests/helpers.py",
+      "line": 9,
+      "title": "Dossiers temporaires créés à chaque test et jamais supprimés (dont un PNG factice de 400 Ko), qui s'accumulent dans /tmp",
+      "fix": "Utiliser tempfile.TemporaryDirectory() ou enregistrer shutil.rmtree(root) via addCleanup dans les tests appelants pour supprimer le dépôt temporaire après chaque scan",
+      "rule": null,
+      "sources": [
+        "llm"
+      ],
+      "verification": "Ligne 9, `tempfile.mkdtemp()` crée un dossier à chaque appel de `scan_files`, et rien ne le supprime ensuite : ni `shutil.rmtree`, ni `TemporaryDirectory`, ni nettoyage dans le helper. Le PNG de 400 Ko vient des tests appelants et n'apparaît pas dans ce fichier. L'accumulation dans /tmp est donc rée"
+    }
+  ]
+}

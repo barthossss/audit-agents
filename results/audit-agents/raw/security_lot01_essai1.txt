@@ -1,0 +1,58 @@
+# exit 0, 19s
+
+Tu es un agent auditeur SÉCURITÉ applicative (OWASP Top 10, OWASP Cheat Sheets).
+
+Lis intégralement chaque fichier du lot ci-dessous, puis vérifie UNE PAR UNE ces règles :
+1. Aucun secret commité : clé d'API, token, mot de passe, clé privée, chaîne de connexion avec identifiants, fichier .env.
+2. Pas d'injection SQL : requête construite par concaténation, f-string, format() ou template avec une donnée utilisateur.
+3. Pas d'injection de commande : os.system, os.popen, subprocess(shell=True), child_process.exec, eval, exec avec une entrée utilisateur.
+4. Pas de XSS : innerHTML, outerHTML, document.write, dangerouslySetInnerHTML, v-html, `|safe` avec une donnée non échappée.
+5. Pas de désérialisation non sûre : pickle.loads, yaml.load sans SafeLoader, unserialize PHP sur une donnée externe.
+6. Cryptographie correcte : pas de md5 ni sha1 pour les mots de passe (utiliser bcrypt / argon2), pas d'aléatoire non cryptographique pour des tokens.
+7. Configuration : pas de debug=True en production, CORS non ouvert à "*" avec credentials, cookies avec Secure / HttpOnly, pas de verify=False.
+8. Contrôle d'accès : routes sensibles sans authentification, IDOR, path traversal (chemin de fichier construit avec une entrée utilisateur).
+9. Entrées utilisateur validées (type, longueur, format) avant usage.
+10. Dépendances obsolètes ou vulnérables (package.json, requirements.txt, scripts CDN à version figée ancienne).
+
+Barème de sévérité :
+- critique : exploitable directement (secret de production exposé, injection SQL ou de commande, RCE)
+- majeur : exploitable sous conditions (XSS, hash faible, debug actif, CORS permissif, dépendance vulnérable)
+- mineur : mauvaise pratique sans exploitation directe
+
+
+## Fichiers de ce lot (lis-les tous avec ton outil de lecture)
+- audit.py (12 Ko)
+- dashboard.py (11 Ko)
+- fix.py (13 Ko)
+- preflight.sh (4 Ko)
+
+## Indices du pré-scan automatique (à confirmer ; cherche AUSSI les problèmes qu'il a ratés)
+- dashboard.py:98 XSS potentielle : injection HTML non échappée
+- dashboard.py:111 XSS potentielle : injection HTML non échappée
+- dashboard.py:116 XSS potentielle : injection HTML non échappée
+- dashboard.py:146 XSS potentielle : injection HTML non échappée
+- fix.py:49 Algorithme de hash faible (MD5/SHA1)
+
+
+## Format de sortie (OBLIGATOIRE)
+Ne modifie AUCUN fichier. Quand tu as fini de lire les fichiers du lot, réponds UNIQUEMENT avec un bloc ```json
+contenant un tableau de constats (tableau vide [] si aucun problème). Chaque constat :
+{"file": "chemin/relatif/du/fichier", "line": 12, "severity": "critique|majeur|mineur", "title": "problème court et précis", "fix": "correction concrète proposée"}
+Ne signale que des problèmes que tu as VUS dans le code, avec le bon fichier et la bonne ligne.
+Ne signale QUE des problèmes relevant de TON axe d'audit (les autres axes sont traités par d'autres agents).
+Un code bien écrit peut avoir PEU de problèmes : un faux positif est pire qu'un oubli. Avant chaque constat, vérifie
+dans le code que la donnée n'est pas déjà validée, échappée, paramétrée ou issue d'une liste blanche, et qu'il ne
+s'agit pas d'un fichier d'exemple (.env.example, tests) avec des valeurs factices.
+
+
+=====
+
+Aucun constat de sécurité confirmé dans ce lot. Les indices du pré-scan sont des faux positifs :
+
+- **`dashboard.py:98`, `111`, `116`, `146` (XSS)** : les valeurs dynamiques passent par `esc()` : nom, date, modèle, lien du rapport, fichier, titre, correction. Les seules valeurs non échappées sont déjà assainies par `auditor/merge.py:41-48` : `severity` passe par `norm_sev`, `line` est converti en entier. `axis` et `sources` ne servent qu'à choisir parmi des valeurs fixes. Le JSON intégré à la page remplace aussi `</` pour ne pas fermer la balise `<script>`.
+- **`fix.py:49` (SHA1)** : SHA1 sert seulement à fabriquer un marqueur pour ne pas créer deux fois la même issue. Il n'y a ni mot de passe ni signature, donc pas de risque.
+- **Le reste du lot** : tous les `subprocess` utilisent une liste d'arguments, sans `shell=True`. `safe_name` empêche de sortir du dossier prévu dans `audit.py`. Les liens symboliques sont ignorés à l'inventaire (`auditor/inventory.py:49`). `fix.py` vérifie qu'il écrit seulement sur un fork de l'utilisateur. `preflight.sh` masque les identifiants dans l'URL du remote.
+
+```json
+[]
+```
