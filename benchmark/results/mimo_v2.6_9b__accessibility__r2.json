@@ -1,0 +1,8 @@
+{
+ "model": "mimo-v2.6:9b",
+ "axis": "accessibility",
+ "seconds": 900.0,
+ "status": "timeout",
+ "rep": 2,
+ "output": "Je commence par cartographier le dépôt pour repérer tous les fichiers HTML, CSS et JS.\n"
+}
