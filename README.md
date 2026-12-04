@@ -56,6 +56,7 @@ python3 audit.py https://github.com/org/repo.git            # audit local (Ollam
 python3 audit.py ../repo --model codex --verifier claude    # configuration des rapports livrés
 python3 dashboard.py                                        # régénère docs/index.html
 python3 fix.py results/repo                                 # fork + issues + PR de correctifs
+python3 -m unittest discover -s tests -t .                  # 30 tests unitaires, < 1 s
 ```
 
 Python 3.10+, **aucune dépendance Python** (bibliothèque standard, voir `requirements.txt`) ; `--static-only` marche avec Python seul. Moteurs : [Ollama](https://ollama.com) +
@@ -161,6 +162,7 @@ auditor/                 le moteur
 results/<dépôt>/         AUDIT.md, findings.json, history.jsonl, issues.json, raw/ (prompts et réponses)
 docs/                    architecture.md, adr/ (décisions), index.html (tableau de bord)
 benchmark/               dépôt piégé, vérité terrain, banc de mesure des modèles
+tests/                   tests unitaires (pré-scan, fusion, extraction, vérificateur, masquage)
 hooks/                   hooks git : pre-commit (secrets), prepare-commit-msg (co-auteurs de l'équipe)
 AGENTS.md                contexte pour les assistants de code (Claude Code, Codex, OpenCode)
 ```
