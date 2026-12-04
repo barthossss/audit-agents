@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "target": "https://github.com/RoxaneGall/audit-05-piscine.git",
+    "name": "audit-05-piscine",
+    "date": "2026-12-04 15:21",
+    "model": "ollama/qwen3.5:4b",
+    "verifier": "ollama/qwen3.5:4b",
+    "axes": [
+      "accessibility",
+      "security",
+      "greenit"
+    ],
+    "files": 19,
+    "text_files": 16,
+    "seconds": 87.4,
+    "agent_stats": {
+      "accessibility": {
+        "batches": 1,
+        "done": 1,
+        "skipped": 0,
+        "seconds": 17.744343519210815,
+        "failures": 0
+      },
+      "security": {
+        "batches": 1,
+        "done": 1,
+        "skipped": 0,
+        "seconds": 22.711589813232422,
+        "failures": 0
+      },
+      "greenit": {
+        "batches": 1,
+        "done": 1,
+        "skipped": 0,
+        "seconds": 40.74054574966431,
+        "failures": 0
+      }
+    },
+    "llm_findings": 5,
+    "static_findings": 3,
+    "dropped": 0,
+    "rejected": 2,
+    "verify_passes": 2,
+    "status": "complet",
+    "commit": "27b258a3daf1f6840b40080934cf1983cc44e8e6",
+    "models": {
+      "agents": "ollama/qwen3.5:4b",
+      "verifier": "ollama/qwen3.5:4b"
+    }
+  },
+  "findings": [
+    {
+      "axis": "accessibility",
+      "severity": "majeur",
+      "file": "public/index.html",
+      "line": 68,
+      "title": "Image sans attribut alt",
+      "fix": "Ajouter un alt descriptif (alt=\"\" si purement décorative).",
+      "rule": "img-alt",
+      "sources": [
+        "llm",
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "scripts/initialiser.js",
+      "line": 1,
+      "title": "Mot de passe (compte de démo / par défaut) écrit dans un commentaire",
+      "fix": "Supprimer ou obfuscérer la mention 'mot de passe : demo-piscine, à changer' en commentaire",
+      "rule": "comment-password",
+      "sources": [
+        "llm",
+        "static"
+      ]
+    },
+    {
+      "axis": "security",
+      "severity": "majeur",
+      "file": "src/routes/auth.js",
+      "line": 20,
+      "title": "Jeton d'authentification à durée de vie longue",
+      "fix": "Réduire la durée (ex. 15 min à 1 h) et utiliser un jeton de rafraîchissement révocable.",
+      "rule": "long-token",
+      "sources": [
+        "llm",
+        "static"
+      ]
+    }
+  ]
+}

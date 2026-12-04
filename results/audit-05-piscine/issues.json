@@ -13,15 +13,15 @@
     "severity": "majeur",
     "file": "public/css/style.css",
     "line": 20,
-    "title": "Contraste insuffisant de l’indicateur de focus sur fond blanc (RGAA 3.3)"
+    "title": "Contraste du contour de focus de 2,01:1 sur fond blanc, inférieur au minimum de 3:1 (RGAA 3.3)"
   },
   {
     "issue": 3,
     "axis": "security",
     "severity": "majeur",
     "file": "package.json",
-    "line": 19,
-    "title": "Express 4.21.2 embarque un parseur de corps vulnérable au déni de service"
+    "line": 18,
+    "title": "Dépendance vulnérable : compression 1.7.5 (1 vulnérabilité(s) connue(s), gravité max high : CVE-2026-87776)"
   },
   {
     "issue": 4,
@@ -32,12 +32,12 @@
     "title": "Mot de passe (compte de démo / par défaut) écrit dans un commentaire"
   },
   {
-    "issue": 5,
+    "issue": 11,
     "axis": "security",
-    "severity": "majeur",
-    "file": "scripts/initialiser.js",
-    "line": 13,
-    "title": "Compte de démonstration installé par défaut"
+    "severity": "mineur",
+    "file": "src/routes/auth.js",
+    "line": 18,
+    "title": "Le temps de réponse de la connexion permet de distinguer les adresses inscrites"
   },
   {
     "issue": 6,
@@ -53,7 +53,7 @@
     "severity": "majeur",
     "file": "src/routes/creneaux.js",
     "line": 27,
-    "title": "Un compte peut épuiser les places en réservant plusieurs fois le même créneau"
+    "title": "Un seul nageur peut épuiser les places en réservant plusieurs fois le même créneau"
   },
   {
     "issue": 8,
@@ -61,6 +61,78 @@
     "severity": "majeur",
     "file": "src/server.js",
     "line": 9,
-    "title": "La configuration accepte un secret JWT faible ou la valeur d’exemple"
+    "title": "Le serveur accepte la valeur publique de JWT_SECRET fournie dans le modèle .env.example"
+  },
+  {
+    "issue": 12,
+    "axis": "security",
+    "severity": "mineur",
+    "file": "src/routes/creneaux.js",
+    "line": 10,
+    "title": "Le tri accepte des propriétés héritées qui rendent la requête SQL invalide"
+  },
+  {
+    "issue": 13,
+    "axis": "security",
+    "severity": "mineur",
+    "file": "src/routes/creneaux.js",
+    "line": 11,
+    "title": "La pagination accepte des valeurs partielles ou trop grandes pour produire un OFFSET valide"
+  },
+  {
+    "issue": 14,
+    "axis": "greenit",
+    "severity": "mineur",
+    "file": "public/index.html",
+    "line": 7,
+    "title": "La feuille de style et le script sont servis sans minification"
+  },
+  {
+    "issue": 15,
+    "axis": "greenit",
+    "severity": "mineur",
+    "file": "public/index.html",
+    "line": 68,
+    "title": "Le plan d’accès en fin de page est chargé immédiatement"
+  },
+  {
+    "issue": 16,
+    "axis": "greenit",
+    "severity": "mineur",
+    "file": "public/js/app.js",
+    "line": 4,
+    "title": "Le formateur de date est recréé deux fois par créneau"
+  },
+  {
+    "issue": 17,
+    "axis": "greenit",
+    "severity": "mineur",
+    "file": "public/js/app.js",
+    "line": 35,
+    "title": "Chaque créneau est inséré séparément dans la liste affichée"
+  },
+  {
+    "issue": 18,
+    "axis": "greenit",
+    "severity": "mineur",
+    "file": "public/js/app.js",
+    "line": 58,
+    "title": "L’affluence continue d’être interrogée lorsque l’onglet est masqué"
+  },
+  {
+    "issue": 19,
+    "axis": "greenit",
+    "severity": "mineur",
+    "file": "src/routes/creneaux.js",
+    "line": 14,
+    "title": "Le filtre et le tri chronologique par défaut ne disposent pas d’index sur debut"
+  },
+  {
+    "issue": 20,
+    "axis": "greenit",
+    "severity": "mineur",
+    "file": "src/routes/creneaux.js",
+    "line": 21,
+    "title": "La même requête SQL d’affluence est préparée à chaque appel"
   }
 ]

@@ -60,7 +60,9 @@ def results_index(repos):
         eng = m.get("model") or "pré-scan"
         if m.get("verifier"):
             eng += f" + vérif. {m['verifier']}"
-        L.append(f"| [{r['name']}]({m['target']}) | {m['date']} | `{eng}` | {n('accessibility')} | {n('security')} | "
+        target = m["target"]
+        label = f"[{r['name']}]({target})" if target.startswith("https://") else r["name"]
+        L.append(f"| {label} | {m['date']} | `{eng}` | {n('accessibility')} | {n('security')} | "
                  f"{n('greenit')} | {sum(f['severity'] == 'critique' for f in F)} | **{len(F)}** | "
                  f"[AUDIT.md]({r['name']}/AUDIT.md) · [JSON]({r['name']}/findings.json) |")
     L += ["", "Chaque dossier contient aussi `raw/` : prompts envoyés aux agents, réponses brutes et faux positifs écartés.", ""]
