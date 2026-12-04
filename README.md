@@ -15,6 +15,9 @@ Hackathon Epitech × onepoint, 4 décembre 2026.
 Chaque constat indique : **axe**, **sévérité** (critique / majeur / mineur), **fichier:ligne**, **correction proposée**
 et **source** (agent LLM contre-vérifié et/ou règle déterministe). Tous les rapports : [`results/`](results/README.md).
 Vue d'ensemble interactive : [`docs/index.html`](docs/index.html) (tableau de bord généré par `dashboard.py`).
+Les constats existent aussi au format **SARIF** (`findings.sarif`), lu par GitHub Code Scanning : voir les alertes sur
+[audit-finale](https://github.com/barthossss/audit-finale/security/code-scanning) et
+[audit-05-piscine](https://github.com/barthossss/audit-05-piscine/security/code-scanning).
 
 ## En un schéma
 
@@ -159,7 +162,7 @@ auditor/                 le moteur
   report.py                AUDIT.md, findings.json, historique
   redact.py                masquage des secrets
 .claude/skills/          skills d'accessibilité (RGAA, faux positifs, contraste WCAG)
-results/<dépôt>/         AUDIT.md, findings.json, history.jsonl, issues.json, raw/ (prompts et réponses)
+results/<dépôt>/         AUDIT.md, findings.json, findings.sarif, history.jsonl, issues.json, raw/ (prompts et réponses)
 docs/                    architecture.md, adr/ (décisions), index.html (tableau de bord)
 benchmark/               dépôt piégé, vérité terrain, banc de mesure des modèles
 tests/                   tests unitaires (pré-scan, fusion, extraction, vérificateur, masquage)

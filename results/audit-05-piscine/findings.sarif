@@ -1,0 +1,754 @@
+{
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "audit-agents",
+     "informationUri": "https://github.com/barthossss/audit-agents",
+     "rules": [
+      {
+       "id": "accessibility/img-alt",
+       "name": "accessibility_img-alt",
+       "shortDescription": {
+        "text": "Image sans attribut alt"
+       },
+       "help": {
+        "text": "Ajouter alt=\"Plan d’accès à la piscine des Tilleuls\" et décrire à proximité la position de l’arrêt et de la piscine par rapport au carrefour représenté sur le plan."
+       },
+       "defaultConfiguration": {
+        "level": "error"
+       },
+       "properties": {
+        "tags": [
+         "accessibilite",
+         "critique"
+        ]
+       }
+      },
+      {
+       "id": "accessibility/agent/contraste-insuffisant-de-l-indicateur-de-focus-sur",
+       "name": "accessibility_agent_contraste-insuffisant-de-l-indicateur-de-focus-sur",
+       "shortDescription": {
+        "text": "Contraste insuffisant de l’indicateur de focus sur fond blanc (RGAA 3.3)"
+       },
+       "help": {
+        "text": "Utiliser #946000 pour le contour sur fond blanc afin de passer de 2,01:1 à 5,34:1. Définir .entete :focus-visible { outline-color: #f2a900; } pour conserver un contraste de 4,31:1 sur le fond bleu de l’en-tête."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "accessibilite",
+         "majeur"
+        ]
+       }
+      },
+      {
+       "id": "security/agent/express-4-21-2-embarque-un-parseur-de-corps-vuln-r",
+       "name": "security_agent_express-4-21-2-embarque-un-parseur-de-corps-vuln-r",
+       "shortDescription": {
+        "text": "Express 4.21.2 embarque un parseur de corps vulnérable au déni de service"
+       },
+       "help": {
+        "text": "Mettre à jour Express et vérifier que la version résolue de body-parser est au moins 1.20.9 sur la branche 1.x ou 2.4.0 sur la branche 2.x. Désactiver inflate sur express.json si les corps compressés sont inutiles. [Avis CVE-2026-111181](https://github.com/expressjs/body-parser/security/advisories/GHSA-27r3-jxmh-p828)"
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "majeur"
+        ],
+        "security-severity": "6.0"
+       }
+      },
+      {
+       "id": "security/comment-password",
+       "name": "security_comment-password",
+       "shortDescription": {
+        "text": "Mot de passe (compte de démo / par défaut) écrit dans un commentaire"
+       },
+       "help": {
+        "text": "Supprimer le mot de passe du code, forcer sa création/changement au premier lancement."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "majeur"
+        ],
+        "security-severity": "6.0"
+       }
+      },
+      {
+       "id": "security/agent/compte-de-d-monstration-install-par-d-faut",
+       "name": "security_agent_compte-de-d-monstration-install-par-d-faut",
+       "shortDescription": {
+        "text": "Compte de démonstration installé par défaut"
+       },
+       "help": {
+        "text": "Réserver la création du compte de démonstration à une commande de développement distincte, générer un mot de passe unique à chaque création et supprimer le compte des bases déployées."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "majeur"
+        ],
+        "security-severity": "6.0"
+       }
+      },
+      {
+       "id": "security/long-token",
+       "name": "security_long-token",
+       "shortDescription": {
+        "text": "Jeton d'authentification à durée de vie longue"
+       },
+       "help": {
+        "text": "Limiter les jetons d’accès à 15 minutes. Si une session longue est nécessaire, utiliser des jetons de renouvellement rotatifs et révocables côté serveur."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "majeur"
+        ],
+        "security-severity": "6.0"
+       }
+      },
+      {
+       "id": "security/agent/un-compte-peut-puiser-les-places-en-r-servant-plus",
+       "name": "security_agent_un-compte-peut-puiser-les-places-en-r-servant-plus",
+       "shortDescription": {
+        "text": "Un compte peut épuiser les places en réservant plusieurs fois le même créneau"
+       },
+       "help": {
+        "text": "Imposer une contrainte UNIQUE sur le couple creneau_id et nageur_id après traitement des doublons existants. Renvoyer 409 pour une réservation répétée et préserver l’annulation du décrément en cas d’échec."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "majeur"
+        ],
+        "security-severity": "6.0"
+       }
+      },
+      {
+       "id": "security/agent/la-configuration-accepte-un-secret-jwt-faible-ou-l",
+       "name": "security_agent_la-configuration-accepte-un-secret-jwt-faible-ou-l",
+       "shortDescription": {
+        "text": "La configuration accepte un secret JWT faible ou la valeur d’exemple"
+       },
+       "help": {
+        "text": "Exiger une clé HS256 générée aléatoirement d’au moins 32 octets, fournie par le gestionnaire de secrets. Contrôler sa longueur après décodage et rejeter explicitement la valeur d’exemple."
+       },
+       "defaultConfiguration": {
+        "level": "warning"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "majeur"
+        ],
+        "security-severity": "6.0"
+       }
+      },
+      {
+       "id": "security/agent/le-corps-d-une-requ-te-de-connexion-malform-e-peut",
+       "name": "security_agent_le-corps-d-une-requ-te-de-connexion-malform-e-peut",
+       "shortDescription": {
+        "text": "Le corps d’une requête de connexion malformée peut être journalisé"
+       },
+       "help": {
+        "text": "Journaliser uniquement des champs sélectionnés comme le type d’erreur et l’identifiant de requête. Exclure le corps, les en-têtes d’authentification et les messages du parseur susceptibles de reproduire la saisie."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "mineur"
+        ],
+        "security-severity": "3.0"
+       }
+      },
+      {
+       "id": "security/agent/la-liste-des-tris-accepte-des-propri-t-s-h-rit-es",
+       "name": "security_agent_la-liste-des-tris-accepte-des-propri-t-s-h-rit-es",
+       "shortDescription": {
+        "text": "La liste des tris accepte des propriétés héritées"
+       },
+       "help": {
+        "text": "Exiger une chaîne et vérifier la clé avec Object.hasOwn(TRI, tri) avant de lire la colonne interpolée. Utiliser debut par défaut en l’absence de paramètre et renvoyer 400 pour une valeur invalide."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "mineur"
+        ],
+        "security-severity": "3.0"
+       }
+      },
+      {
+       "id": "security/agent/la-r-servation-accepte-les-cr-neaux-d-j-commenc-s",
+       "name": "security_agent_la-r-servation-accepte-les-cr-neaux-d-j-commenc-s",
+       "shortDescription": {
+        "text": "La réservation accepte les créneaux déjà commencés"
+       },
+       "help": {
+        "text": "Ajouter à la mise à jour transactionnelle la condition de date utilisée par la liste publique pour refuser les réservations après le début du créneau."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "security",
+         "mineur"
+        ],
+        "security-severity": "3.0"
+       }
+      },
+      {
+       "id": "greenit/agent/css-et-javascript-servis-sans-minification",
+       "name": "greenit_agent_css-et-javascript-servis-sans-minification",
+       "shortDescription": {
+        "text": "CSS et JavaScript servis sans minification"
+       },
+       "help": {
+        "text": "Minifier style.css et app.js lors de la préparation du déploiement et servir les versions minifiées avec la compression HTTP déjà activée."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "mineur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/plan-d-acc-s-charg-d-s-l-ouverture-de-la-page",
+       "name": "greenit_agent_plan-d-acc-s-charg-d-s-l-ouverture-de-la-page",
+       "shortDescription": {
+        "text": "Plan d’accès chargé dès l’ouverture de la page"
+       },
+       "help": {
+        "text": "Ajouter loading=\"lazy\" au plan situé en bas de page pour différer sa requête jusqu’à ce qu’il approche de la zone visible."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "mineur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/date-format-e-deux-fois-par-cr-neau",
+       "name": "greenit_agent_date-format-e-deux-fois-par-cr-neau",
+       "shortDescription": {
+        "text": "Date formatée deux fois par créneau"
+       },
+       "help": {
+        "text": "Créer le formateur Intl.DateTimeFormat une seule fois et réutiliser la date formatée dans le texte visible et le libellé du bouton."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "mineur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/insertion-dans-le-dom-chaque-it-ration",
+       "name": "greenit_agent_insertion-dans-le-dom-chaque-it-ration",
+       "shortDescription": {
+        "text": "Insertion dans le DOM à chaque itération"
+       },
+       "help": {
+        "text": "Construire les éléments de liste dans un DocumentFragment, puis appeler liste.replaceChildren(fragment) une seule fois après la boucle."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "mineur"
+        ]
+       }
+      },
+      {
+       "id": "greenit/agent/filtrage-et-tri-par-date-sans-index",
+       "name": "greenit_agent_filtrage-et-tri-par-date-sans-index",
+       "shortDescription": {
+        "text": "Filtrage et tri par date sans index"
+       },
+       "help": {
+        "text": "Ajouter un index SQLite sur creneaux(debut) pour accélérer le filtre sur les créneaux à venir et le tri par défaut, puis vérifier son utilisation avec EXPLAIN QUERY PLAN."
+       },
+       "defaultConfiguration": {
+        "level": "note"
+       },
+       "properties": {
+        "tags": [
+         "green-it",
+         "mineur"
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "results": [
+    {
+     "ruleId": "accessibility/img-alt",
+     "level": "error",
+     "message": {
+      "text": "Image sans attribut alt\nCorrection : Ajouter alt=\"Plan d’accès à la piscine des Tilleuls\" et décrire à proximité la position de l’arrêt et de la piscine par rapport au carrefour représenté sur le plan."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "public/index.html"
+        },
+        "region": {
+         "startLine": 68
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "accessibility",
+      "severite": "critique",
+      "sources": [
+       "llm",
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "accessibility/agent/contraste-insuffisant-de-l-indicateur-de-focus-sur",
+     "level": "warning",
+     "message": {
+      "text": "Contraste insuffisant de l’indicateur de focus sur fond blanc (RGAA 3.3)\nCorrection : Utiliser #946000 pour le contour sur fond blanc afin de passer de 2,01:1 à 5,34:1. Définir .entete :focus-visible { outline-color: #f2a900; } pour conserver un contraste de 4,31:1 sur le fond bleu de l’en-tête."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "public/css/style.css"
+        },
+        "region": {
+         "startLine": 20
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "accessibility",
+      "severite": "majeur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/agent/express-4-21-2-embarque-un-parseur-de-corps-vuln-r",
+     "level": "warning",
+     "message": {
+      "text": "Express 4.21.2 embarque un parseur de corps vulnérable au déni de service\nCorrection : Mettre à jour Express et vérifier que la version résolue de body-parser est au moins 1.20.9 sur la branche 1.x ou 2.4.0 sur la branche 2.x. Désactiver inflate sur express.json si les corps compressés sont inutiles. [Avis CVE-2026-111181](https://github.com/expressjs/body-parser/security/advisories/GHSA-27r3-jxmh-p828)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "package.json"
+        },
+        "region": {
+         "startLine": 19
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/comment-password",
+     "level": "warning",
+     "message": {
+      "text": "Mot de passe (compte de démo / par défaut) écrit dans un commentaire\nCorrection : Supprimer le mot de passe du code, forcer sa création/changement au premier lancement."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "scripts/initialiser.js"
+        },
+        "region": {
+         "startLine": 1
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/agent/compte-de-d-monstration-install-par-d-faut",
+     "level": "warning",
+     "message": {
+      "text": "Compte de démonstration installé par défaut\nCorrection : Réserver la création du compte de démonstration à une commande de développement distincte, générer un mot de passe unique à chaque création et supprimer le compte des bases déployées."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "scripts/initialiser.js"
+        },
+        "region": {
+         "startLine": 13
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/long-token",
+     "level": "warning",
+     "message": {
+      "text": "Jeton d'authentification à durée de vie longue\nCorrection : Limiter les jetons d’accès à 15 minutes. Si une session longue est nécessaire, utiliser des jetons de renouvellement rotatifs et révocables côté serveur."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/routes/auth.js"
+        },
+        "region": {
+         "startLine": 20
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "llm",
+       "static"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/agent/un-compte-peut-puiser-les-places-en-r-servant-plus",
+     "level": "warning",
+     "message": {
+      "text": "Un compte peut épuiser les places en réservant plusieurs fois le même créneau\nCorrection : Imposer une contrainte UNIQUE sur le couple creneau_id et nageur_id après traitement des doublons existants. Renvoyer 409 pour une réservation répétée et préserver l’annulation du décrément en cas d’échec."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/routes/creneaux.js"
+        },
+        "region": {
+         "startLine": 27
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/agent/la-configuration-accepte-un-secret-jwt-faible-ou-l",
+     "level": "warning",
+     "message": {
+      "text": "La configuration accepte un secret JWT faible ou la valeur d’exemple\nCorrection : Exiger une clé HS256 générée aléatoirement d’au moins 32 octets, fournie par le gestionnaire de secrets. Contrôler sa longueur après décodage et rejeter explicitement la valeur d’exemple."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/server.js"
+        },
+        "region": {
+         "startLine": 9
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "majeur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/agent/le-corps-d-une-requ-te-de-connexion-malform-e-peut",
+     "level": "note",
+     "message": {
+      "text": "Le corps d’une requête de connexion malformée peut être journalisé\nCorrection : Journaliser uniquement des champs sélectionnés comme le type d’erreur et l’identifiant de requête. Exclure le corps, les en-têtes d’authentification et les messages du parseur susceptibles de reproduire la saisie."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/server.js"
+        },
+        "region": {
+         "startLine": 34
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/agent/la-liste-des-tris-accepte-des-propri-t-s-h-rit-es",
+     "level": "note",
+     "message": {
+      "text": "La liste des tris accepte des propriétés héritées\nCorrection : Exiger une chaîne et vérifier la clé avec Object.hasOwn(TRI, tri) avant de lire la colonne interpolée. Utiliser debut par défaut en l’absence de paramètre et renvoyer 400 pour une valeur invalide."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/routes/creneaux.js"
+        },
+        "region": {
+         "startLine": 10
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "security/agent/la-r-servation-accepte-les-cr-neaux-d-j-commenc-s",
+     "level": "note",
+     "message": {
+      "text": "La réservation accepte les créneaux déjà commencés\nCorrection : Ajouter à la mise à jour transactionnelle la condition de date utilisée par la liste publique pour refuser les réservations après le début du créneau."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/routes/creneaux.js"
+        },
+        "region": {
+         "startLine": 27
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "security",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/css-et-javascript-servis-sans-minification",
+     "level": "note",
+     "message": {
+      "text": "CSS et JavaScript servis sans minification\nCorrection : Minifier style.css et app.js lors de la préparation du déploiement et servir les versions minifiées avec la compression HTTP déjà activée."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "public/index.html"
+        },
+        "region": {
+         "startLine": 7
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/plan-d-acc-s-charg-d-s-l-ouverture-de-la-page",
+     "level": "note",
+     "message": {
+      "text": "Plan d’accès chargé dès l’ouverture de la page\nCorrection : Ajouter loading=\"lazy\" au plan situé en bas de page pour différer sa requête jusqu’à ce qu’il approche de la zone visible."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "public/index.html"
+        },
+        "region": {
+         "startLine": 68
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/date-format-e-deux-fois-par-cr-neau",
+     "level": "note",
+     "message": {
+      "text": "Date formatée deux fois par créneau\nCorrection : Créer le formateur Intl.DateTimeFormat une seule fois et réutiliser la date formatée dans le texte visible et le libellé du bouton."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "public/js/app.js"
+        },
+        "region": {
+         "startLine": 28
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/insertion-dans-le-dom-chaque-it-ration",
+     "level": "note",
+     "message": {
+      "text": "Insertion dans le DOM à chaque itération\nCorrection : Construire les éléments de liste dans un DocumentFragment, puis appeler liste.replaceChildren(fragment) une seule fois après la boucle."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "public/js/app.js"
+        },
+        "region": {
+         "startLine": 35
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    },
+    {
+     "ruleId": "greenit/agent/filtrage-et-tri-par-date-sans-index",
+     "level": "note",
+     "message": {
+      "text": "Filtrage et tri par date sans index\nCorrection : Ajouter un index SQLite sur creneaux(debut) pour accélérer le filtre sur les créneaux à venir et le tri par défaut, puis vérifier son utilisation avec EXPLAIN QUERY PLAN."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "src/routes/creneaux.js"
+        },
+        "region": {
+         "startLine": 14
+        }
+       }
+      }
+     ],
+     "properties": {
+      "axe": "greenit",
+      "severite": "mineur",
+      "sources": [
+       "llm"
+      ]
+     }
+    }
+   ],
+   "properties": {
+    "cible": "https://github.com/RoxaneGall/audit-05-piscine.git",
+    "date": "2026-12-04 10:36",
+    "moteur": "codex + claude"
+   }
+  }
+ ]
+}

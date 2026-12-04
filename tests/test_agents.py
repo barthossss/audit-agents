@@ -77,3 +77,21 @@ class Masquage(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ExportSARIF(unittest.TestCase):
+    def test_structure(self):
+        from auditor import sarif
+        F = [{"axis": "security", "severity": "critique", "file": "app.js", "line": 3, "title": "eval()",
+              "fix": "Supprimer eval", "rule": "eval", "sources": ["static"]},
+             {"axis": "greenit", "severity": "mineur", "file": "img/a.png", "line": None, "title": "Image lourde",
+              "fix": "", "rule": None, "sources": ["llm"]}]
+        s = sarif.to_sarif({"target": "x", "date": "d", "model": "codex"}, F)
+        run = s["runs"][0]
+        self.assertEqual(s["version"], "2.1.0")
+        self.assertEqual([r["level"] for r in run["results"]], ["error", "note"])
+        self.assertEqual(run["results"][0]["locations"][0]["physicalLocation"]["region"]["startLine"], 3)
+        self.assertNotIn("region", run["results"][1]["locations"][0]["physicalLocation"])
+        ids = {r["id"] for r in run["tool"]["driver"]["rules"]}
+        self.assertEqual(ids, {"security/eval", "greenit/agent/image-lourde"})
+        self.assertEqual(run["tool"]["driver"]["rules"][0]["properties"]["security-severity"], "9.0")
