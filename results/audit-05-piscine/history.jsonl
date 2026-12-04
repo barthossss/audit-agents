@@ -1,1 +1,2 @@
 {"date": "2026-12-04 10:36", "model": "codex", "verifier": "claude", "status": "complet", "total": 16, "counts": {"accessibility": {"critique": 1, "majeur": 1, "mineur": 0}, "security": {"critique": 0, "majeur": 6, "mineur": 3}, "greenit": {"critique": 0, "majeur": 0, "mineur": 5}}}
+{"date": "2026-12-04 13:08", "model": "codex", "verifier": "claude", "status": "complet", "total": 12, "counts": {"accessibility": {"critique": 1, "majeur": 1, "mineur": 0}, "security": {"critique": 0, "majeur": 5, "mineur": 2}, "greenit": {"critique": 0, "majeur": 0, "mineur": 3}}}

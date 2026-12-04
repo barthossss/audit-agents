@@ -9,8 +9,10 @@ Hackathon Epitech × onepoint, 4 décembre 2026.
 
 | Dépôt audité | Rapport | Données | Suivi des correctifs |
 |---|---|---|---|
-| [`audit-finale`](https://github.com/RoxaneGall/audit-finale) (dépôt de référence) | [**AUDIT.md**](results/audit-finale/AUDIT.md) · 51 constats | [findings.json](results/audit-finale/findings.json) | [39 issues](https://github.com/barthossss/audit-finale/issues) · PR [accessibilité #40](https://github.com/barthossss/audit-finale/pull/40), [sécurité #41](https://github.com/barthossss/audit-finale/pull/41), [Green IT #42](https://github.com/barthossss/audit-finale/pull/42) |
-| [`audit-05-piscine`](https://github.com/RoxaneGall/audit-05-piscine) | [**AUDIT.md**](results/audit-05-piscine/AUDIT.md) · 16 constats | [findings.json](results/audit-05-piscine/findings.json) | [8 issues](https://github.com/barthossss/audit-05-piscine/issues) · PR [accessibilité #9](https://github.com/barthossss/audit-05-piscine/pull/9), [sécurité #10](https://github.com/barthossss/audit-05-piscine/pull/10) |
+| [`audit-finale`](https://github.com/RoxaneGall/audit-finale) (dépôt de référence) | [**AUDIT.md**](results/audit-finale/AUDIT.md) · 54 constats | [findings.json](results/audit-finale/findings.json) | [39 issues](https://github.com/barthossss/audit-finale/issues) · PR [accessibilité #40](https://github.com/barthossss/audit-finale/pull/40), [sécurité #41](https://github.com/barthossss/audit-finale/pull/41), [Green IT #42](https://github.com/barthossss/audit-finale/pull/42) |
+| [`audit-05-piscine`](https://github.com/RoxaneGall/audit-05-piscine) | [**AUDIT.md**](results/audit-05-piscine/AUDIT.md) · 12 constats | [findings.json](results/audit-05-piscine/findings.json) | [8 issues](https://github.com/barthossss/audit-05-piscine/issues) · PR [accessibilité #9](https://github.com/barthossss/audit-05-piscine/pull/9), [sécurité #10](https://github.com/barthossss/audit-05-piscine/pull/10) |
+
+Les rapports incluent une comparaison avec le passage précédent par axe.
 
 Chaque constat indique : **axe**, **sévérité** (critique / majeur / mineur), **fichier:ligne**, **correction proposée**
 et **source** (agent LLM contre-vérifié et/ou règle déterministe). Tous les rapports : [`results/`](results/README.md).
@@ -137,6 +139,10 @@ Détail et problèmes ratés par moteur : [benchmark/RESULTS.md](benchmark/RESUL
 | Secret recopié dans les sorties | tout est masqué (`auditor/redact.py`), le hook `pre-commit` bloque le reste |
 | Agent qui modifie le dépôt audité | lecture seule : copie temporaire, outils Read/Glob/Grep, bac à sable `read-only` |
 | Écriture sur le dépôt d'un tiers | `fix.py` n'écrit que sur **votre fork** et refuse sinon |
+
+## Audit du projet
+
+L’auto-audit du 4 décembre a retenu 45 constats après vérification par Claude. Le périmètre couvre le code et la documentation du projet, en excluant les rapports générés, le dépôt de test du benchmark et ses résultats. Ces constats restent à examiner.
 
 ## Limites connues
 

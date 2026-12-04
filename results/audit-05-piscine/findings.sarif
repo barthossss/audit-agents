@@ -15,7 +15,7 @@
         "text": "Image sans attribut alt"
        },
        "help": {
-        "text": "Ajouter alt=\"Plan d’accès à la piscine des Tilleuls\" et décrire à proximité la position de l’arrêt et de la piscine par rapport au carrefour représenté sur le plan."
+        "text": "Ajouter alt=\"Plan d’accès à la piscine des Tilleuls\" et relier l’image avec aria-describedby à un paragraphe décrivant la position relative de la piscine, du carrefour et de l’arrêt de bus."
        },
        "defaultConfiguration": {
         "level": "error"
@@ -34,7 +34,7 @@
         "text": "Contraste insuffisant de l’indicateur de focus sur fond blanc (RGAA 3.3)"
        },
        "help": {
-        "text": "Utiliser #946000 pour le contour sur fond blanc afin de passer de 2,01:1 à 5,34:1. Définir .entete :focus-visible { outline-color: #f2a900; } pour conserver un contraste de 4,31:1 sur le fond bleu de l’en-tête."
+        "text": "Utiliser #985c00 pour le contour de focus par défaut afin de passer de 2,01:1 à 5,43:1 sur fond blanc. Conserver #f2a900 pour .entete a:focus-visible, où son contraste sur le fond bleu atteint 4,31:1."
        },
        "defaultConfiguration": {
         "level": "warning"
@@ -47,13 +47,13 @@
        }
       },
       {
-       "id": "security/agent/express-4-21-2-embarque-un-parseur-de-corps-vuln-r",
-       "name": "security_agent_express-4-21-2-embarque-un-parseur-de-corps-vuln-r",
+       "id": "security/deps",
+       "name": "security_deps",
        "shortDescription": {
-        "text": "Express 4.21.2 embarque un parseur de corps vulnérable au déni de service"
+        "text": "Dépendance vulnérable : compression 1.7.5 (1 vulnérabilité(s) connue(s), gravité max high : CVE-2026-87776)"
        },
        "help": {
-        "text": "Mettre à jour Express et vérifier que la version résolue de body-parser est au moins 1.20.9 sur la branche 1.x ou 2.4.0 sur la branche 2.x. Désactiver inflate sur express.json si les corps compressés sont inutiles. [Avis CVE-2026-111181](https://github.com/expressjs/body-parser/security/advisories/GHSA-27r3-jxmh-p828)"
+        "text": "Mettre compression à jour vers la version 1.8.2 ou ultérieure. [Avis du mainteneur](https://github.com/expressjs/compression/security/advisories/GHSA-vc2v-76pw-4v95)"
        },
        "defaultConfiguration": {
         "level": "warning"
@@ -87,33 +87,13 @@
        }
       },
       {
-       "id": "security/agent/compte-de-d-monstration-install-par-d-faut",
-       "name": "security_agent_compte-de-d-monstration-install-par-d-faut",
-       "shortDescription": {
-        "text": "Compte de démonstration installé par défaut"
-       },
-       "help": {
-        "text": "Réserver la création du compte de démonstration à une commande de développement distincte, générer un mot de passe unique à chaque création et supprimer le compte des bases déployées."
-       },
-       "defaultConfiguration": {
-        "level": "warning"
-       },
-       "properties": {
-        "tags": [
-         "security",
-         "majeur"
-        ],
-        "security-severity": "6.0"
-       }
-      },
-      {
        "id": "security/long-token",
        "name": "security_long-token",
        "shortDescription": {
         "text": "Jeton d'authentification à durée de vie longue"
        },
        "help": {
-        "text": "Limiter les jetons d’accès à 15 minutes. Si une session longue est nécessaire, utiliser des jetons de renouvellement rotatifs et révocables côté serveur."
+        "text": "Limiter la durée du jeton d'accès à 15 minutes. Si une session longue est requise, utiliser un jeton de renouvellement rotatif et révocable côté serveur."
        },
        "defaultConfiguration": {
         "level": "warning"
@@ -127,13 +107,13 @@
        }
       },
       {
-       "id": "security/agent/un-compte-peut-puiser-les-places-en-r-servant-plus",
-       "name": "security_agent_un-compte-peut-puiser-les-places-en-r-servant-plus",
+       "id": "security/agent/un-m-me-compte-peut-puiser-les-places-en-r-servant",
+       "name": "security_agent_un-m-me-compte-peut-puiser-les-places-en-r-servant",
        "shortDescription": {
-        "text": "Un compte peut épuiser les places en réservant plusieurs fois le même créneau"
+        "text": "Un même compte peut épuiser les places en réservant plusieurs fois le même créneau"
        },
        "help": {
-        "text": "Imposer une contrainte UNIQUE sur le couple creneau_id et nageur_id après traitement des doublons existants. Renvoyer 409 pour une réservation répétée et préserver l’annulation du décrément en cas d’échec."
+        "text": "Ajouter une contrainte UNIQUE sur le couple creneau_id et nageur_id après traitement des doublons existants. Rejeter les réservations répétées avec un statut 409 et conserver la transaction pour annuler le décrément si l'insertion échoue."
        },
        "defaultConfiguration": {
         "level": "warning"
@@ -147,13 +127,13 @@
        }
       },
       {
-       "id": "security/agent/la-configuration-accepte-un-secret-jwt-faible-ou-l",
-       "name": "security_agent_la-configuration-accepte-un-secret-jwt-faible-ou-l",
+       "id": "security/agent/une-cl-jwt-faible-ou-laiss-e-la-valeur-d-exemple-e",
+       "name": "security_agent_une-cl-jwt-faible-ou-laiss-e-la-valeur-d-exemple-e",
        "shortDescription": {
-        "text": "La configuration accepte un secret JWT faible ou la valeur d’exemple"
+        "text": "Une clé JWT faible ou laissée à la valeur d'exemple est acceptée"
        },
        "help": {
-        "text": "Exiger une clé HS256 générée aléatoirement d’au moins 32 octets, fournie par le gestionnaire de secrets. Contrôler sa longueur après décodage et rejeter explicitement la valeur d’exemple."
+        "text": "Exiger une clé générée par un générateur cryptographique et injectée via le gestionnaire de secrets. Au démarrage, refuser la valeur d'exemple et vérifier que la clé décodée contient au moins 32 octets."
        },
        "defaultConfiguration": {
         "level": "warning"
@@ -167,13 +147,13 @@
        }
       },
       {
-       "id": "security/agent/le-corps-d-une-requ-te-de-connexion-malform-e-peut",
-       "name": "security_agent_le-corps-d-une-requ-te-de-connexion-malform-e-peut",
+       "id": "security/agent/express-4-21-2-embarque-path-to-regexp-0-1-12-affe",
+       "name": "security_agent_express-4-21-2-embarque-path-to-regexp-0-1-12-affe",
        "shortDescription": {
-        "text": "Le corps d’une requête de connexion malformée peut être journalisé"
+        "text": "Express 4.21.2 embarque path-to-regexp 0.1.12, affecté par CVE-2026-4867"
        },
        "help": {
-        "text": "Journaliser uniquement des champs sélectionnés comme le type d’erreur et l’identifiant de requête. Exclure le corps, les en-têtes d’authentification et les messages du parseur susceptibles de reproduire la saisie."
+        "text": "Mettre Express à jour vers une version qui embarque path-to-regexp 0.1.13 ou une version corrigée ultérieure. Les routes du lot ne réunissent pas la condition de plusieurs paramètres dans un même segment. [Historique des versions Express](https://github.com/expressjs/express/blob/4.x/History.md)"
        },
        "defaultConfiguration": {
         "level": "note"
@@ -187,13 +167,13 @@
        }
       },
       {
-       "id": "security/agent/la-liste-des-tris-accepte-des-propri-t-s-h-rit-es",
-       "name": "security_agent_la-liste-des-tris-accepte-des-propri-t-s-h-rit-es",
+       "id": "security/agent/la-liste-de-tris-accepte-des-propri-t-s-h-rit-es-e",
+       "name": "security_agent_la-liste-de-tris-accepte-des-propri-t-s-h-rit-es-e",
        "shortDescription": {
-        "text": "La liste des tris accepte des propriétés héritées"
+        "text": "La liste de tris accepte des propriétés héritées et peut provoquer une erreur SQL"
        },
        "help": {
-        "text": "Exiger une chaîne et vérifier la clé avec Object.hasOwn(TRI, tri) avant de lire la colonne interpolée. Utiliser debut par défaut en l’absence de paramètre et renvoyer 400 pour une valeur invalide."
+        "text": "Exiger que tri soit une chaîne et vérifier qu'elle est une propriété propre de TRI avec Object.hasOwn avant de l'utiliser. Répondre 400 aux valeurs invalides et conserver le tri par défaut si le paramètre est absent."
        },
        "defaultConfiguration": {
         "level": "note"
@@ -204,45 +184,6 @@
          "mineur"
         ],
         "security-severity": "3.0"
-       }
-      },
-      {
-       "id": "security/agent/la-r-servation-accepte-les-cr-neaux-d-j-commenc-s",
-       "name": "security_agent_la-r-servation-accepte-les-cr-neaux-d-j-commenc-s",
-       "shortDescription": {
-        "text": "La réservation accepte les créneaux déjà commencés"
-       },
-       "help": {
-        "text": "Ajouter à la mise à jour transactionnelle la condition de date utilisée par la liste publique pour refuser les réservations après le début du créneau."
-       },
-       "defaultConfiguration": {
-        "level": "note"
-       },
-       "properties": {
-        "tags": [
-         "security",
-         "mineur"
-        ],
-        "security-severity": "3.0"
-       }
-      },
-      {
-       "id": "greenit/agent/css-et-javascript-servis-sans-minification",
-       "name": "greenit_agent_css-et-javascript-servis-sans-minification",
-       "shortDescription": {
-        "text": "CSS et JavaScript servis sans minification"
-       },
-       "help": {
-        "text": "Minifier style.css et app.js lors de la préparation du déploiement et servir les versions minifiées avec la compression HTTP déjà activée."
-       },
-       "defaultConfiguration": {
-        "level": "note"
-       },
-       "properties": {
-        "tags": [
-         "green-it",
-         "mineur"
-        ]
        }
       },
       {
@@ -252,7 +193,7 @@
         "text": "Plan d’accès chargé dès l’ouverture de la page"
        },
        "help": {
-        "text": "Ajouter loading=\"lazy\" au plan situé en bas de page pour différer sa requête jusqu’à ce qu’il approche de la zone visible."
+        "text": "Ajouter loading=\"lazy\" à l’image du plan pour différer son chargement jusqu’à l’approche de la section Accès."
        },
        "defaultConfiguration": {
         "level": "note"
@@ -265,13 +206,13 @@
        }
       },
       {
-       "id": "greenit/agent/date-format-e-deux-fois-par-cr-neau",
-       "name": "greenit_agent_date-format-e-deux-fois-par-cr-neau",
+       "id": "greenit/agent/formateur-de-date-recr-deux-fois-par-cr-neau",
+       "name": "greenit_agent_formateur-de-date-recr-deux-fois-par-cr-neau",
        "shortDescription": {
-        "text": "Date formatée deux fois par créneau"
+        "text": "Formateur de date recréé deux fois par créneau"
        },
        "help": {
-        "text": "Créer le formateur Intl.DateTimeFormat une seule fois et réutiliser la date formatée dans le texte visible et le libellé du bouton."
+        "text": "Créer une seule instance d’Intl.DateTimeFormat au niveau du module et formater la date une seule fois par créneau pour réutiliser le résultat dans le texte et le libellé du bouton."
        },
        "defaultConfiguration": {
         "level": "note"
@@ -284,32 +225,13 @@
        }
       },
       {
-       "id": "greenit/agent/insertion-dans-le-dom-chaque-it-ration",
-       "name": "greenit_agent_insertion-dans-le-dom-chaque-it-ration",
+       "id": "greenit/agent/insertion-dans-le-dom-chaque-cr-neau",
+       "name": "greenit_agent_insertion-dans-le-dom-chaque-cr-neau",
        "shortDescription": {
-        "text": "Insertion dans le DOM à chaque itération"
+        "text": "Insertion dans le DOM à chaque créneau"
        },
        "help": {
         "text": "Construire les éléments de liste dans un DocumentFragment, puis appeler liste.replaceChildren(fragment) une seule fois après la boucle."
-       },
-       "defaultConfiguration": {
-        "level": "note"
-       },
-       "properties": {
-        "tags": [
-         "green-it",
-         "mineur"
-        ]
-       }
-      },
-      {
-       "id": "greenit/agent/filtrage-et-tri-par-date-sans-index",
-       "name": "greenit_agent_filtrage-et-tri-par-date-sans-index",
-       "shortDescription": {
-        "text": "Filtrage et tri par date sans index"
-       },
-       "help": {
-        "text": "Ajouter un index SQLite sur creneaux(debut) pour accélérer le filtre sur les créneaux à venir et le tri par défaut, puis vérifier son utilisation avec EXPLAIN QUERY PLAN."
        },
        "defaultConfiguration": {
         "level": "note"
@@ -329,7 +251,7 @@
      "ruleId": "accessibility/img-alt",
      "level": "error",
      "message": {
-      "text": "Image sans attribut alt\nCorrection : Ajouter alt=\"Plan d’accès à la piscine des Tilleuls\" et décrire à proximité la position de l’arrêt et de la piscine par rapport au carrefour représenté sur le plan."
+      "text": "Image sans attribut alt\nCorrection : Ajouter alt=\"Plan d’accès à la piscine des Tilleuls\" et relier l’image avec aria-describedby à un paragraphe décrivant la position relative de la piscine, du carrefour et de l’arrêt de bus."
      },
      "locations": [
       {
@@ -356,7 +278,7 @@
      "ruleId": "accessibility/agent/contraste-insuffisant-de-l-indicateur-de-focus-sur",
      "level": "warning",
      "message": {
-      "text": "Contraste insuffisant de l’indicateur de focus sur fond blanc (RGAA 3.3)\nCorrection : Utiliser #946000 pour le contour sur fond blanc afin de passer de 2,01:1 à 5,34:1. Définir .entete :focus-visible { outline-color: #f2a900; } pour conserver un contraste de 4,31:1 sur le fond bleu de l’en-tête."
+      "text": "Contraste insuffisant de l’indicateur de focus sur fond blanc (RGAA 3.3)\nCorrection : Utiliser #985c00 pour le contour de focus par défaut afin de passer de 2,01:1 à 5,43:1 sur fond blanc. Conserver #f2a900 pour .entete a:focus-visible, où son contraste sur le fond bleu atteint 4,31:1."
      },
      "locations": [
       {
@@ -379,10 +301,10 @@
      }
     },
     {
-     "ruleId": "security/agent/express-4-21-2-embarque-un-parseur-de-corps-vuln-r",
+     "ruleId": "security/deps",
      "level": "warning",
      "message": {
-      "text": "Express 4.21.2 embarque un parseur de corps vulnérable au déni de service\nCorrection : Mettre à jour Express et vérifier que la version résolue de body-parser est au moins 1.20.9 sur la branche 1.x ou 2.4.0 sur la branche 2.x. Désactiver inflate sur express.json si les corps compressés sont inutiles. [Avis CVE-2026-111181](https://github.com/expressjs/body-parser/security/advisories/GHSA-27r3-jxmh-p828)"
+      "text": "Dépendance vulnérable : compression 1.7.5 (1 vulnérabilité(s) connue(s), gravité max high : CVE-2026-87776)\nCorrection : Mettre compression à jour vers la version 1.8.2 ou ultérieure. [Avis du mainteneur](https://github.com/expressjs/compression/security/advisories/GHSA-vc2v-76pw-4v95)"
      },
      "locations": [
       {
@@ -391,7 +313,7 @@
          "uri": "package.json"
         },
         "region": {
-         "startLine": 19
+         "startLine": 18
         }
        }
       }
@@ -400,7 +322,8 @@
       "axe": "security",
       "severite": "majeur",
       "sources": [
-       "llm"
+       "llm",
+       "static"
       ]
      }
     },
@@ -431,36 +354,10 @@
      }
     },
     {
-     "ruleId": "security/agent/compte-de-d-monstration-install-par-d-faut",
-     "level": "warning",
-     "message": {
-      "text": "Compte de démonstration installé par défaut\nCorrection : Réserver la création du compte de démonstration à une commande de développement distincte, générer un mot de passe unique à chaque création et supprimer le compte des bases déployées."
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "scripts/initialiser.js"
-        },
-        "region": {
-         "startLine": 13
-        }
-       }
-      }
-     ],
-     "properties": {
-      "axe": "security",
-      "severite": "majeur",
-      "sources": [
-       "llm"
-      ]
-     }
-    },
-    {
      "ruleId": "security/long-token",
      "level": "warning",
      "message": {
-      "text": "Jeton d'authentification à durée de vie longue\nCorrection : Limiter les jetons d’accès à 15 minutes. Si une session longue est nécessaire, utiliser des jetons de renouvellement rotatifs et révocables côté serveur."
+      "text": "Jeton d'authentification à durée de vie longue\nCorrection : Limiter la durée du jeton d'accès à 15 minutes. Si une session longue est requise, utiliser un jeton de renouvellement rotatif et révocable côté serveur."
      },
      "locations": [
       {
@@ -484,10 +381,10 @@
      }
     },
     {
-     "ruleId": "security/agent/un-compte-peut-puiser-les-places-en-r-servant-plus",
+     "ruleId": "security/agent/un-m-me-compte-peut-puiser-les-places-en-r-servant",
      "level": "warning",
      "message": {
-      "text": "Un compte peut épuiser les places en réservant plusieurs fois le même créneau\nCorrection : Imposer une contrainte UNIQUE sur le couple creneau_id et nageur_id après traitement des doublons existants. Renvoyer 409 pour une réservation répétée et préserver l’annulation du décrément en cas d’échec."
+      "text": "Un même compte peut épuiser les places en réservant plusieurs fois le même créneau\nCorrection : Ajouter une contrainte UNIQUE sur le couple creneau_id et nageur_id après traitement des doublons existants. Rejeter les réservations répétées avec un statut 409 et conserver la transaction pour annuler le décrément si l'insertion échoue."
      },
      "locations": [
       {
@@ -510,10 +407,10 @@
      }
     },
     {
-     "ruleId": "security/agent/la-configuration-accepte-un-secret-jwt-faible-ou-l",
+     "ruleId": "security/agent/une-cl-jwt-faible-ou-laiss-e-la-valeur-d-exemple-e",
      "level": "warning",
      "message": {
-      "text": "La configuration accepte un secret JWT faible ou la valeur d’exemple\nCorrection : Exiger une clé HS256 générée aléatoirement d’au moins 32 octets, fournie par le gestionnaire de secrets. Contrôler sa longueur après décodage et rejeter explicitement la valeur d’exemple."
+      "text": "Une clé JWT faible ou laissée à la valeur d'exemple est acceptée\nCorrection : Exiger une clé générée par un générateur cryptographique et injectée via le gestionnaire de secrets. Au démarrage, refuser la valeur d'exemple et vérifier que la clé décodée contient au moins 32 octets."
      },
      "locations": [
       {
@@ -536,19 +433,19 @@
      }
     },
     {
-     "ruleId": "security/agent/le-corps-d-une-requ-te-de-connexion-malform-e-peut",
+     "ruleId": "security/agent/express-4-21-2-embarque-path-to-regexp-0-1-12-affe",
      "level": "note",
      "message": {
-      "text": "Le corps d’une requête de connexion malformée peut être journalisé\nCorrection : Journaliser uniquement des champs sélectionnés comme le type d’erreur et l’identifiant de requête. Exclure le corps, les en-têtes d’authentification et les messages du parseur susceptibles de reproduire la saisie."
+      "text": "Express 4.21.2 embarque path-to-regexp 0.1.12, affecté par CVE-2026-4867\nCorrection : Mettre Express à jour vers une version qui embarque path-to-regexp 0.1.13 ou une version corrigée ultérieure. Les routes du lot ne réunissent pas la condition de plusieurs paramètres dans un même segment. [Historique des versions Express](https://github.com/expressjs/express/blob/4.x/History.md)"
      },
      "locations": [
       {
        "physicalLocation": {
         "artifactLocation": {
-         "uri": "src/server.js"
+         "uri": "package.json"
         },
         "region": {
-         "startLine": 34
+         "startLine": 19
         }
        }
       }
@@ -562,10 +459,10 @@
      }
     },
     {
-     "ruleId": "security/agent/la-liste-des-tris-accepte-des-propri-t-s-h-rit-es",
+     "ruleId": "security/agent/la-liste-de-tris-accepte-des-propri-t-s-h-rit-es-e",
      "level": "note",
      "message": {
-      "text": "La liste des tris accepte des propriétés héritées\nCorrection : Exiger une chaîne et vérifier la clé avec Object.hasOwn(TRI, tri) avant de lire la colonne interpolée. Utiliser debut par défaut en l’absence de paramètre et renvoyer 400 pour une valeur invalide."
+      "text": "La liste de tris accepte des propriétés héritées et peut provoquer une erreur SQL\nCorrection : Exiger que tri soit une chaîne et vérifier qu'elle est une propriété propre de TRI avec Object.hasOwn avant de l'utiliser. Répondre 400 aux valeurs invalides et conserver le tri par défaut si le paramètre est absent."
      },
      "locations": [
       {
@@ -588,62 +485,10 @@
      }
     },
     {
-     "ruleId": "security/agent/la-r-servation-accepte-les-cr-neaux-d-j-commenc-s",
-     "level": "note",
-     "message": {
-      "text": "La réservation accepte les créneaux déjà commencés\nCorrection : Ajouter à la mise à jour transactionnelle la condition de date utilisée par la liste publique pour refuser les réservations après le début du créneau."
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "src/routes/creneaux.js"
-        },
-        "region": {
-         "startLine": 27
-        }
-       }
-      }
-     ],
-     "properties": {
-      "axe": "security",
-      "severite": "mineur",
-      "sources": [
-       "llm"
-      ]
-     }
-    },
-    {
-     "ruleId": "greenit/agent/css-et-javascript-servis-sans-minification",
-     "level": "note",
-     "message": {
-      "text": "CSS et JavaScript servis sans minification\nCorrection : Minifier style.css et app.js lors de la préparation du déploiement et servir les versions minifiées avec la compression HTTP déjà activée."
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "public/index.html"
-        },
-        "region": {
-         "startLine": 7
-        }
-       }
-      }
-     ],
-     "properties": {
-      "axe": "greenit",
-      "severite": "mineur",
-      "sources": [
-       "llm"
-      ]
-     }
-    },
-    {
      "ruleId": "greenit/agent/plan-d-acc-s-charg-d-s-l-ouverture-de-la-page",
      "level": "note",
      "message": {
-      "text": "Plan d’accès chargé dès l’ouverture de la page\nCorrection : Ajouter loading=\"lazy\" au plan situé en bas de page pour différer sa requête jusqu’à ce qu’il approche de la zone visible."
+      "text": "Plan d’accès chargé dès l’ouverture de la page\nCorrection : Ajouter loading=\"lazy\" à l’image du plan pour différer son chargement jusqu’à l’approche de la section Accès."
      },
      "locations": [
       {
@@ -666,10 +511,10 @@
      }
     },
     {
-     "ruleId": "greenit/agent/date-format-e-deux-fois-par-cr-neau",
+     "ruleId": "greenit/agent/formateur-de-date-recr-deux-fois-par-cr-neau",
      "level": "note",
      "message": {
-      "text": "Date formatée deux fois par créneau\nCorrection : Créer le formateur Intl.DateTimeFormat une seule fois et réutiliser la date formatée dans le texte visible et le libellé du bouton."
+      "text": "Formateur de date recréé deux fois par créneau\nCorrection : Créer une seule instance d’Intl.DateTimeFormat au niveau du module et formater la date une seule fois par créneau pour réutiliser le résultat dans le texte et le libellé du bouton."
      },
      "locations": [
       {
@@ -678,7 +523,7 @@
          "uri": "public/js/app.js"
         },
         "region": {
-         "startLine": 28
+         "startLine": 4
         }
        }
       }
@@ -692,10 +537,10 @@
      }
     },
     {
-     "ruleId": "greenit/agent/insertion-dans-le-dom-chaque-it-ration",
+     "ruleId": "greenit/agent/insertion-dans-le-dom-chaque-cr-neau",
      "level": "note",
      "message": {
-      "text": "Insertion dans le DOM à chaque itération\nCorrection : Construire les éléments de liste dans un DocumentFragment, puis appeler liste.replaceChildren(fragment) une seule fois après la boucle."
+      "text": "Insertion dans le DOM à chaque créneau\nCorrection : Construire les éléments de liste dans un DocumentFragment, puis appeler liste.replaceChildren(fragment) une seule fois après la boucle."
      },
      "locations": [
       {
@@ -716,37 +561,11 @@
        "llm"
       ]
      }
-    },
-    {
-     "ruleId": "greenit/agent/filtrage-et-tri-par-date-sans-index",
-     "level": "note",
-     "message": {
-      "text": "Filtrage et tri par date sans index\nCorrection : Ajouter un index SQLite sur creneaux(debut) pour accélérer le filtre sur les créneaux à venir et le tri par défaut, puis vérifier son utilisation avec EXPLAIN QUERY PLAN."
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "src/routes/creneaux.js"
-        },
-        "region": {
-         "startLine": 14
-        }
-       }
-      }
-     ],
-     "properties": {
-      "axe": "greenit",
-      "severite": "mineur",
-      "sources": [
-       "llm"
-      ]
-     }
     }
    ],
    "properties": {
     "cible": "https://github.com/RoxaneGall/audit-05-piscine.git",
-    "date": "2026-12-04 10:36",
+    "date": "2026-12-04 13:08",
     "moteur": "codex + claude"
    }
   }
