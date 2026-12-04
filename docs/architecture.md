@@ -102,7 +102,7 @@ Des règles courtes et vérifiables, comme le recommande le sujet, appliquées e
 | Axe | Exemples de règles |
 |---|---|
 | Accessibilité | `<html>` sans `lang`, page sans `<title>`, `<img>` sans `alt`, saut de niveau de titre, `div` cliquable, champ sans `label`, `outline: none`, **ratio de contraste WCAG calculé**, média en `autoplay` |
-| Sécurité | secrets (AWS, Stripe, GitHub, Slack, clés privées, URL avec identifiants), `.env` commité, injection SQL par concaténation, `os.system` / `exec`, `pickle`, MD5/SHA1, `debug=True`, `innerHTML` avec donnée dynamique, CORS `*`, TLS désactivé, mot de passe en commentaire, jeton à durée de vie longue, dépendances vulnérables (table de CVE) |
+| Sécurité | secrets (AWS, Stripe, GitHub, Slack, clés privées, URL avec identifiants), `.env` commité, injection SQL par concaténation, `os.system` / `exec`, `pickle`, MD5/SHA1, `debug=True`, `innerHTML` avec donnée dynamique, CORS `*`, TLS désactivé, mot de passe en commentaire, jeton à durée de vie longue, dépendances vulnérables (OSV.dev, table de CVE hors ligne) |
 | Green IT | médias > 200 Ko, vidéo en `autoplay`/`loop`, plus de 2 familles de polices tierces, polling < 5 s, requête dans une boucle, `innerHTML +=` dans une boucle, librairies lourdes (moment, jQuery, lodash, aws-sdk…) |
 
 ## 6. Skills d'expertise

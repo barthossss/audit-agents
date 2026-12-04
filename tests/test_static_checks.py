@@ -1,5 +1,7 @@
 """Pré-scan déterministe : chaque règle sur un cas positif et un cas négatif (faux positifs déjà rencontrés)."""
+import os
 import unittest
+from unittest import mock
 
 from auditor import static_checks
 from tests.helpers import rules, scan_files
@@ -28,11 +30,34 @@ class Securite(unittest.TestCase):
         _, f = scan_files({"app.js": 'el.innerHTML = "";\nel.innerHTML = \'<li>Aucun créneau</li>\';\n'})
         self.assertNotIn("xss", rules(f))
 
-    def test_dependance_vulnerable(self):
+    def test_dependance_vulnerable_hors_ligne(self):
+        os.environ["AUDIT_OFFLINE"] = "1"  # table statique de secours, sans réseau
+        self.addCleanup(os.environ.pop, "AUDIT_OFFLINE")
         _, f = scan_files({"package.json": '{"dependencies": {"axios": "0.27.2", "express": "^4.21.2"}}\n'})
         titres = " ".join(x["title"] for x in f if x["rule"] == "deps")
         self.assertIn("axios", titres)
         self.assertNotIn("express", titres)
+
+    def test_dependance_vulnerable_osv(self):
+        """Avec OSV.dev : gravité et version corrigée viennent de la base ; le champ "version" n'est pas une dépendance."""
+        from auditor import osv
+        info = {"count": 24, "severity": "HIGH", "cves": ["CVE-2023-45857"], "fixed": "1.12.0"}
+        with mock.patch.object(osv, "lookup", lambda deps: {d: info if d[1] == "axios" else None for d in deps}) as _:
+            _, f = scan_files({"package.json": '{"version": "1.0.0", "dependencies": {"axios": "0.27.2", "ejs": "3.1.10"}}\n'})
+        deps = [x for x in f if x["rule"] == "deps"]
+        self.assertEqual(len(deps), 1)
+        self.assertEqual((deps[0]["severity"], deps[0]["line"]), ("majeur", 1))
+        self.assertIn("CVE-2023-45857", deps[0]["title"])
+        self.assertIn(">= 1.12.0", deps[0]["fix"])
+
+    def test_osv_synthese(self):
+        from auditor import osv
+        vulns = [{"aliases": ["CVE-1"], "database_specific": {"severity": "MODERATE"},
+                  "affected": [{"package": {"name": "axios"}, "ranges": [{"events": [{"introduced": "0"}, {"fixed": "0.28.0"}]}]}]},
+                 {"aliases": ["CVE-2"], "database_specific": {"severity": "HIGH"},
+                  "affected": [{"package": {"name": "axios"}, "ranges": [{"events": [{"introduced": "0"}, {"fixed": "1.12.0"}]}]}]}]
+        self.assertEqual(osv._summary("axios", vulns),
+                         {"count": 2, "severity": "HIGH", "cves": ["CVE-1", "CVE-2"], "fixed": "1.12.0"})
 
     def test_jeton_longue_duree(self):
         _, f = scan_files({"auth.js": 'jwt.sign(p, k, { expiresIn: "30d" });\n'})

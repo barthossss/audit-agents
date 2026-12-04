@@ -3,9 +3,11 @@
 Their findings go into the report (source "static") and are also handed to the LLM agents
 as hints to confirm and complete.
 """
+import json
 import re
 from pathlib import Path
 
+from . import osv
 from .inventory import MARKUP, SCRIPT, BACKEND, CONFIG, STYLE, FileInfo, heavy_assets, human, is_env_file
 
 
@@ -69,7 +71,7 @@ SEC_CODE_RULES = [
      "Écouter sur 127.0.0.1 derrière un reverse proxy en production.", "bindall"),
 ]
 
-OUTDATED = {  # package -> (first safe major.minor, note)
+OUTDATED = {  # offline fallback when OSV.dev is unreachable: package -> (first safe version, note)
     "lodash": ((4, 17, 21), "prototype pollution (CVE-2019-10744, CVE-2020-8203)"),
     "jquery": ((3, 5, 0), "XSS (CVE-2020-11022, CVE-2019-11358)"),
     "moment": ((2, 29, 4), "ReDoS (CVE-2022-31129), projet en maintenance"),
@@ -89,19 +91,50 @@ def parse_version(v):
     return tuple(int(n) for n in nums[:3]) + (0,) * (3 - len(nums[:3])) if nums else None
 
 
-def check_deps(rel, text, out):
+def declared_deps(rel, text):
+    """[(ecosystem, name, version string, line)] declared in a manifest or loaded from a CDN."""
+    found = []
     if rel.endswith("package.json"):
-        items = re.finditer(r'"([@\w./-]+)"\s*:\s*"[~^>=<\s]*([\d][\w.\-]*)"', text)
-    elif rel.endswith("requirements.txt"):
-        items = re.finditer(r"^([A-Za-z0-9_.\-]+)\s*==\s*([\d][\w.\-]*)", text, re.M)
+        try:
+            data = json.loads(text)
+        except ValueError:
+            data = {}
+        for section in ("dependencies", "devDependencies"):
+            for name, spec in (data.get(section) or {}).items():
+                m = re.match(r"[~^>=<\s]*(\d[\w.\-]*)", str(spec))
+                if m:
+                    at = re.search(rf'"{re.escape(name)}"\s*:', text)
+                    found.append(("npm", name, m.group(1), line_of(text, at.start()) if at else None))
+        return found
+    if rel.endswith("requirements.txt"):
+        items, eco = re.finditer(r"^([A-Za-z0-9_.\-]+)\s*==\s*([\d][\w.\-]*)", text, re.M), "PyPI"
     else:
-        items = re.finditer(r"""(?:cdn\.jsdelivr\.net/npm|unpkg\.com|cdnjs\.cloudflare\.com/ajax/libs)/([\w.\-]+)[@/]([\d][\w.\-]*)""", text)
-    for m in items:
-        name, ver = m.group(1).lower(), parse_version(m.group(2))
-        if name in OUTDATED and ver and ver < OUTDATED[name][0]:
-            safe, note = OUTDATED[name]
-            out.append(F("security", "majeur", rel, line_of(text, m.start()),
-                         f"Dépendance vulnérable : {name} {m.group(2)} ({note})",
+        items, eco = re.finditer(r"""(?:cdn\.jsdelivr\.net/npm|unpkg\.com|cdnjs\.cloudflare\.com/ajax/libs)/([\w.\-]+)[@/]([\d][\w.\-]*)""", text), "npm"
+    return [(eco, m.group(1).lower(), m.group(2), line_of(text, m.start())) for m in items]
+
+
+SEV_FROM_OSV = {"CRITICAL": "critique", "HIGH": "majeur", "MODERATE": "majeur", "MEDIUM": "majeur", "LOW": "mineur"}
+
+
+def check_deps(rel, text, out):
+    deps = declared_deps(rel, text)
+    known = osv.lookup([(e, n, v) for e, n, v, _ in deps])
+    for eco, name, version, ln in deps:
+        if known is not None:  # OSV.dev reachable: authoritative and up to date
+            info = known.get((eco, name, version))
+            if not info:
+                continue
+            ids = ", ".join(info["cves"]) or "voir OSV.dev"
+            fix = (f"Mettre à jour {name} en >= {info['fixed']}" if info["fixed"] else f"Remplacer ou mettre à jour {name}") + \
+                  " puis lancer npm audit / pip-audit." + f" Détail : https://osv.dev/list?q={name}&ecosystem={eco}"
+            out.append(F("security", SEV_FROM_OSV.get(info["severity"], "majeur"), rel, ln,
+                         f"Dépendance vulnérable : {name} {version} ({info['count']} vulnérabilité(s) connue(s), "
+                         f"gravité max {info['severity'].lower()} : {ids})", fix, "deps"))
+            continue
+        ver = parse_version(version)  # offline: static table of well-known cases
+        if name.lower() in OUTDATED and ver and ver < OUTDATED[name.lower()][0]:
+            safe, note = OUTDATED[name.lower()]
+            out.append(F("security", "majeur", rel, ln, f"Dépendance vulnérable : {name} {version} ({note})",
                          f"Mettre à jour {name} en >= {'.'.join(map(str, safe))} et lancer npm audit / pip-audit.", "deps"))
 
 

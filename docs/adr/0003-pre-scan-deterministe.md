@@ -1,6 +1,6 @@
 # ADR 0003 : Un pré-scan déterministe avant les agents
 
-- **Statut** : acceptée
+- **Statut** : acceptée, complétée par l'[ADR 0014](0014-vulnerabilites-via-osv.md)
 - **Date** : 2026-12-04
 
 ## Contexte
