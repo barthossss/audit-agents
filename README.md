@@ -59,7 +59,7 @@ python3 audit.py https://github.com/org/repo.git            # audit local (Ollam
 python3 audit.py ../repo --model codex --verifier claude    # configuration des rapports livrés
 python3 dashboard.py                                        # régénère docs/index.html
 python3 fix.py results/repo                                 # fork + issues + PR de correctifs
-python3 -m unittest discover -s tests -t .                  # 30 tests unitaires, < 1 s
+python3 -m unittest discover -s tests -t .                  # 35 tests unitaires, < 1 s
 ```
 
 Python 3.10+, **aucune dépendance Python** (bibliothèque standard, voir `requirements.txt`) ; `--static-only` marche avec Python seul. Moteurs : [Ollama](https://ollama.com) +
@@ -93,8 +93,8 @@ ollama serve
 
 ## Choix des modèles : mesuré, pas supposé
 
-**1. Benchmark sur un dépôt piégé.** [`benchmark/`](benchmark/) contient 31 problèmes connus, avec la vérité terrain
-stockée hors du dépôt. Chaque moteur l'a audité 3 fois par axe, avec le même prompt et sans repli
+**1. Benchmark sur un dépôt piégé.** [`benchmark/`](benchmark/) contient 30 problèmes plantés ; la vérité terrain
+(`ground_truth.json`) est hors du dépôt audité. Chaque moteur l'a audité 3 fois par axe, avec le même prompt et sans repli
 (modèles locaux sur RTX 3060 Laptop 6 Go, 16 Go RAM) :
 
 | Moteur | Type | A11y | Sécu | Green | **Rappel** | Bruit¹ | Temps / audit |
@@ -120,7 +120,7 @@ Détail et problèmes ratés par moteur : [benchmark/RESULTS.md](benchmark/RESUL
 
 **Enseignements**
 - **Claude a le meilleur rappel, Codex le moins de bruit** : d'où la configuration livrée, *Codex audite, Claude vérifie*. Deux familles de modèles différentes se contre-vérifient.
-- Les modèles locaux suffisent pour les motifs connus (avec le pré-scan, `qwen3.5:4b` couvre 31/31 du benchmark), pas pour la logique métier.
+- Le pré-scan seul trouve 29 des 30 problèmes plantés ; le seul raté (une boucle imbriquée quadratique) demande du raisonnement : c'est le rôle des agents, comme la logique métier, où les modèles locaux sont faibles.
 - Le rappel ne suffit pas : sur un code propre, **la précision devient le vrai critère**, d'où l'agent vérificateur.
 - Le modèle « non censuré » n'apporte rien : aucun modèle n'a refusé d'auditer la sécurité.
 - Un seul objet JSON mal formé faisait perdre tout un lot : extraction tolérante dans `auditor/agents.py`.
@@ -137,6 +137,18 @@ Détail et problèmes ratés par moteur : [benchmark/RESULTS.md](benchmark/RESUL
 | Secret recopié dans les sorties | tout est masqué (`auditor/redact.py`), le hook `pre-commit` bloque le reste |
 | Agent qui modifie le dépôt audité | lecture seule : copie temporaire, outils Read/Glob/Grep, bac à sable `read-only` |
 | Écriture sur le dépôt d'un tiers | `fix.py` n'écrit que sur **votre fork** et refuse sinon |
+
+## Limites connues
+
+- **Les correctifs ne sont pas exécutés.** Chaque PR est vérifiée automatiquement (syntaxe des fichiers modifiés,
+  pré-scan avant/après, [ADR 0015](docs/adr/0015-verification-automatique-des-correctifs.md)), mais les tests du dépôt
+  audité ne sont pas lancés : une relecture humaine reste nécessaire ([#28](https://github.com/barthossss/audit-agents/issues/28)).
+- **Les constats d'agents ne sont vérifiés que par un autre agent.** Le vérificateur réduit les faux positifs sans les
+  supprimer ; chaque constat indique sa source pour que le lecteur sache quel niveau de confiance lui accorder.
+- **Accessibilité statique seulement** : les problèmes visibles uniquement au rendu (ordre de focus réel, contenu
+  injecté en JavaScript) demandent un navigateur ([#15](https://github.com/barthossss/audit-agents/issues/15)).
+- **Dépendances** : OSV.dev est interrogé avec la version minimale déclarée (`^4.17.1` → 4.17.1), pas la version
+  installée ([ADR 0014](docs/adr/0014-vulnerabilites-via-osv.md)).
 
 ## Gestion du projet
 
@@ -156,11 +168,14 @@ agents/                  prompt de chaque agent d'axe
 auditor/                 le moteur
   inventory.py             parcours du dépôt, fichiers par axe, découpage en lots
   static_checks.py         pré-scan déterministe
+  osv.py                   vulnérabilités des dépendances (OSV.dev)
   agents.py                agents d'axe, extraction tolérante du JSON
   backends.py              moteurs (Ollama/OpenCode, Codex, Claude) et repli
   merge.py                 validation, normalisation, dédoublonnage
   verify.py                agent vérificateur
   report.py                AUDIT.md, findings.json, historique
+  sarif.py                 export SARIF (GitHub Code Scanning)
+  checkfix.py              vérification automatique des branches de correctifs
   redact.py                masquage des secrets
 .claude/skills/          skills d'accessibilité (RGAA, faux positifs, contraste WCAG)
 results/<dépôt>/         AUDIT.md, findings.json, findings.sarif, history.jsonl, issues.json, raw/ (prompts et réponses)

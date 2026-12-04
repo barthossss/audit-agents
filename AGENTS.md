@@ -13,8 +13,10 @@ fichier:ligne, correction. **Le livrable est le dernier commit poussé avant 17h
 
 ## Architecture (voir README.md)
 `auditor/inventory.py` (fichiers par axe, lots) → `auditor/static_checks.py` (règles déterministes)
-→ `auditor/agents.py` (1 agent OpenCode par axe, prompts dans `agents/*.md`) → `auditor/merge.py`
-(anti-hallucination, dédoublonnage) → `auditor/report.py`. Secrets masqués par `auditor/redact.py`.
+(+ `auditor/osv.py`) → `auditor/agents.py` (1 agent par axe, prompts dans `agents/*.md`, moteur choisi par
+`auditor/backends.py` : Ollama/OpenCode, Codex ou Claude) → `auditor/merge.py` (anti-hallucination, dédoublonnage)
+→ `auditor/verify.py` (faux positifs) → `auditor/report.py` + `auditor/sarif.py`. Secrets masqués par `auditor/redact.py`.
+Correctifs : `fix.py` (issues, PR, vérification `auditor/checkfix.py`). Décisions : `docs/adr/`.
 
 ## Règles pour modifier le code
 - Python 3.10+, **bibliothèque standard uniquement** (aucune dépendance à installer).
