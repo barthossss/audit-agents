@@ -3,6 +3,7 @@ import json
 from collections import Counter
 
 from .merge import SEVERITIES
+from . import sarif
 from .redact import redact, redact_obj
 
 AXIS_TITLES = {"accessibility": "Accessibilité", "security": "Sécurité", "greenit": "Green IT"}
@@ -72,3 +73,4 @@ def write(out_dir, meta, findings):
     (out_dir / "AUDIT.md").write_text(redact(markdown(meta, findings)))
     (out_dir / "findings.json").write_text(json.dumps(redact_obj({"meta": meta, "findings": findings}),
                                                       ensure_ascii=False, indent=2))
+    sarif.write(out_dir, meta, findings)

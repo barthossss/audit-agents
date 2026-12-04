@@ -31,7 +31,7 @@ sequenceDiagram
         A->>V: constat + extrait du code cité
         V-->>A: confirmé (sévérité ajustée) ou faux positif (raison)
     end
-    A->>R: AUDIT.md + findings.json + history.jsonl (secrets masqués)
+    A->>R: AUDIT.md + findings.json + findings.sarif + history.jsonl (secrets masqués)
 ```
 
 Les agents ne reçoivent que **la liste des fichiers** : ce sont eux qui les lisent, comme le demande le sujet.
