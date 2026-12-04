@@ -1,10 +1,10 @@
 # Audit Agents
 
-**Workflow multi-agents pour évaluer l’accessibilité, la sécurité et l’écoconception d’un dépôt, produire des constats vérifiables et suivre leur correction.**
+**Lauréat du hackathon Epitech × onepoint 2026.**\n\nWorkflow multi-agents pour évaluer l’accessibilité, la sécurité et l’écoconception d’un dépôt, produire des constats vérifiables et suivre leur correction.\n\nL’équipe Bartdimsash a remporté la première place. [Voir les résultats officiels](https://salmon-bush-09b4a7103.8.azurestaticapps.net/resultats.html).
 
 Né du hackathon Epitech × onepoint, le projet continue comme outil réutilisable de revue et de suivi de qualité logicielle. Il combine règles déterministes et agents LLM, conserve les rapports en Markdown, JSON et SARIF, et peut relier les constats aux issues et pull requests d’un fork.
 
-## Audits de référence
+![Page officielle des résultats du hackathon Epitech × onepoint, avec Bartdimsash à la première place](docs/images/resultats-hackathon.png)\n\n*Capture de la page officielle des résultats, consultée le 4 décembre 2026.*\n\n## Audits de référence
 
 | Projet évalué | Rapport archivé | Résultat structuré | Accès au miroir privé |
 |---|---|---|---|
